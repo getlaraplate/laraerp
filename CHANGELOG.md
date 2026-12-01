@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.0] - 2026-12-01
+
+### 🚀 Features
+
+- *(locking)* Lock guard triggers on Oracle
+
 ## [2.2.0] - 2026-11-25
 
 ### 🚀 Features
