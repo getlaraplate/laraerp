@@ -9,8 +9,8 @@ use Modules\ERP\Enums\ERPTables;
 /**
  * Adds database-level safety nets for immutable ERP document chains.
  *
- * SQLite and Oracle use the equivalent Eloquent guards because portable trigger
- * DDL is not available through Laravel's schema builder.
+ * MySQL, MariaDB, PostgreSQL and Oracle get native triggers. SQLite relies on the
+ * equivalent Eloquent guards alone.
  */
 return new class extends Migration
 {
@@ -30,6 +30,7 @@ return new class extends Migration
         match ($this->connection()->getDriverName()) {
             'mysql', 'mariadb' => $this->installMysqlTriggers(),
             'pgsql' => $this->installPostgresTriggers(),
+            'oracle' => $this->installOracleTriggers(),
             default => null,
         };
     }
@@ -39,6 +40,7 @@ return new class extends Migration
         match ($this->connection()->getDriverName()) {
             'mysql', 'mariadb' => $this->dropMysqlTriggers(),
             'pgsql' => $this->dropPostgresTriggers(),
+            'oracle' => $this->dropOracleTriggers(),
             default => null,
         };
     }
@@ -207,6 +209,114 @@ return new class extends Migration
             FOR EACH ROW EXECUTE FUNCTION {$line_guard}()");
         $this->connection()->unprepared("CREATE TRIGGER {$delete_trigger} BEFORE DELETE ON {$order_lines}
             FOR EACH ROW EXECUTE FUNCTION {$line_guard}()");
+    }
+
+    /**
+     * Same guards as MySQL, in PL/SQL: `:OLD`/`:NEW` bind the row, `RAISE_APPLICATION_ERROR` rejects the
+     * write, and the null-safe comparison is spelt out because PL/SQL has neither `<=>` nor `IS DISTINCT FROM`.
+     */
+    private function installOracleTriggers(): void
+    {
+        $frozen = str_replace('OLD.', ':OLD.', $this->frozenPredicate());
+
+        foreach (self::LOCKABLE_TABLES as $table) {
+            $wrapped_table = $this->table($table);
+            $update_trigger = $this->identifier($table . '_lock_guard_update');
+            $delete_trigger = $this->identifier($table . '_lock_guard_delete');
+            $this->connection()->unprepared("CREATE OR REPLACE TRIGGER {$update_trigger}
+                BEFORE UPDATE ON {$wrapped_table} FOR EACH ROW
+                BEGIN
+                    IF {$frozen} AND :NEW.locked_at IS NOT NULL THEN
+                        RAISE_APPLICATION_ERROR(-20001, 'Cannot modify a frozen record.');
+                    END IF;
+                END;");
+            $this->connection()->unprepared("CREATE OR REPLACE TRIGGER {$delete_trigger}
+                BEFORE DELETE ON {$wrapped_table} FOR EACH ROW
+                BEGIN
+                    IF {$frozen} THEN
+                        RAISE_APPLICATION_ERROR(-20001, 'Cannot delete a frozen record.');
+                    END IF;
+                END;");
+        }
+
+        $orders = $this->table(ERPTables::SalesOrders->value);
+        $quotations = $this->table(ERPTables::Quotations->value);
+        $projects = $this->table(ERPTables::Projects->value);
+        $delivery_lines = $this->table(ERPTables::DeliveryNoteLines->value);
+        $order_lines = $this->table(ERPTables::SalesOrderLines->value);
+
+        foreach (['insert', 'update'] as $operation) {
+            $event = mb_strtoupper($operation);
+            $order_trigger = $this->identifier(ERPTables::SalesOrders->value . '_lock_chain_' . $operation);
+            $this->connection()->unprepared("CREATE OR REPLACE TRIGGER {$order_trigger}
+                AFTER {$event} ON {$orders} FOR EACH ROW
+                BEGIN
+                    IF :NEW.status IN ('confirmed', 'partially_evased', 'fully_evased') THEN
+                        UPDATE {$quotations} SET locked_at = COALESCE(locked_at, CURRENT_TIMESTAMP)
+                            WHERE id = :NEW.quotation_id AND locked_at IS NULL;
+                        UPDATE {$projects} SET locked_at = COALESCE(locked_at, CURRENT_TIMESTAMP)
+                            WHERE id = :NEW.project_id AND locked_at IS NULL;
+                    END IF;
+                END;");
+
+            $delivery_trigger = $this->identifier(ERPTables::DeliveryNoteLines->value . '_lock_chain_' . $operation);
+            $this->connection()->unprepared("CREATE OR REPLACE TRIGGER {$delivery_trigger}
+                AFTER {$event} ON {$delivery_lines} FOR EACH ROW
+                BEGIN
+                    IF :NEW.sales_order_line_id IS NOT NULL THEN
+                        UPDATE {$order_lines} SET locked_at = COALESCE(locked_at, CURRENT_TIMESTAMP)
+                            WHERE id = :NEW.sales_order_line_id AND locked_at IS NULL;
+                    END IF;
+                END;");
+        }
+
+        $commercial_changed = implode("\n                    OR ", array_map(
+            static fn (string $column): string => "(:NEW.{$column} <> :OLD.{$column} OR (:NEW.{$column} IS NULL AND :OLD.{$column} IS NOT NULL) OR (:NEW.{$column} IS NOT NULL AND :OLD.{$column} IS NULL))",
+            ['sales_order_id', 'quotation_item_id', 'item_id', 'name', 'qty_ordered', 'unit_price'],
+        ));
+        $commercial_trigger = $this->identifier(ERPTables::SalesOrderLines->value . '_commercial_lock_guard_update');
+        $delete_trigger = $this->identifier(ERPTables::SalesOrderLines->value . '_lock_guard_delete');
+        $this->connection()->unprepared("CREATE OR REPLACE TRIGGER {$commercial_trigger}
+            BEFORE UPDATE ON {$order_lines} FOR EACH ROW
+            BEGIN
+                IF {$frozen} AND (
+                    {$commercial_changed}
+                ) THEN
+                    RAISE_APPLICATION_ERROR(-20001, 'Cannot modify commercial fields on a frozen sales order line.');
+                END IF;
+            END;");
+        $this->connection()->unprepared("CREATE OR REPLACE TRIGGER {$delete_trigger}
+            BEFORE DELETE ON {$order_lines} FOR EACH ROW
+            BEGIN
+                IF {$frozen} THEN
+                    RAISE_APPLICATION_ERROR(-20001, 'Cannot delete a frozen sales order line.');
+                END IF;
+            END;");
+    }
+
+    /**
+     * Oracle before 23ai has no `DROP TRIGGER IF EXISTS`: ORA-04080 (trigger does not exist) is swallowed instead.
+     */
+    private function dropOracleTriggers(): void
+    {
+        $triggers = $this->chainTriggerNames();
+
+        foreach (self::LOCKABLE_TABLES as $table) {
+            $triggers[] = $table . '_lock_guard_update';
+            $triggers[] = $table . '_lock_guard_delete';
+        }
+
+        foreach ($triggers as $trigger) {
+            $wrapped_trigger = str_replace("'", "''", $this->identifier($trigger));
+            $this->connection()->unprepared("BEGIN
+                    EXECUTE IMMEDIATE 'DROP TRIGGER {$wrapped_trigger}';
+                EXCEPTION
+                    WHEN OTHERS THEN
+                        IF SQLCODE != -4080 THEN
+                            RAISE;
+                        END IF;
+                END;");
+        }
     }
 
     private function dropMysqlTriggers(): void
