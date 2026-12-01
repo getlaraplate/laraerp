@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * The lock guard triggers only exist on MySQL and PostgreSQL: the migration is a no-op on SQLite,
+ * The lock guard triggers only exist on MySQL, PostgreSQL and Oracle: the migration is a no-op on SQLite,
  * which is what the suite runs on, so their behaviour cannot be exercised here. These assertions
  * therefore read the DDL the migration emits.
  *
@@ -34,6 +34,18 @@ it('leaves no guard keyed on the bare presence of a lock', function (): void {
     $occurrences = mb_substr_count($source, 'OLD.locked_at IS NOT NULL');
 
     expect($occurrences)->toBe(1);
+});
+
+it('builds the Oracle guards on the shared predicate and drops them without failing on a missing one', function (): void {
+    $source = lockGuardMigrationSource();
+
+    // The Oracle branch must derive its predicate from the shared one, not restate it: a second copy
+    // could drift into an owner-blind guard without the test above noticing.
+    expect($source)->toContain("'oracle' => \$this->installOracleTriggers()")
+        ->and($source)->toContain("'oracle' => \$this->dropOracleTriggers()")
+        ->and($source)->toContain("str_replace('OLD.', ':OLD.', \$this->frozenPredicate())")
+        ->and($source)->toContain('RAISE_APPLICATION_ERROR(-20001')
+        ->and($source)->toContain('IF SQLCODE != -4080 THEN');
 });
 
 it('locks documents ownerlessly when a sales order is confirmed', function (): void {
