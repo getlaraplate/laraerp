@@ -216,7 +216,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 -   MySQL/MariaDB and PostgreSQL triggers protect locked quotations, sales orders, and projects from raw updates/deletes
 -   Confirmed/partially/fully evaded sales orders lock their linked quotation and project; DDT lines lock their source sales-order line
 -   Locked order lines reject commercial changes (`qty_ordered`, item, description, source and price) and deletion, while operational counters/status remain writable
--   SQLite and Oracle use the equivalent Eloquent guards; database triggers remain defense in depth where installed
+-   SQLite uses the equivalent Eloquent guards; MySQL/MariaDB, PostgreSQL and Oracle add database triggers as defense in depth
 
 ### M5.1 — Payment Schedule & Receivables
 
@@ -420,7 +420,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 -   DDT/bolle lines intentionally do not carry prices or costs. Fiscal corrections price from source invoice lines, not from DDTs, orders, goods receipts, or current price lists.
 -   Reports remain live-query in Filament, but financial report snapshots now archive immutable payload/CSV/simple-PDF rows. Rich paginated PDF design and operational report snapshot scheduling remain enhancements.
 -   `Money` exists for decimal-safe amount/currency arithmetic, and journal lines support analytic dimensions. Full refactoring of all legacy money helpers and analytic reporting cubes remains future work.
--   Application lock-chain guards cover all supported databases. MySQL/MariaDB and PostgreSQL add DB triggers; SQLite and Oracle rely on the application layer for this specific defense.
+-   Application lock-chain guards cover all supported databases. MySQL/MariaDB, PostgreSQL and Oracle add DB triggers; SQLite relies on the application layer for this specific defense.
 -   MES remains a separate vertical. External-source importers are a separate workstream. Gantt and mobile API are optional; calendar/ICS export and partner-pool settlement are implemented. External money transfer remains separate.
 
 ### Roadmap

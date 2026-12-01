@@ -243,7 +243,7 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 -   MySQL/MariaDB and PostgreSQL triggers protect locked quotations, sales orders, and projects from raw updates/deletes
 -   Sales-order operational states lock quotation/project; linked DDT lines lock their source sales-order line
 -   The sales-order-line trigger is selective: commercial fields and delete are guarded, while operational counters/status remain writable. `SalesOrderLine::attributesWritableWhileLocked()` states the same rule to the Eloquent guard, derived from `$fillable` minus `LOCKED_COMMERCIAL_FIELDS` so the two cannot drift, which is why fulfilment services write to frozen lines without any bypass
--   SQLite and Oracle use equivalent Eloquent guards for this rule
+-   SQLite uses the equivalent Eloquent guards for this rule; Oracle has PL/SQL triggers equivalent to the MySQL ones
 
 ### M5.1 — Payment Schedule & Receivables
 
@@ -499,7 +499,7 @@ effect: without a registered policy the Gate has nothing to consult and denies t
 -   DDT/bolle lines intentionally do not carry prices or costs. Fiscal corrections price from source invoice lines, not from DDTs, orders, goods receipts, or current price lists.
 -   Reports remain live-query in Filament, but financial report snapshots now archive immutable payload/CSV/simple-PDF rows. Rich paginated PDF design and operational report snapshot scheduling remain enhancements.
 -   `Money` exists for decimal-safe amount/currency arithmetic, and journal lines support analytic dimensions. Full refactoring of all legacy money helpers and analytic reporting cubes remains future work.
--   Application lock-chain guards cover all supported databases. MySQL/MariaDB and PostgreSQL add DB triggers; SQLite and Oracle rely on application guards for this specific defense.
+-   Application lock-chain guards cover all supported databases. MySQL/MariaDB, PostgreSQL and Oracle add DB triggers; SQLite relies on application guards for this specific defense.
 -   MES remains a separate vertical. External-source importers are a separate workstream. Gantt and mobile API are optional; calendar/ICS export and partner-pool settlement are implemented. External payment execution remains separate.
 
 ### Roadmap
