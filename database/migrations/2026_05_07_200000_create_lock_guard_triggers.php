@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Database\Connection;
 use Illuminate\Database\Migrations\Migration;
+use Modules\Core\Support\Db2Drivers;
 use Modules\ERP\Enums\ERPTables;
 
 /**
  * Adds database-level safety nets for immutable ERP document chains.
  *
- * MySQL, MariaDB, PostgreSQL and Oracle get native triggers. SQLite relies on the
+ * MySQL, MariaDB, PostgreSQL, Oracle and Db2 for i enforce them with native triggers: BEFORE guards that
+ * block a frozen record, and AFTER chain triggers that freeze the linked documents. SQLite relies on the
  * equivalent Eloquent guards alone.
  */
 return new class extends Migration
@@ -23,24 +25,35 @@ return new class extends Migration
         ERPTables::Projects->value,
     ];
 
+    /**
+     * @var list<string>
+     */
+    private const array COMMERCIAL_LINE_COLUMNS = ['sales_order_id', 'quotation_item_id', 'item_id', 'name', 'qty_ordered', 'unit_price'];
+
     private ?Connection $activeConnection = null;
 
     public function up(): void
     {
-        match ($this->connection()->getDriverName()) {
-            'mysql', 'mariadb' => $this->installMysqlTriggers(),
-            'pgsql' => $this->installPostgresTriggers(),
-            'oracle' => $this->installOracleTriggers(),
+        $driver = $this->connection()->getDriverName();
+
+        match (true) {
+            in_array($driver, ['mysql', 'mariadb'], true) => $this->installMysqlTriggers(),
+            $driver === 'pgsql' => $this->installPostgresTriggers(),
+            $driver === 'oracle' => $this->installOracleTriggers(),
+            Db2Drivers::is($driver) => $this->installDb2Triggers(),
             default => null,
         };
     }
 
     public function down(): void
     {
-        match ($this->connection()->getDriverName()) {
-            'mysql', 'mariadb' => $this->dropMysqlTriggers(),
-            'pgsql' => $this->dropPostgresTriggers(),
-            'oracle' => $this->dropOracleTriggers(),
+        $driver = $this->connection()->getDriverName();
+
+        match (true) {
+            in_array($driver, ['mysql', 'mariadb'], true) => $this->dropMysqlTriggers(),
+            $driver === 'pgsql' => $this->dropPostgresTriggers(),
+            $driver === 'oracle' => $this->dropOracleTriggers(),
+            Db2Drivers::is($driver) => $this->dropDb2Triggers(),
             default => null,
         };
     }
@@ -410,6 +423,131 @@ return new class extends Migration
                         WHERE id = NEW.sales_order_line_id AND locked_at IS NULL;
                 END IF;
             END";
+    }
+
+    /**
+     * Db2 for i takes the same guards as PostgreSQL and MySQL: BEFORE triggers that signal on a frozen record.
+     *
+     * The SQLSTATE is '75001', not MySQL's '45000': a user-defined SQLSTATE on Db2 starts with 7, 8, 9 or I-Z.
+     */
+    private function installDb2Triggers(): void
+    {
+        $frozen = $this->db2FrozenPredicate();
+
+        foreach (self::LOCKABLE_TABLES as $table) {
+            $this->createDb2Trigger($table . '_lock_guard_update', 'UPDATE', $table, "{$frozen} AND N." . $this->identifier('locked_at') . ' IS NOT NULL', 'Cannot modify a frozen record.');
+            $this->createDb2Trigger($table . '_lock_guard_delete', 'DELETE', $table, $frozen, 'Cannot delete a frozen record.');
+        }
+
+        $lines = ERPTables::SalesOrderLines->value;
+        $changed = implode(' OR ', array_map(
+            fn (string $column): string => $this->db2Distinct($column),
+            self::COMMERCIAL_LINE_COLUMNS,
+        ));
+
+        $this->createDb2Trigger($lines . '_commercial_lock_guard_update', 'UPDATE', $lines, "{$frozen} AND ({$changed})", 'Cannot modify commercial fields on a frozen sales order line.');
+        $this->createDb2Trigger($lines . '_lock_guard_delete', 'DELETE', $lines, $frozen, 'Cannot delete a frozen sales order line.');
+
+        $this->installDb2ChainTriggers();
+    }
+
+    /**
+     * The AFTER triggers that freeze the chain: a confirmed sales order freezes its quotation and project,
+     * and a delivery note line freezes its sales order line. An existing `locked_at` is kept, as on PostgreSQL.
+     */
+    private function installDb2ChainTriggers(): void
+    {
+        $quotations = $this->table(ERPTables::Quotations->value);
+        $projects = $this->table(ERPTables::Projects->value);
+        $order_lines = $this->table(ERPTables::SalesOrderLines->value);
+        $status = $this->identifier('status');
+
+        $order_body = $this->db2FreezeStatement($quotations, 'quotation_id') . ' ' . $this->db2FreezeStatement($projects, 'project_id');
+        $order_condition = "N.{$status} IN ('confirmed', 'partially_evased', 'fully_evased')";
+        $line_body = $this->db2FreezeStatement($order_lines, 'sales_order_line_id');
+        $line_condition = 'N.' . $this->identifier('sales_order_line_id') . ' IS NOT NULL';
+
+        foreach (['INSERT', 'UPDATE'] as $event) {
+            $this->createDb2ChainTrigger(ERPTables::SalesOrders->value . '_lock_chain_' . mb_strtolower($event), $event, ERPTables::SalesOrders->value, $order_condition, $order_body);
+            $this->createDb2ChainTrigger(ERPTables::DeliveryNoteLines->value . '_lock_chain_' . mb_strtolower($event), $event, ERPTables::DeliveryNoteLines->value, $line_condition, $line_body);
+        }
+    }
+
+    private function createDb2ChainTrigger(string $name, string $event, string $table, string $condition, string $body): void
+    {
+        $referencing = $event === 'INSERT' ? 'NEW AS N' : 'OLD AS O NEW AS N';
+
+        $this->connection()->unprepared(sprintf(
+            'CREATE OR REPLACE TRIGGER %s AFTER %s ON %s REFERENCING %s FOR EACH ROW WHEN (%s) BEGIN ATOMIC %s END',
+            $this->identifier($name),
+            $event,
+            $this->table($table),
+            $referencing,
+            $condition,
+            $body,
+        ));
+    }
+
+    private function db2FreezeStatement(string $wrapped_table, string $link_column): string
+    {
+        $id = $this->identifier('id');
+        $locked_at = $this->identifier('locked_at');
+
+        return sprintf(
+            'UPDATE %s SET %s = COALESCE(%s, CURRENT_TIMESTAMP) WHERE %s = N.%s AND %s IS NULL;',
+            $wrapped_table,
+            $locked_at,
+            $locked_at,
+            $id,
+            $this->identifier($link_column),
+            $locked_at,
+        );
+    }
+
+    private function dropDb2Triggers(): void
+    {
+        foreach (self::LOCKABLE_TABLES as $table) {
+            $this->connection()->unprepared('DROP TRIGGER ' . $this->identifier($table . '_lock_guard_update'));
+            $this->connection()->unprepared('DROP TRIGGER ' . $this->identifier($table . '_lock_guard_delete'));
+        }
+
+        foreach ($this->chainTriggerNames() as $trigger) {
+            $this->connection()->unprepared('DROP TRIGGER ' . $this->identifier($trigger));
+        }
+    }
+
+    private function createDb2Trigger(string $name, string $event, string $table, string $condition, string $message): void
+    {
+        $referencing = $event === 'DELETE' ? 'OLD AS O' : 'OLD AS O NEW AS N';
+
+        $this->connection()->unprepared(sprintf(
+            "CREATE OR REPLACE TRIGGER %s NO CASCADE BEFORE %s ON %s REFERENCING %s FOR EACH ROW WHEN (%s) SIGNAL SQLSTATE '75001' SET MESSAGE_TEXT = '%s'",
+            $this->identifier($name),
+            $event,
+            $this->table($table),
+            $referencing,
+            $condition,
+            $message,
+        ));
+    }
+
+    private function db2FrozenPredicate(): string
+    {
+        $locked_at = $this->identifier('locked_at');
+        $locked_user_id = $this->identifier('locked_user_id');
+        $locked_until = $this->identifier('locked_until');
+
+        return "O.{$locked_at} IS NOT NULL AND O.{$locked_user_id} IS NULL AND (O.{$locked_until} IS NULL OR O.{$locked_until} > CURRENT_TIMESTAMP)";
+    }
+
+    /**
+     * Null-safe inequality, spelled out because Db2 for i has no portable `IS DISTINCT FROM`.
+     */
+    private function db2Distinct(string $column): string
+    {
+        $wrapped = $this->identifier($column);
+
+        return "(N.{$wrapped} <> O.{$wrapped} OR (N.{$wrapped} IS NULL AND O.{$wrapped} IS NOT NULL) OR (N.{$wrapped} IS NOT NULL AND O.{$wrapped} IS NULL))";
     }
 
     private function connection(): Connection
