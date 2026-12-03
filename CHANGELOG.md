@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.4.0] - 2026-12-03
+
+### 🚀 Features
+
+- *(db2)* Db2 arms in ERP
+- *(db2)* ERP chain freeze triggers on Db2
+
+### 🐛 Bug Fixes
+
+- *(accounting)* Retry a document number on a Db2 lock timeout
+
+### 🧪 Testing
+
+- *(db2)* Tag the Db2 group
+
 ## [2.3.0] - 2026-12-01
 
 ### 🚀 Features
