@@ -69,6 +69,7 @@ enum ERPTables: string
     case PaymentRunLines = 'erp_payment_run_lines';
     case VatRegisterEntries = 'erp_vat_register_entries';
     case VatSettlements = 'erp_vat_settlements';
+    case VatProtocolSequences = 'erp_vat_protocol_sequences';
     case BankAccounts = 'erp_bank_accounts';
     case BankStatements = 'erp_bank_statements';
     case BankStatementLines = 'erp_bank_statement_lines';

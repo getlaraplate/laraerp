@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\ERP\Services\Accounting;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Database\QueryException;
 use Illuminate\Validation\ValidationException;
 use Modules\ERP\Casts\InvoiceDirection;
 use Modules\ERP\Casts\InvoiceType;
@@ -12,11 +13,13 @@ use Modules\ERP\Casts\VatRegisterType;
 use Modules\ERP\Models\FiscalYear;
 use Modules\ERP\Models\Invoice;
 use Modules\ERP\Models\InvoiceLine;
+use Modules\ERP\Models\VatProtocolSequence;
 use Modules\ERP\Models\VatRegisterEntry;
 use Modules\ERP\Services\Taxation\TaxLineCalculator;
 use Modules\ERP\Support\ConnectionScopedModels;
 use Modules\ERP\Support\ConnectionScopedTransaction;
 use Modules\ERP\Support\Decimal;
+use RuntimeException;
 
 final class VatRegisterService
 {
@@ -98,15 +101,61 @@ final class VatRegisterService
             ->forceDelete();
     }
 
+    /**
+     * Issues the next protocol number from a locked counter row; the row is created on first use.
+     */
     private function nextProtocolNumber(ConnectionScopedModels $models, int $company_id, string $register_type, int $fiscal_year_id): int
     {
-        $max = $models->query(VatRegisterEntry::class)
+        $existing = $this->lockedSequence($models, $company_id, $register_type, $fiscal_year_id);
+
+        if ($existing === null) {
+            try {
+                $models->query(VatProtocolSequence::class)->withoutGlobalScopes()->create([
+                    'company_id' => $company_id,
+                    'register_type' => $register_type,
+                    'fiscal_year_id' => $fiscal_year_id,
+                    'last_number' => 0,
+                ]);
+            } catch (QueryException $exception) {
+                throw_unless($this->isUniqueConstraintViolation($exception), $exception);
+            }
+
+            $existing = $this->lockedSequence($models, $company_id, $register_type, $fiscal_year_id);
+        }
+
+        throw_if($existing === null, new RuntimeException('Unable to lock the VAT protocol sequence.'));
+
+        $next_number = $existing->last_number + 1;
+
+        $models->query(VatProtocolSequence::class)
+            ->withoutGlobalScopes()
+            ->whereKey($existing->id)
+            ->update([
+                'last_number' => $next_number,
+                'updated_at' => now(),
+            ]);
+
+        return $next_number;
+    }
+
+    private function lockedSequence(ConnectionScopedModels $models, int $company_id, string $register_type, int $fiscal_year_id): ?VatProtocolSequence
+    {
+        return $models->query(VatProtocolSequence::class)
+            ->withoutGlobalScopes()
             ->where('company_id', $company_id)
             ->where('register_type', $register_type)
             ->where('fiscal_year_id', $fiscal_year_id)
             ->lockForUpdate()
-            ->max('protocol_number');
+            ->first();
+    }
 
-        return (is_numeric($max) ? (int) $max : 0) + 1;
+    private function isUniqueConstraintViolation(QueryException $exception): bool
+    {
+        $sql_state = (string) ($exception->errorInfo[0] ?? '');
+        $message = $exception->getMessage();
+
+        return in_array($sql_state, ['23000', '23505'], true)
+            || str_contains($message, 'UNIQUE constraint failed')
+            || str_contains($message, 'duplicate key value violates unique constraint');
     }
 }
