@@ -103,6 +103,7 @@ final class VatRegisterService
 
     /**
      * Issues the next protocol number from a locked counter row; the row is created on first use.
+     * The create runs in a savepoint so a lost first-use race cannot abort the surrounding transaction on PostgreSQL.
      */
     private function nextProtocolNumber(ConnectionScopedModels $models, int $company_id, string $register_type, int $fiscal_year_id): int
     {
@@ -110,12 +111,16 @@ final class VatRegisterService
 
         if ($existing === null) {
             try {
-                $models->query(VatProtocolSequence::class)->withoutGlobalScopes()->create([
-                    'company_id' => $company_id,
-                    'register_type' => $register_type,
-                    'fiscal_year_id' => $fiscal_year_id,
-                    'last_number' => 0,
-                ]);
+                $models->model(VatProtocolSequence::class)->getConnection()->transaction(
+                    static function () use ($models, $company_id, $register_type, $fiscal_year_id): void {
+                        $models->query(VatProtocolSequence::class)->withoutGlobalScopes()->create([
+                            'company_id' => $company_id,
+                            'register_type' => $register_type,
+                            'fiscal_year_id' => $fiscal_year_id,
+                            'last_number' => 0,
+                        ]);
+                    },
+                );
             } catch (QueryException $exception) {
                 throw_unless($this->isUniqueConstraintViolation($exception), $exception);
             }

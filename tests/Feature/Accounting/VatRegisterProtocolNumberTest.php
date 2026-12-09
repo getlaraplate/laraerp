@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Modules\ERP\Casts\InvoiceDirection;
@@ -107,4 +108,32 @@ it('seeds the counter from existing entries', function (): void {
     postTaxedInvoice($company, $vat);
 
     expect(VatRegisterEntry::query()->withoutGlobalScopes()->max('protocol_number'))->toBe(8);
+});
+
+it('survives losing the first-use race on the counter row inside the posting transaction', function (): void {
+    [$company, $fiscal_year, $vat] = protocolTestScope();
+    $raced = false;
+
+    DB::listen(static function (QueryExecuted $query) use (&$raced, $company, $fiscal_year): void {
+        if ($raced || ! str_starts_with($query->sql, 'select') || ! str_contains($query->sql, ERPTables::VatProtocolSequences->value)) {
+            return;
+        }
+
+        $raced = true;
+        DB::table(ERPTables::VatProtocolSequences->value)->insert([
+            'company_id' => $company->id,
+            'register_type' => VatRegisterType::Sales->value,
+            'fiscal_year_id' => $fiscal_year->id,
+            'last_number' => 4,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    });
+
+    $invoice = postTaxedInvoice($company, $vat);
+
+    expect($raced)->toBeTrue()
+        ->and(VatRegisterEntry::query()->withoutGlobalScopes()->where('invoice_id', $invoice->id)->value('protocol_number'))->toBe(5)
+        ->and(VatProtocolSequence::query()->withoutGlobalScopes()->count())->toBe(1)
+        ->and(VatProtocolSequence::query()->withoutGlobalScopes()->firstOrFail()->last_number)->toBe(5);
 });
