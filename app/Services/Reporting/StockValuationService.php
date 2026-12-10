@@ -72,7 +72,8 @@ final class StockValuationService
     }
 
     /**
-     * Every row, in the screen order, read in chunks of 1000.
+     * Every row, in the screen order, read in chunks of 1000. The chunks are offset based: rows can be skipped or
+     * duplicated if stock levels are inserted or deleted while the export runs.
      *
      * @param  array{warehouse_id?: int|null}  $filters
      * @return Generator<int, array{item_id: int, item_name: string, sku: string, warehouse_id: int, warehouse_name: string, warehouse_code: string, quantity: string, weighted_avg_cost: string, value: string}>

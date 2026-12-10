@@ -118,3 +118,63 @@ it('computes the suggestions of 25 lines in at most 3 queries, equal to the per-
 it('returns no suggestions for an empty line set', function (): void {
     expect(app(BankReconciliationService::class)->suggestionsFor(collect()))->toBe([]);
 });
+
+it('includes payments exactly on the date and amount tolerance edges, in the batch and per line', function (): void {
+    $company = Company::query()->create([
+        'slug' => 'reco-edges',
+        'name' => 'Reco Edges',
+        'fiscal_country' => 'IT',
+        'default_currency' => 'EUR',
+    ]);
+    $party = Party::query()->create(['company_id' => $company->id, 'name' => 'Customer', 'is_customer' => true]);
+    $account = BankAccount::query()->create(['company_id' => $company->id, 'name' => 'Bank', 'currency' => 'EUR']);
+    $statement = BankStatement::query()->create(['company_id' => $company->id, 'bank_account_id' => $account->id]);
+    $line = BankStatementLine::query()->create([
+        'company_id' => $company->id,
+        'bank_statement_id' => $statement->id,
+        'booked_at' => '2026-05-10',
+        'amount_doc' => '100.0000',
+        'currency_doc' => 'EUR',
+        'amount_local' => '100.0000',
+        'currency_local' => 'EUR',
+        'fx_rate' => '1.00000000',
+    ]);
+
+    $make = static function (string $date, string $amount) use ($company, $party): int {
+        $payment = Payment::query()->create([
+            'company_id' => $company->id,
+            'party_id' => $party->id,
+            'direction' => PaymentDirection::Inbound,
+            'payment_date' => '2026-05-10',
+            'amount_doc' => $amount,
+            'currency_doc' => 'EUR',
+            'amount_local' => $amount,
+            'currency_local' => 'EUR',
+            'fx_rate' => '1.00000000',
+        ]);
+
+        // A date-only value, as a date column holds it on PostgreSQL and MySQL: SQLite would otherwise compare the
+        // stored date-time string with the bare window edge.
+        DB::table($payment->getTable())->where('id', $payment->id)->update(['payment_date' => $date]);
+
+        return (int) $payment->id;
+    };
+
+    $inside = [
+        $make('2026-05-05', '100.0000'),
+        $make('2026-05-15', '100.0000'),
+        $make('2026-05-10', '99.0000'),
+        $make('2026-05-10', '101.0000'),
+    ];
+    $make('2026-05-04', '100.0000');
+    $make('2026-05-16', '100.0000');
+    $make('2026-05-10', '98.9999');
+    $make('2026-05-10', '101.0001');
+
+    $service = app(BankReconciliationService::class);
+    $per_line = $service->suggestPayments($line)->pluck('id')->sort()->values()->all();
+    $batched = $service->suggestionsFor(BankStatementLine::query()->get())[(int) $line->id]->pluck('id')->sort()->values()->all();
+
+    expect($per_line)->toBe($inside)
+        ->and($batched)->toBe($inside);
+});

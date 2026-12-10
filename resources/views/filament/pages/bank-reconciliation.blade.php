@@ -18,9 +18,10 @@
     </form>
 
     <x-filament::section :heading="__('erp.reports.unmatchedStatementLines')">
-        @php($suggestionsByLine = $this->suggestedPaymentsByLine())
+        @php($lineModels = $this->unmatchedLineModels())
+        @php($suggestionsByLine = $this->suggestedPaymentsByLine($lineModels))
         <div class="space-y-2 text-sm">
-            @forelse ($this->unmatchedLines() as $lineId => $label)
+            @forelse ($this->unmatchedLines($lineModels) as $lineId => $label)
                 <div class="border-b py-2">
                     <div>{{ $label }}</div>
 

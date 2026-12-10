@@ -159,7 +159,8 @@ final class BankReconciliationService
 
     /**
      * The candidates of {@see suggestPayments()} for many lines in one payments query, keyed by line id. A line
-     * with no candidate maps to an empty collection.
+     * with no candidate maps to an empty collection. The OR-ed query is meant for a screenful of lines (the page passes
+     * at most 25): it grows with the number of lines.
      *
      * @param  Collection<int, BankStatementLine>  $lines
      * @return array<int, Collection<int, Payment>>
@@ -198,6 +199,9 @@ final class BankReconciliationService
     }
 
     /**
+     * The SQL form of the candidate rules. {@see isSuggestionCandidate()} is its in-memory mirror and must stay in
+     * sync with it.
+     *
      * @param  Builder<Payment>  $query
      */
     private function constrainSuggestions(Builder $query, BankStatementLine $line): void
@@ -220,6 +224,10 @@ final class BankReconciliationService
         $query->whereBetween('payment_date', [$from, $to]);
     }
 
+    /**
+     * The in-memory form of the candidate rules, used to split the batch result per line. It mirrors
+     * {@see constrainSuggestions()} and must stay in sync with it.
+     */
     private function isSuggestionCandidate(BankStatementLine $line, Payment $payment): bool
     {
         [$direction, $min_amount, $max_amount, $from, $to] = $this->suggestionWindow($line);
