@@ -118,6 +118,7 @@ final readonly class InvoicePostingService
 
             $this->applySalesOrderInvoicingProgress($models, $locked, $lines, true);
             $invoice->journal_entry_id = $this->modelId($entry);
+            $models->query(Invoice::class)->whereKey($locked->id)->update(['journal_entry_id' => $invoice->journal_entry_id]);
 
             $this->outbox_recorder->record($locked, 'erp.invoice.posted', [
                 'company_id' => (int) $locked->company_id,

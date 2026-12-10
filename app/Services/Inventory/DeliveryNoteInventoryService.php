@@ -69,7 +69,7 @@ final readonly class DeliveryNoteInventoryService
 
             if ($locked->direction === DeliveryNoteDirection::Inbound) {
                 $this->postInboundMovements($models, $locked, $lines);
-                $note->inventory_posted_at = now();
+                $this->markInventoryPosted($models, $locked, $note);
 
                 return;
             }
@@ -111,7 +111,7 @@ final readonly class DeliveryNoteInventoryService
                 }
             }
 
-            $note->inventory_posted_at = now();
+            $this->markInventoryPosted($models, $locked, $note);
         });
     }
 
@@ -176,6 +176,20 @@ final readonly class DeliveryNoteInventoryService
 
             $note->inventory_posted_at = null;
         });
+    }
+
+    /**
+     * Persists the idempotency marker inside the posting transaction, so a
+     * concurrent post of the same note sees it once the row lock is released,
+     * and mirrors the same value on the caller's instance for its later save.
+     */
+    private function markInventoryPosted(ConnectionScopedModels $models, DeliveryNote $locked, DeliveryNote $note): void
+    {
+        $note->inventory_posted_at = now();
+
+        $models->query(DeliveryNote::class)
+            ->whereKey($locked->id)
+            ->update(['inventory_posted_at' => $note->getAttributes()['inventory_posted_at']]);
     }
 
     /**
