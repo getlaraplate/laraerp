@@ -51,7 +51,7 @@ final class EditBankStatement extends EditRecord
                 ->action(function (array $data): void {
                     /** @var BankStatement $statement */
                     $statement = $this->record;
-                    ImportBankStatementJob::dispatch($statement->id, (string) $data['file'], (string) ($data['format'] ?? 'auto'));
+                    ImportBankStatementJob::dispatch($statement->id, (string) $data['file'], (string) ($data['format'] ?? 'auto'), auth()->id() !== null ? (int) auth()->id() : null);
 
                     Notification::make()
                         ->title(__('erp.messages.statementImportQueued'))

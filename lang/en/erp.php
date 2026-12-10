@@ -343,6 +343,7 @@ return [
         'importedStatementLines' => 'Imported :count bank statement lines',
         'eInvoiceQueued' => 'E-invoice queued for submission: :provider',
         'statementImportQueued' => 'Bank statement import queued',
+        'statementImportFailed' => 'Bank statement import failed: :reason',
         'invoicePosted' => 'Invoice posted',
         'invoiceUnposted' => 'Invoice unposted',
         'journalReversed' => 'Journal reversed',

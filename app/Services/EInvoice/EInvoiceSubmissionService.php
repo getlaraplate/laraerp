@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\ERP\Services\EInvoice;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
 use Modules\ERP\Casts\EInvoiceSubmissionStatus;
 use Modules\ERP\Casts\InvoiceDirection;
@@ -14,6 +15,7 @@ use Modules\ERP\Models\Company;
 use Modules\ERP\Models\EInvoiceSubmission;
 use Modules\ERP\Models\Invoice;
 use Modules\ERP\Models\Party;
+use Modules\ERP\Scopes\BelongsToCompanyScope;
 use Modules\ERP\Support\ConnectionScopedModels;
 use Modules\ERP\Support\ConnectionScopedTransaction;
 use Modules\ERP\Support\ErpConnectionContext;
@@ -39,19 +41,7 @@ final readonly class EInvoiceSubmissionService
             $models->model(Party::class);
             $locked = $invoice_query->whereKey($invoice->id)->lockForUpdate()->firstOrFail();
 
-            if ($locked->posted_at === null) {
-                throw ValidationException::withMessages([
-                    'invoice' => ['Only posted invoices can be submitted as e-invoices.'],
-                ]);
-            }
-
-            if ($locked->direction !== InvoiceDirection::Sale) {
-                throw ValidationException::withMessages([
-                    'invoice' => ['Only sale invoices can be submitted as e-invoices.'],
-                ]);
-            }
-
-            $this->validateFatturaPaReadiness($locked);
+            $this->assertSubmittable($locked);
 
             $has_active_submission = $locked->eInvoiceSubmissions()
                 ->whereIn('status', [
@@ -81,18 +71,34 @@ final readonly class EInvoiceSubmissionService
     }
 
     /**
-     * Builds the payload and calls the provider for a `Queued` submission, then records the outcome.
-     * Any other status is left untouched, so a re-delivered job cannot submit twice. A provider failure
-     * leaves the row as `Error` with the reason in the response payload.
+     * Claims a `Queued` submission atomically (`Queued` to `Submitted` with no external id yet), re-checks the
+     * preconditions of the synchronous path, then builds the payload, calls the provider and records the outcome.
+     * Only the job that wins the claim transmits, so a retried or duplicate job does nothing. A provider failure
+     * leaves `Error` with the reason in the response payload.
      */
     public function process(EInvoiceSubmission $submission): EInvoiceSubmission
     {
-        if ($submission->status !== EInvoiceSubmissionStatus::Queued) {
+        $claimed = $this->submissionQuery()
+            ->whereKey($submission->getKey())
+            ->where('status', EInvoiceSubmissionStatus::Queued->value)
+            ->update([
+                'status' => EInvoiceSubmissionStatus::Submitted->value,
+                'submitted_at' => now(),
+            ]);
+
+        $submission->refresh();
+
+        if ($claimed !== 1) {
             return $submission;
         }
 
         try {
-            $invoice = $this->connection_context->model(Invoice::class)->newQuery()->findOrFail($submission->invoice_id);
+            $invoice = $this->connection_context->model(Invoice::class)->newQuery()
+                ->withoutGlobalScope(BelongsToCompanyScope::class)
+                ->findOrFail($submission->invoice_id);
+
+            $this->assertSubmittable($invoice);
+
             $result = $this->provider->submit($this->provider->prepare($invoice));
 
             $submission->external_id = $result->externalId;
@@ -110,10 +116,28 @@ final readonly class EInvoiceSubmissionService
             $submission->response_payload = ['message' => $exception->getMessage(), 'raw' => null];
         }
 
-        $submission->submitted_at = now();
         $submission->save();
 
         return $submission;
+    }
+
+    /**
+     * Marks a claimed submission whose transmission never reported back (worker killed, timeout) as `Error`, so
+     * the operator can act on it from the existing error path.
+     */
+    public function markOutcomeUnknown(int $submission_id): void
+    {
+        $this->submissionQuery()
+            ->whereKey($submission_id)
+            ->where('status', EInvoiceSubmissionStatus::Submitted->value)
+            ->whereNull('external_id')
+            ->update([
+                'status' => EInvoiceSubmissionStatus::Error->value,
+                'response_payload' => json_encode([
+                    'message' => 'Outcome unknown: verify on the provider before resubmitting.',
+                    'raw' => null,
+                ], JSON_THROW_ON_ERROR),
+            ]);
     }
 
     public function refresh(EInvoiceSubmission $submission): EInvoiceSubmission
@@ -217,6 +241,32 @@ final readonly class EInvoiceSubmissionService
         $section = $payload[$key] ?? [];
 
         return is_array($section) ? $section : [];
+    }
+
+    /**
+     * @return Builder<EInvoiceSubmission>
+     */
+    private function submissionQuery(): Builder
+    {
+        return $this->connection_context->model(EInvoiceSubmission::class)->newQuery()
+            ->withoutGlobalScope(BelongsToCompanyScope::class);
+    }
+
+    private function assertSubmittable(Invoice $invoice): void
+    {
+        if ($invoice->posted_at === null) {
+            throw ValidationException::withMessages([
+                'invoice' => ['Only posted invoices can be submitted as e-invoices.'],
+            ]);
+        }
+
+        if ($invoice->direction !== InvoiceDirection::Sale) {
+            throw ValidationException::withMessages([
+                'invoice' => ['Only sale invoices can be submitted as e-invoices.'],
+            ]);
+        }
+
+        $this->validateFatturaPaReadiness($invoice);
     }
 
     private function mapRemoteStatus(

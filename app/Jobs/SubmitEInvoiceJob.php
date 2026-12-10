@@ -10,7 +10,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Modules\ERP\Models\EInvoiceSubmission;
+use Modules\ERP\Scopes\BelongsToCompanyScope;
 use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Throwable;
 
 /**
  * Builds the e-invoice payload and calls the provider for one `Queued` submission, outside any invoice lock.
@@ -38,12 +40,17 @@ final class SubmitEInvoiceJob implements ShouldBeUnique, ShouldQueue
 
     public function handle(EInvoiceSubmissionService $service): void
     {
-        $submission = EInvoiceSubmission::query()->withoutGlobalScopes()->find($this->submissionId);
+        $submission = EInvoiceSubmission::query()->withoutGlobalScope(BelongsToCompanyScope::class)->find($this->submissionId);
 
         if ($submission === null) {
             return;
         }
 
         $service->process($submission);
+    }
+
+    public function failed(Throwable $exception): void
+    {
+        resolve(EInvoiceSubmissionService::class)->markOutcomeUnknown($this->submissionId);
     }
 }

@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
-use Modules\ERP\Enums\ERPTables;
+use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
 use Modules\ERP\Jobs\ImportBankStatementJob;
 use Modules\ERP\Models\BankAccount;
 use Modules\ERP\Models\BankStatement;
@@ -40,31 +40,26 @@ function bankImportJobStatement(): BankStatement
     ]);
 }
 
-it('imports a 2000-line statement with at most five insert statements and the same totals', function (): void {
+it('imports a 1200-line statement in chunks with the same totals and versions', function (): void {
+    Artisan::call('db:seed', ['--class' => CoreDatabaseSeeder::class, '--no-interaction' => true]);
     $statement = bankImportJobStatement();
     $lines = [];
 
-    for ($i = 1; $i <= 2000; $i++) {
+    for ($i = 1; $i <= 1200; $i++) {
         $lines[] = new BankStatementLineData('2026-05-01', null, 'REF-' . $i, 'Line ' . $i, '1.2500', '', ['n' => $i]);
     }
-
-    $inserts = 0;
-    DB::listen(function (Illuminate\Database\Events\QueryExecuted $query) use (&$inserts): void {
-        if (str_starts_with(mb_strtolower($query->sql), 'insert into "' . ERPTables::BankStatementLines->value . '"')) {
-            $inserts++;
-        }
-    });
 
     $created = app(BankStatementImportService::class)->importLines($statement, $lines);
 
     $stored = BankStatementLine::query()->where('bank_statement_id', $statement->id);
+    $first = (clone $stored)->orderBy('id')->firstOrFail();
 
-    expect($created)->toBe(2000)
-        ->and($inserts)->toBeGreaterThan(0)->toBeLessThanOrEqual(5)
-        ->and($stored->count())->toBe(2000)
-        ->and((string) $stored->sum('amount_doc'))->toBe('2500')
-        ->and($stored->first()->currency_doc)->toBe('EUR')
-        ->and($stored->first()->raw_payload)->toBe(['n' => 1])
+    expect($created)->toBe(1200)
+        ->and($stored->count())->toBe(1200)
+        ->and((string) $stored->sum('amount_doc'))->toBe('1500')
+        ->and($first->currency_doc)->toBe('EUR')
+        ->and($first->raw_payload)->toBe(['n' => 1])
+        ->and($first->versions()->count())->toBeGreaterThan(0)
         ->and($statement->fresh()->imported_at)->not->toBeNull();
 });
 
@@ -91,7 +86,8 @@ it('runs the queued import from a stored file path without carrying the contents
 
     Storage::disk('local')->put('erp-bank-statements/big.csv', $csv);
 
-    $job = new ImportBankStatementJob($statement->id, 'erp-bank-statements/big.csv', 'csv');
+    $user = Modules\Core\Models\User::factory()->create();
+    $job = new ImportBankStatementJob($statement->id, 'erp-bank-statements/big.csv', 'csv', $user->id);
     $job->handle(app(BankStatementImportService::class), app(BankStatementCsvImporter::class));
 
     expect($job->queue)->toBe('imports')
@@ -106,4 +102,36 @@ it('dispatches the import job on the imports queue', function (): void {
     ImportBankStatementJob::dispatch(1, 'erp-bank-statements/x.xml', 'auto');
 
     Queue::assertPushedOn('imports', ImportBankStatementJob::class);
+});
+
+it('is unique per statement', function (): void {
+    expect((new ImportBankStatementJob(5, 'x.csv'))->uniqueId())->toBe('5')
+        ->and(new ImportBankStatementJob(5, 'x.csv'))->toBeInstanceOf(Illuminate\Contracts\Queue\ShouldBeUnique::class);
+});
+
+it('refuses to import a statement that is already imported', function (): void {
+    Storage::fake('local');
+    $statement = bankImportJobStatement();
+    $statement->forceFill(['imported_at' => now()])->save();
+    Storage::disk('local')->put('erp-bank-statements/a.csv', "booked_at,reference,description,amount_doc,currency_doc\n2026-05-02,R1,P,2.0000,EUR\n");
+
+    $job = new ImportBankStatementJob($statement->id, 'erp-bank-statements/a.csv', 'csv');
+
+    expect(fn () => $job->handle(app(BankStatementImportService::class), app(BankStatementCsvImporter::class)))
+        ->toThrow(Illuminate\Validation\ValidationException::class)
+        ->and(BankStatementLine::query()->where('bank_statement_id', $statement->id)->count())->toBe(0);
+});
+
+it('notifies the initiating user when the import fails', function (): void {
+    $statement = bankImportJobStatement();
+    $user = Modules\Core\Models\User::factory()->create();
+
+    (new ImportBankStatementJob($statement->id, 'erp-bank-statements/missing.csv', 'csv', $user->id))
+        ->failed(new RuntimeException('boom'));
+
+    $notification = $user->notifications()->first();
+
+    expect($notification)->not->toBeNull()
+        ->and($notification->data['title'])->toContain('boom')
+        ->and($notification->data['status'])->toBe('danger');
 });

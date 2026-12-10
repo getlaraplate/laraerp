@@ -107,7 +107,14 @@ final class ErpDomainActionRegistrar
 
             $format = is_string($payload['format'] ?? null) ? $payload['format'] : 'auto';
 
-            ImportBankStatementJob::dispatch($record->id, $file->store('erp-bank-statements', 'local'), $format);
+            $stored_path = $file->store('erp-bank-statements', 'local');
+
+            throw_if(
+                $stored_path === false,
+                ValidationException::withMessages(['file' => ['The uploaded bank statement could not be stored.']]),
+            );
+
+            ImportBankStatementJob::dispatch($record->id, $stored_path, $format, $user->id);
 
             return ['queued' => true];
         });

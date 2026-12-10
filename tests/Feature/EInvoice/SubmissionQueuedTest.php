@@ -187,3 +187,77 @@ it('gives the Aruba provider bounded connect and total timeouts', function (): v
 
     expect($timeouts)->toBe([7, 5]);
 });
+
+it('does not call the provider when a claimed submission is processed again', function (): void {
+    Queue::fake();
+    $invoice = queuedSubmissionInvoice();
+    $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+    $submission->forceFill(['status' => EInvoiceSubmissionStatus::Submitted])->save();
+    bindProviderDouble(function (Mockery\MockInterface $provider): void {
+        $provider->shouldNotReceive('prepare');
+        $provider->shouldNotReceive('submit');
+    });
+
+    (new SubmitEInvoiceJob($submission->id))->handle(app(EInvoiceSubmissionService::class));
+
+    expect($submission->refresh()->status)->toBe(EInvoiceSubmissionStatus::Submitted)
+        ->and($submission->external_id)->toBeNull();
+});
+
+it('marks a claimed submission as error when the job fails', function (): void {
+    Queue::fake();
+    $invoice = queuedSubmissionInvoice();
+    $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+    $submission->forceFill(['status' => EInvoiceSubmissionStatus::Submitted])->save();
+
+    (new SubmitEInvoiceJob($submission->id))->failed(new RuntimeException('killed'));
+
+    $submission->refresh();
+
+    expect($submission->status)->toBe(EInvoiceSubmissionStatus::Error)
+        ->and($submission->response_payload['message'])->toContain('verify on the provider');
+});
+
+it('does not touch a submission that already has an outcome when the job fails', function (): void {
+    Queue::fake();
+    $submission = app(EInvoiceSubmissionService::class)->submit(queuedSubmissionInvoice());
+    (new SubmitEInvoiceJob($submission->id))->handle(app(EInvoiceSubmissionService::class));
+
+    (new SubmitEInvoiceJob($submission->id))->failed(new RuntimeException('late'));
+
+    expect($submission->refresh()->status)->toBe(EInvoiceSubmissionStatus::Submitted);
+});
+
+it('refuses to transmit an invoice that was unposted after queuing', function (): void {
+    Queue::fake();
+    $invoice = queuedSubmissionInvoice();
+    $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+    $invoice->forceFill(['posted_at' => null])->save();
+    bindProviderDouble(function (Mockery\MockInterface $provider): void {
+        $provider->shouldNotReceive('prepare');
+        $provider->shouldNotReceive('submit');
+    });
+
+    (new SubmitEInvoiceJob($submission->id))->handle(app(EInvoiceSubmissionService::class));
+
+    $submission->refresh();
+
+    expect($submission->status)->toBe(EInvoiceSubmissionStatus::Error)
+        ->and($submission->response_payload['message'])->toContain('posted');
+});
+
+it('leaves queued and claimed submissions out of the status refresh command', function (): void {
+    Queue::fake();
+    $invoice = queuedSubmissionInvoice();
+    $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+
+    $this->artisan('erp:einvoice:refresh-statuses', ['--provider' => $submission->provider_code, '--dry-run' => true])
+        ->expectsOutputToContain('Matched 0 open')
+        ->assertSuccessful();
+
+    $submission->forceFill(['status' => EInvoiceSubmissionStatus::Submitted])->save();
+
+    $this->artisan('erp:einvoice:refresh-statuses', ['--provider' => $submission->provider_code, '--dry-run' => true])
+        ->expectsOutputToContain('Matched 0 open')
+        ->assertSuccessful();
+});

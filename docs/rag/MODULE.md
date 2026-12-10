@@ -289,6 +289,8 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 -   `EInvoiceSubmission` model + `EInvoiceSubmissionStatus` enum
 -   Stub provider binding and deterministic local submission workflow
 -   Filament actions for posted sale invoice submit / status refresh
+-   Submitting is asynchronous: `EInvoiceSubmissionService::submit` validates under the invoice lock and records a `Queued` submission (which already blocks a second submission), then `SubmitEInvoiceJob` (queue `default`, unique per submission) claims it atomically (`Queued` to `Submitted` with no external id yet), re-checks that the invoice is still a posted sale invoice with complete FatturaPA data, calls the provider outside any lock and stores `external_id` and `Submitted`, or `Error` with the reason in `response_payload`. A retried or duplicate job on a non-`Queued` row never transmits; if the job fails after the claim the row becomes `Error` ("outcome unknown: verify on the provider before resubmitting"). `erp:einvoice:refresh-statuses` only polls `Submitted` rows that have an `external_id`
+-   Bank statement uploads (Filament action or `import_file` domain action) are stored on the `local` disk and imported by `ImportBankStatementJob` (queue `imports`, 600 s, unique per statement, refused when the statement is already imported); lines are created through the model in one transaction per 500 lines, and the initiating user gets a database notification on success or failure
 -   Phase 2C FatturaPA readiness: fiscal schema fields on company/party/invoice, `FatturaPaAnagraphicMapper`, `FatturaPaXmlBuilder`, vendored official FPR12 v1.2.3 XSD resources, and local `fatturapa` driver validation
 -   `aruba` driver: production-oriented adapter for Aruba v2-style upload (`dataFile`), notifications polling, optional auth signin, provider callbacks, and conservation availability metadata in `response_payload`
 -   `POST /api/v1/erp/einvoice/aruba/callbacks` applies signed provider callbacks when `ERP_EINVOICE_ARUBA_CALLBACK_API_KEY` is configured
@@ -446,7 +448,7 @@ services and in `ERPModelPolicy`.
 
 | Entity | Actions |
 |--------|---------|
-| `Invoice` | `post`, `unpost`, `submitEInvoice`, `refreshEInvoice` |
+| `Invoice` | `post`, `unpost`, `submitEInvoice` (returns the `Queued` submission; the provider call runs in a job), `refreshEInvoice` |
 | `DeliveryNote` | `post`, `unpost` |
 | `JournalEntry` | `reverse` — requires a `reversal_reason` in the payload |
 | `FiscalPeriod` | `close`, `reopen` |
@@ -459,7 +461,7 @@ services and in `ERPModelPolicy`.
 | `PaymentRequest` | `send` |
 | `PaymentRun` | `export_sepa`, `export_cbi_bonifici` — stream a file |
 | `Task` | `export_ics` — streams a file |
-| `BankStatement` | `import_file` — consumes a `multipart/form-data` upload |
+| `BankStatement` | `import_file` — consumes a `multipart/form-data` upload and returns `{"queued": true}`; the import runs in a job |
 
 \* `approve` overrides Core's generic verb, which votes on a pending `Modification`. Here it
 advances the return from Draft to Approved. Both models declare the override, and neither may

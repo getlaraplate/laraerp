@@ -40,10 +40,8 @@ final class EInvoiceRefreshStatusesCommand extends Command
 
         $query = EInvoiceSubmission::query()
             ->where('provider_code', $provider_code)
-            ->whereIn('status', [
-                EInvoiceSubmissionStatus::Queued->value,
-                EInvoiceSubmissionStatus::Submitted->value,
-            ])
+            ->where('status', EInvoiceSubmissionStatus::Submitted->value)
+            ->whereNotNull('external_id')
             ->oldest('id')
             ->limit($limit);
 

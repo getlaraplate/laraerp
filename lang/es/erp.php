@@ -343,6 +343,7 @@ return [
         'importedStatementLines' => 'Importadas :count líneas del extracto',
         'eInvoiceQueued' => 'Factura electrónica en cola para el envío: :provider',
         'statementImportQueued' => 'Importación del extracto en cola',
+        'statementImportFailed' => 'La importación del extracto falló: :reason',
         'invoicePosted' => 'Factura contabilizada',
         'invoiceUnposted' => 'Contabilización de la factura anulada',
         'journalReversed' => 'Asiento revertido',
