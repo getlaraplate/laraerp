@@ -11,6 +11,7 @@ use Illuminate\Validation\ValidationException;
 use Modules\Core\Models\User;
 use Modules\Core\Services\Crud\DomainActionRegistry;
 use Modules\ERP\Casts\EInvoiceSubmissionStatus;
+use Modules\ERP\Jobs\ImportBankStatementJob;
 use Modules\ERP\Models\BankStatement;
 use Modules\ERP\Models\DeliveryNote;
 use Modules\ERP\Models\DocumentSequence;
@@ -28,7 +29,6 @@ use Modules\ERP\Models\Task;
 use Modules\ERP\Services\Accounting\DocumentSequenceResetService;
 use Modules\ERP\Services\Accounting\FiscalPeriodCloser;
 use Modules\ERP\Services\Accounting\JournalPostingService;
-use Modules\ERP\Services\Banking\BankStatementImportService;
 use Modules\ERP\Services\Calendar\TaskIcsExporter;
 use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
 use Modules\ERP\Services\Payments\CbiBonificiExporter;
@@ -107,7 +107,9 @@ final class ErpDomainActionRegistrar
 
             $format = is_string($payload['format'] ?? null) ? $payload['format'] : 'auto';
 
-            return ['imported_lines' => resolve(BankStatementImportService::class)->importFile($record, $file->getRealPath(), $format)];
+            ImportBankStatementJob::dispatch($record->id, $file->store('erp-bank-statements', 'local'), $format);
+
+            return ['queued' => true];
         });
     }
 

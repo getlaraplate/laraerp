@@ -9,6 +9,9 @@ return [
     // See docs/database-connection-affinity-audit.md.
     'model_connections' => [],
     'einvoice' => [
+        // Total timeout in seconds of one HTTP call to the e-invoice provider (connect timeout is fixed at 5 s).
+        // The submission job runs the provider calls with a 85 s job timeout: keep this well below it.
+        'http_timeout_seconds' => max(1, (int) env('ERP_EINVOICE_HTTP_TIMEOUT_SECONDS', 20)),
         'driver' => env('ERP_EINVOICE_DRIVER', 'stub'),
         'aruba' => [
             'base_url' => env('ERP_EINVOICE_ARUBA_BASE_URL'),

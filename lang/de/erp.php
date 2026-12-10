@@ -341,6 +341,8 @@ return [
         'fiscalPeriodReopened' => 'Buchungsperiode wieder geöffnet',
         'fiscalYearClosed' => 'Geschäftsjahr abgeschlossen',
         'importedStatementLines' => ':count Auszugspositionen importiert',
+        'eInvoiceQueued' => 'E-Rechnung zur Übermittlung eingereiht: :provider',
+        'statementImportQueued' => 'Import des Kontoauszugs eingereiht',
         'invoicePosted' => 'Rechnung gebucht',
         'invoiceUnposted' => 'Rechnungsbuchung aufgehoben',
         'journalReversed' => 'Buchung storniert',

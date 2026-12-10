@@ -341,6 +341,8 @@ return [
         'fiscalPeriodReopened' => 'Periodo contabile riaperto',
         'fiscalYearClosed' => 'Esercizio chiuso',
         'importedStatementLines' => 'Importate :count righe di estratto conto',
+        'eInvoiceQueued' => 'Fattura elettronica in coda per l\'invio: :provider',
+        'statementImportQueued' => 'Importazione dell\'estratto conto in coda',
         'invoicePosted' => 'Fattura registrata',
         'invoiceUnposted' => 'Registrazione della fattura annullata',
         'journalReversed' => 'Registrazione stornata',

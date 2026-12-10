@@ -167,6 +167,7 @@ final class EditInvoice extends EditRecord
                     && $this->record->direction === InvoiceDirection::Sale
                     && ! $this->record->eInvoiceSubmissions()
                         ->whereIn('status', [
+                            EInvoiceSubmissionStatus::Queued->value,
                             EInvoiceSubmissionStatus::Submitted->value,
                             EInvoiceSubmissionStatus::Accepted->value,
                         ])
@@ -177,7 +178,7 @@ final class EditInvoice extends EditRecord
                     $this->record->refresh();
 
                     Notification::make()
-                        ->title(__('erp.messages.eInvoiceSubmitted', ['provider' => $submission->provider_code, 'id' => $submission->external_id ?? __('erp.messages.pending')]))
+                        ->title(__('erp.messages.eInvoiceQueued', ['provider' => $submission->provider_code]))
                         ->success()
                         ->send();
                 }),

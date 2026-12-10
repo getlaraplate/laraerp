@@ -341,6 +341,8 @@ return [
         'fiscalPeriodReopened' => 'Fiscal period reopened',
         'fiscalYearClosed' => 'Fiscal year closed',
         'importedStatementLines' => 'Imported :count bank statement lines',
+        'eInvoiceQueued' => 'E-invoice queued for submission: :provider',
+        'statementImportQueued' => 'Bank statement import queued',
         'invoicePosted' => 'Invoice posted',
         'invoiceUnposted' => 'Invoice unposted',
         'journalReversed' => 'Journal reversed',

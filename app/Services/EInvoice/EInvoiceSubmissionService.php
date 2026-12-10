@@ -9,6 +9,7 @@ use Modules\ERP\Casts\EInvoiceSubmissionStatus;
 use Modules\ERP\Casts\InvoiceDirection;
 use Modules\ERP\Contracts\EInvoiceProvider;
 use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Modules\ERP\Jobs\SubmitEInvoiceJob;
 use Modules\ERP\Models\Company;
 use Modules\ERP\Models\EInvoiceSubmission;
 use Modules\ERP\Models\Invoice;
@@ -16,6 +17,7 @@ use Modules\ERP\Models\Party;
 use Modules\ERP\Support\ConnectionScopedModels;
 use Modules\ERP\Support\ConnectionScopedTransaction;
 use Modules\ERP\Support\ErpConnectionContext;
+use Throwable;
 
 final readonly class EInvoiceSubmissionService
 {
@@ -24,9 +26,13 @@ final readonly class EInvoiceSubmissionService
         private ErpConnectionContext $connection_context,
     ) {}
 
+    /**
+     * Validates the invoice and records a `Queued` submission; the XML build and the provider call run in
+     * {@see SubmitEInvoiceJob}, outside the invoice lock.
+     */
     public function submit(Invoice $invoice): EInvoiceSubmission
     {
-        return ConnectionScopedTransaction::run($invoice, function (ConnectionScopedModels $models) use ($invoice): EInvoiceSubmission {
+        $submission = ConnectionScopedTransaction::run($invoice, function (ConnectionScopedModels $models) use ($invoice): EInvoiceSubmission {
             $invoice_query = $models->query(Invoice::class);
             $submission_query = $models->query(EInvoiceSubmission::class);
             $models->model(Company::class);
@@ -49,6 +55,7 @@ final readonly class EInvoiceSubmissionService
 
             $has_active_submission = $locked->eInvoiceSubmissions()
                 ->whereIn('status', [
+                    EInvoiceSubmissionStatus::Queued->value,
                     EInvoiceSubmissionStatus::Submitted->value,
                     EInvoiceSubmissionStatus::Accepted->value,
                 ])
@@ -60,24 +67,53 @@ final readonly class EInvoiceSubmissionService
                 ]);
             }
 
-            $payload = $this->provider->prepare($locked);
-            $result = $this->provider->submit($payload);
-
             return $submission_query->create([
                 'company_id' => $locked->company_id,
                 'invoice_id' => $locked->id,
                 'provider_code' => $this->provider->code(),
-                'external_id' => $result->externalId,
-                'status' => $result->success
-                    ? EInvoiceSubmissionStatus::Submitted
-                    : EInvoiceSubmissionStatus::Error,
-                'submitted_at' => now(),
-                'response_payload' => [
-                    'message' => $result->message,
-                    'raw' => $result->raw,
-                ],
+                'status' => EInvoiceSubmissionStatus::Queued,
             ]);
         });
+
+        SubmitEInvoiceJob::dispatch($submission->id);
+
+        return $submission;
+    }
+
+    /**
+     * Builds the payload and calls the provider for a `Queued` submission, then records the outcome.
+     * Any other status is left untouched, so a re-delivered job cannot submit twice. A provider failure
+     * leaves the row as `Error` with the reason in the response payload.
+     */
+    public function process(EInvoiceSubmission $submission): EInvoiceSubmission
+    {
+        if ($submission->status !== EInvoiceSubmissionStatus::Queued) {
+            return $submission;
+        }
+
+        try {
+            $invoice = $this->connection_context->model(Invoice::class)->newQuery()->findOrFail($submission->invoice_id);
+            $result = $this->provider->submit($this->provider->prepare($invoice));
+
+            $submission->external_id = $result->externalId;
+            $submission->status = $result->success
+                ? EInvoiceSubmissionStatus::Submitted
+                : EInvoiceSubmissionStatus::Error;
+            $submission->response_payload = [
+                'message' => $result->message,
+                'raw' => $result->raw,
+            ];
+        } catch (Throwable $exception) {
+            report($exception);
+
+            $submission->status = EInvoiceSubmissionStatus::Error;
+            $submission->response_payload = ['message' => $exception->getMessage(), 'raw' => null];
+        }
+
+        $submission->submitted_at = now();
+        $submission->save();
+
+        return $submission;
     }
 
     public function refresh(EInvoiceSubmission $submission): EInvoiceSubmission

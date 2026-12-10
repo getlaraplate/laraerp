@@ -99,6 +99,7 @@ E-invoice provider configuration is read through Laravel config/env:
 -   `ERP_EINVOICE_ARUBA_SIGNATURE_CREDENTIAL` / `ERP_EINVOICE_ARUBA_SIGNATURE_DOMAIN`: optional Aruba signature parameters
 -   `ERP_EINVOICE_ARUBA_SENDER_PIVA`: optional sender VAT override; defaults to company fiscal country + tax id
 -   `ERP_EINVOICE_ARUBA_SKIP_EXTRA_SCHEMA` / `ERP_EINVOICE_ARUBA_DRY_RUN`: optional upload flags
+-   `ERP_EINVOICE_HTTP_TIMEOUT_SECONDS`: total timeout of one HTTP call to the e-invoice provider (`erp.einvoice.http_timeout_seconds`), default `20`; the connect timeout is fixed at 5 s. Submission runs in `SubmitEInvoiceJob` (queue `default`, 85 s job timeout, below the 90 s of the `supervisor-default` Horizon supervisor), so keep this well below it
 -   `ERP_STOCK_RESERVATION_SOFT_TTL`: minutes a soft stock reservation holds stock back before it lapses (`erp.stock_reservation.soft_ttl`), default `1440`; read by whoever creates the soft hold, so keep it well above the payment window
 
 Per-company ERP settings are stored in `companies.settings` (JSON). Use `ErpCompanySettings` to read dotted keys (e.g. `erp.three_way_match.price_tolerance_percent`).
@@ -261,6 +262,8 @@ configured once in the root `composer.json`, and the module is analysed and form
 -   `EInvoiceSubmission` model + `EInvoiceSubmissionStatus` enum
 -   Stub provider binding and deterministic local submission workflow
 -   Filament actions for posted sale invoice submit / status refresh
+-   Submission is asynchronous: submitting validates the invoice and records an `EInvoiceSubmission` with status `Queued` (a `Queued` row also blocks a second submission), then `SubmitEInvoiceJob` (queue `default`, unique per submission) builds the payload, calls the provider outside any invoice lock and sets `Submitted`, or `Error` with the reason in `response_payload`. A re-delivered job on a non-`Queued` row does nothing
+-   Bank statement files uploaded from the Filament action (or the `import_file` domain action) are stored on the `local` disk and imported by `ImportBankStatementJob` (queue `imports`, 600 s timeout); the payload carries the statement id and the stored path, never the file contents. Lines are written in chunked inserts of 500 rows (`BankStatementImportService::INSERT_CHUNK_SIZE`)
 -   Phase 2C FatturaPA readiness: fiscal schema fields on company/party/invoice, `FatturaPaAnagraphicMapper`, `FatturaPaXmlBuilder`, vendored official FPR12 v1.2.3 XSD resources, and local `fatturapa` driver validation
 -   `aruba` driver: production-oriented adapter for Aruba v2-style upload (`dataFile`), notifications polling, optional auth signin, provider callbacks, and conservation availability metadata in `response_payload`
 -   `POST /api/v1/erp/einvoice/aruba/callbacks` applies signed provider callbacks when `ERP_EINVOICE_ARUBA_CALLBACK_API_KEY` is configured

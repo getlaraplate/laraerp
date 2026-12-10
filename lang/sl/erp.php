@@ -341,6 +341,8 @@ return [
         'fiscalPeriodReopened' => 'Obračunsko obdobje ponovno odprto',
         'fiscalYearClosed' => 'Poslovno leto zaprto',
         'importedStatementLines' => 'Uvoženih :count postavk izpiska',
+        'eInvoiceQueued' => 'E-račun je v čakalni vrsti za pošiljanje: :provider',
+        'statementImportQueued' => 'Uvoz izpiska je v čakalni vrsti',
         'invoicePosted' => 'Račun knjižen',
         'invoiceUnposted' => 'Knjiženje računa razveljavljeno',
         'journalReversed' => 'Knjižba stornirana',

@@ -341,6 +341,8 @@ return [
         'fiscalPeriodReopened' => 'Periodo fiscal reabierto',
         'fiscalYearClosed' => 'Ejercicio cerrado',
         'importedStatementLines' => 'Importadas :count líneas del extracto',
+        'eInvoiceQueued' => 'Factura electrónica en cola para el envío: :provider',
+        'statementImportQueued' => 'Importación del extracto en cola',
         'invoicePosted' => 'Factura contabilizada',
         'invoiceUnposted' => 'Contabilización de la factura anulada',
         'journalReversed' => 'Asiento revertido',
