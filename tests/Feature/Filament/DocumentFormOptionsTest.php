@@ -110,15 +110,13 @@ it('scopes sales order lines to the selected order and the current company', fun
         ->and(OrderLineOptions::search('', null))->toBe([])
         ->and(OrderLineOptions::search('B line', $order_a->id))->toBe([])
         ->and(OrderLineOptions::search('B line', $order_b->id))->toBe([$b_line->id => "{$b_line->id} - B line"])
-        ->and(OrderLineOptions::label($b_line->id, $order_b->id))->toBe("{$b_line->id} - B line")
-        ->and(OrderLineOptions::label($b_line->id, $order_a->id))->toBeNull()
-        ->and(OrderLineOptions::label($b_line->id, null))->toBeNull();
+        ->and(OrderLineOptions::label($b_line->id))->toBe("{$b_line->id} - B line");
 
     app()->instance('erp.current_company_id', Company::factory()->create()->id);
 
     try {
         expect(OrderLineOptions::search('', $order_a->id))->toBe([])
-            ->and(OrderLineOptions::label($b_line->id, $order_b->id))->toBeNull();
+            ->and(OrderLineOptions::label($b_line->id))->toBeNull();
     } finally {
         app()->forgetInstance('erp.current_company_id');
     }
@@ -133,7 +131,30 @@ it('scopes purchase order lines to the selected order', function (): void {
 
     expect(OrderLineOptions::search('', $order_a->id, PurchaseOrderLine::class))->toBe([$a_line->id => "{$a_line->id} - A line"])
         ->and(OrderLineOptions::search('', null, PurchaseOrderLine::class))->toBe([])
-        ->and(OrderLineOptions::label($a_line->id, $order_b->id, PurchaseOrderLine::class))->toBeNull();
+        ->and(OrderLineOptions::label($a_line->id, PurchaseOrderLine::class))->toBe("{$a_line->id} - A line");
+});
+
+it('resolves the label of a saved line whose header order is null, changed or soft deleted, but never across companies', function (): void {
+    $company = Company::factory()->create();
+    $order_a = SalesOrder::factory()->create(['company_id' => $company->id]);
+    $a_line = SalesOrderLine::factory()->create(['sales_order_id' => $order_a->id, 'name' => 'A line']);
+    $purchase_order = PurchaseOrder::factory()->create(['company_id' => $company->id]);
+    $purchase_line = PurchaseOrderLine::factory()->create(['purchase_order_id' => $purchase_order->id, 'name' => 'P line']);
+
+    expect(OrderLineOptions::label($a_line->id))->toBe("{$a_line->id} - A line")
+        ->and(OrderLineOptions::label($purchase_line->id, PurchaseOrderLine::class))->toBe("{$purchase_line->id} - P line");
+
+    $order_a->delete();
+
+    expect(OrderLineOptions::label($a_line->id))->toBe("{$a_line->id} - A line");
+
+    app()->instance('erp.current_company_id', Company::factory()->create()->id);
+
+    try {
+        expect(OrderLineOptions::label($a_line->id))->toBeNull();
+    } finally {
+        app()->forgetInstance('erp.current_company_id');
+    }
 });
 
 it('wires the delivery note and goods receipt line selects without static options and resolves a saved value beyond the first page', function (string $form): void {

@@ -8,6 +8,7 @@ use Illuminate\Validation\ValidationException;
 use Modules\Core\Overrides\Command;
 use Modules\ERP\Casts\EInvoiceSubmissionStatus;
 use Modules\ERP\Contracts\EInvoiceProvider;
+use Modules\ERP\Jobs\SubmitEInvoiceJob;
 use Modules\ERP\Models\EInvoiceSubmission;
 use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
 use Override;
@@ -24,7 +25,7 @@ final class EInvoiceRefreshStatusesCommand extends Command
         {--dry-run : Show matching submissions without contacting the provider}';
 
     #[Override]
-    protected $description = 'Refresh open ERP e-invoice submissions through the configured provider <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Refresh open ERP e-invoice submissions through the configured provider and re-dispatch stuck queued ones <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
 
     public function __construct(
         private readonly EInvoiceSubmissionService $submission_service,
@@ -37,6 +38,15 @@ final class EInvoiceRefreshStatusesCommand extends Command
     {
         $provider_code = $this->providerCodeOption() ?: $this->provider->code();
         $limit = max(1, min(500, (int) $this->option('limit')));
+        $company_id = $this->option('company');
+        $requeue_after_minutes = max(1, (int) config('erp.einvoice.requeue_queued_after_minutes', 30));
+
+        $stale_query = EInvoiceSubmission::query()
+            ->where('provider_code', $provider_code)
+            ->where('status', EInvoiceSubmissionStatus::Queued->value)
+            ->where('updated_at', '<=', now()->subMinutes($requeue_after_minutes))
+            ->oldest('id')
+            ->limit($limit);
 
         $query = EInvoiceSubmission::query()
             ->where('provider_code', $provider_code)
@@ -45,19 +55,27 @@ final class EInvoiceRefreshStatusesCommand extends Command
             ->oldest('id')
             ->limit($limit);
 
-        $company_id = $this->option('company');
-
         if (is_numeric($company_id)) {
+            $stale_query->where('company_id', (int) $company_id);
             $query->where('company_id', (int) $company_id);
         }
 
+        /** @var list<int> $stale_ids */
+        $stale_ids = $stale_query->pluck('id')->map(static fn (int|string $id): int => (int) $id)->all();
         $submissions = $query->get();
 
         if ((bool) $this->option('dry-run')) {
+            $this->info(sprintf('Matched %d stale queued e-invoice submissions for provider [%s].', count($stale_ids), $provider_code));
             $this->info(sprintf('Matched %d open e-invoice submissions for provider [%s].', $submissions->count(), $provider_code));
 
             return BaseCommand::SUCCESS;
         }
+
+        foreach ($stale_ids as $stale_id) {
+            SubmitEInvoiceJob::dispatch($stale_id);
+        }
+
+        $this->info(sprintf('Re-dispatched %d e-invoice submissions queued for more than %d minutes.', count($stale_ids), $requeue_after_minutes));
 
         $refreshed = 0;
         $failed = 0;

@@ -74,7 +74,7 @@ final class DeliveryNoteForm
                         Select::make('sales_order_line_id')
                             ->searchable()
                             ->getSearchResultsUsing(static fn (string $search, Get $get): array => OrderLineOptions::search($search, self::orderId($get), SalesOrderLine::class))
-                            ->getOptionLabelUsing(static fn (mixed $value, Get $get): ?string => OrderLineOptions::label($value, self::orderId($get), SalesOrderLine::class))
+                            ->getOptionLabelUsing(static fn (mixed $value): ?string => OrderLineOptions::label($value, SalesOrderLine::class))
                             ->nullable(),
                     ])
                     ->defaultItems(1)

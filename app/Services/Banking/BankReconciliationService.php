@@ -179,7 +179,9 @@ final class BankReconciliationService
             ->with('party')
             ->where(function (Builder $outer) use ($lines): void {
                 foreach ($lines as $line) {
-                    $outer->orWhere(fn (Builder $inner) => $this->constrainSuggestions($inner, $line));
+                    $outer->orWhere(function (Builder $inner) use ($line): void {
+                        $this->constrainSuggestions($inner, $line);
+                    });
                 }
             })
             ->orderBy('id')

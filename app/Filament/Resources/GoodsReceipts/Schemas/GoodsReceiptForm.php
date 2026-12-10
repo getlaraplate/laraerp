@@ -69,7 +69,7 @@ final class GoodsReceiptForm
                         Select::make('purchase_order_line_id')
                             ->searchable()
                             ->getSearchResultsUsing(static fn (string $search, Get $get): array => OrderLineOptions::search($search, self::orderId($get), PurchaseOrderLine::class))
-                            ->getOptionLabelUsing(static fn (mixed $value, Get $get): ?string => OrderLineOptions::label($value, self::orderId($get), PurchaseOrderLine::class))
+                            ->getOptionLabelUsing(static fn (mixed $value): ?string => OrderLineOptions::label($value, PurchaseOrderLine::class))
                             ->nullable(),
                     ])
                     ->defaultItems(1)

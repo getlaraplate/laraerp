@@ -117,7 +117,8 @@ final readonly class DeliveryNoteInventoryService
     }
 
     /**
-     * Reverts inventory effects for a previously posted delivery note.
+     * Reverts inventory effects for a previously posted delivery note. Idempotent
+     * when the persisted {@see DeliveryNote::$inventory_posted_at} is already null.
      *
      * @throws ValidationException When original outbound movements cannot be matched.
      */
@@ -146,7 +147,7 @@ final readonly class DeliveryNoteInventoryService
 
             if ($locked->direction === DeliveryNoteDirection::Inbound) {
                 $this->revertInboundMovements($models, $locked, $lines);
-                $note->inventory_posted_at = null;
+                $this->clearInventoryPosted($models, $locked);
 
                 return;
             }
@@ -177,8 +178,10 @@ final readonly class DeliveryNoteInventoryService
                 }
             }
 
-            $note->inventory_posted_at = null;
+            $this->clearInventoryPosted($models, $locked);
         }, 3);
+
+        $note->inventory_posted_at = null;
     }
 
     /**
@@ -193,6 +196,17 @@ final readonly class DeliveryNoteInventoryService
         $models->query(DeliveryNote::class)
             ->whereKey($locked->id)
             ->update(['inventory_posted_at' => $note->getAttributes()['inventory_posted_at']]);
+    }
+
+    /**
+     * Clears the idempotency marker inside the unposting transaction, so a
+     * concurrent unpost of the same note sees it once the row lock is released.
+     */
+    private function clearInventoryPosted(ConnectionScopedModels $models, DeliveryNote $locked): void
+    {
+        $models->query(DeliveryNote::class)
+            ->whereKey($locked->id)
+            ->update(['inventory_posted_at' => null]);
     }
 
     /**

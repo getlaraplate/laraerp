@@ -21,6 +21,7 @@
 -   [Description](#description)
 -   [Installation](#installation)
 -   [Configuration](#configuration)
+-   [Upgrading](#upgrading)
 -   [Features](#features)
 -   [Architecture and Extension Points](#architecture-and-extension-points)
 -   [Point 0 Status](#point-0-status)
@@ -100,10 +101,20 @@ E-invoice provider configuration is read through Laravel config/env:
 -   `ERP_EINVOICE_ARUBA_SENDER_PIVA`: optional sender VAT override; defaults to company fiscal country + tax id
 -   `ERP_EINVOICE_ARUBA_SKIP_EXTRA_SCHEMA` / `ERP_EINVOICE_ARUBA_DRY_RUN`: optional upload flags
 -   `ERP_EINVOICE_HTTP_TIMEOUT_SECONDS`: total timeout of one HTTP call to the e-invoice provider (`erp.einvoice.http_timeout_seconds`), default `20`; the connect timeout is fixed at 5 s. Submission runs in `SubmitEInvoiceJob` (queue `default`, 85 s job timeout, below the 90 s of the `supervisor-default` Horizon supervisor), so keep this well below it
+-   `ERP_EINVOICE_REQUEUE_QUEUED_AFTER_MINUTES`: minutes after which `erp:einvoice:refresh-statuses` re-dispatches `SubmitEInvoiceJob` for a submission still `Queued` (`erp.einvoice.requeue_queued_after_minutes`), default `30`. Safe: the job claims the row atomically and is unique per submission, so a row whose job is still pending or running is never sent twice
 -   `ERP_STOCK_RESERVATION_SOFT_TTL`: minutes a soft stock reservation holds stock back before it lapses (`erp.stock_reservation.soft_ttl`), default `1440`; read by whoever creates the soft hold, so keep it well above the payment window
 -   `ERP_REPORTS_PAGE_SIZE`: rows per page of the Filament stock valuation screen (`erp.reports.page_size`), default `100`. The page shows the totals of the whole filtered set (a separate aggregate); the CSV export streams every row in chunks of 1000 instead of loading them. The bank reconciliation page computes the suggestions of its 25 unmatched lines with one payments query (`BankReconciliationService::suggestionsFor()`).
 
 Per-company ERP settings are stored in `companies.settings` (JSON). Use `ErpCompanySettings` to read dotted keys (e.g. `erp.three_way_match.price_tolerance_percent`).
+
+## Upgrading
+
+### Upgrading to the queued imports and e-invoice submissions (breaking API changes)
+
+| Change | What to do |
+|--------|------------|
+| **Breaking.** The `import_file` domain action on a bank statement queues `ImportBankStatementJob` and returns `{"queued": true}` instead of `imported_lines` | a client that read `imported_lines` must wait for the database notification of the initiating user (success with the line count, info when already imported, failure with the reason) or read the statement's `imported_at` and lines later. Run a worker on the `imports` queue |
+| **Breaking.** `submitEInvoice` (domain action and Filament action) returns the `Queued` `EInvoiceSubmission` row, with no `external_id` yet; `SubmitEInvoiceJob` transmits it | a client that read `external_id` or the final status from the response must poll the submission (it becomes `Submitted` with `external_id`, or `Error`). Run a worker on the `default` queue; `erp:einvoice:refresh-statuses` re-dispatches a row still `Queued` after `ERP_EINVOICE_REQUEUE_QUEUED_AFTER_MINUTES` |
 
 ## Features
 
@@ -244,7 +255,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 
 ### M5.3 — VAT Registers & Settlement (Italian Compliance)
 
--   `VatRegisterEntry` with progressive protocol numbers per register / year
+-   `VatRegisterEntry` with progressive protocol numbers per register / year. The protocol counter never reuses a number, so unposting the last posted invoice leaves a gap in the register numbering
 -   `VatRegisterService` (auto-registration at invoice posting, one entry per tax code)
 -   `VatSettlement` (IVA debito − IVA credito − credito precedente)
 -   `VatSettlementService` (compute + confirm with carry-forward)
@@ -264,11 +275,11 @@ configured once in the root `composer.json`, and the module is analysed and form
 -   Stub provider binding and deterministic local submission workflow
 -   Filament actions for posted sale invoice submit / status refresh
 -   Submission is asynchronous: submitting validates the invoice and records an `EInvoiceSubmission` with status `Queued` (a `Queued` row also blocks a second submission), then `SubmitEInvoiceJob` (queue `default`, unique per submission) claims it atomically (`Queued` to `Submitted`, no external id yet), re-checks the invoice, builds the payload, calls the provider outside any invoice lock and stores `external_id`, or `Error` with the reason in `response_payload`. A retried job on a non-`Queued` row never transmits; a job that fails after the claim leaves `Error` (outcome unknown, verify on the provider); `submitEInvoice` and the Filament action return the `Queued` row
--   Bank statement files uploaded from the Filament action (or the `import_file` domain action) are stored on the `local` disk and imported by `ImportBankStatementJob` (queue `imports`, 600 s timeout); the payload carries the statement id, the stored path and the user id, never the file contents. The job is unique per statement, refuses an already imported statement and notifies the user on success or failure. The whole import is one transaction (a failure rolls every line back and leaves `imported_at` empty), creating lines through the model in chunks of `ERP_BANKING_IMPORT_CHUNK_SIZE` (`erp.banking.import_chunk_size`, default 500); an already imported statement is dropped with an info notification and no failed job. The queue connection's `retry_after` must exceed the bank job timeout (600 s): the `database` failover connection has 90, redis must keep `REDIS_QUEUE_RETRY_AFTER` above it; `import_file` returns `{"queued": true}`
+-   Bank statement files uploaded from the Filament action (or the `import_file` domain action) are stored on the `local` disk and imported by `ImportBankStatementJob` (queue `imports`, 600 s timeout); the payload carries the statement id, the stored path and the user id, never the file contents. The job is unique per statement, refuses an already imported statement (re-checked under a row lock inside the import transaction, so a redelivered attempt writes nothing) and notifies the user on success or failure. The whole import is one transaction (a failure rolls every line back and leaves `imported_at` empty), creating lines through the model in chunks of `ERP_BANKING_IMPORT_CHUNK_SIZE` (`erp.banking.import_chunk_size`, default 500); an already imported statement is dropped with an info notification and no failed job. The queue connection's `retry_after` must exceed the bank job timeout (600 s): the `database` failover connection has 90, redis must keep `REDIS_QUEUE_RETRY_AFTER` above it; `import_file` returns `{"queued": true}`
 -   Phase 2C FatturaPA readiness: fiscal schema fields on company/party/invoice, `FatturaPaAnagraphicMapper`, `FatturaPaXmlBuilder`, vendored official FPR12 v1.2.3 XSD resources, and local `fatturapa` driver validation
 -   `aruba` driver: production-oriented adapter for Aruba v2-style upload (`dataFile`), notifications polling, optional auth signin, provider callbacks, and conservation availability metadata in `response_payload`
 -   `POST /api/v1/erp/einvoice/aruba/callbacks` applies signed provider callbacks when `ERP_EINVOICE_ARUBA_CALLBACK_API_KEY` is configured
--   `erp:einvoice:refresh-statuses` polls open submissions for the configured provider and supports `--company`, `--provider`, `--limit`, and `--dry-run`
+-   `erp:einvoice:refresh-statuses` polls open submissions for the configured provider and supports `--company`, `--provider`, `--limit`, and `--dry-run`; it first re-dispatches `SubmitEInvoiceJob` for submissions still `Queued` after `ERP_EINVOICE_REQUEUE_QUEUED_AFTER_MINUTES` (default 30; `--dry-run` only counts them)
 -   `erp:health-check --format=table|json` performs read-only installation and operational checks for the default company, chart of accounts, fiscal calendar, domain permissions, current-year sequences, and e-invoice configuration
 -   `erp:sequences:audit --company=ID --year=YYYY --format=table|json` cross-checks persisted invoice/order references against sequence formatters, counters, duplicates, and gap policy without repairing data
 -   `erp:bank-statements:import --bank-account=ID --path=FILE_OR_DIR --format=auto --dry-run` validates or imports CSV, CAMT.053, and MT940 files idempotently by SHA-256 checksum; `--archive-path` explicitly enables post-import file moves

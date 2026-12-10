@@ -22,7 +22,8 @@ use Throwable;
 /**
  * Parses an uploaded bank statement and writes its lines in chunked transactions. The payload carries the
  * statement id and the path of the file on the `local` disk, never the file contents. Unique per statement, and a
- * statement that is already imported or already holds lines is refused. The initiating user gets a database
+ * statement that is already imported or already holds lines is refused, also when another attempt imports it while
+ * this one parses (the import re-checks under a row lock). The initiating user gets a database
  * notification on success and on failure.
  */
 final class ImportBankStatementJob implements ShouldBeUnique, ShouldQueue
@@ -61,18 +62,18 @@ final class ImportBankStatementJob implements ShouldBeUnique, ShouldQueue
             if ($statement->imported_at !== null || $statement->lines()->exists()) {
                 throw BankStatementAlreadyImportedException::forStatement($this->statementId);
             }
+
+            $path = Storage::disk('local')->path($this->storedPath);
+
+            $count = $this->format === 'csv'
+                ? $csv_importer->import($statement, $path)
+                : $import_service->importFile($statement, $path, $this->format);
         } catch (BankStatementAlreadyImportedException) {
             $this->notify(__('erp.messages.statementAlreadyImported'), 'info');
             $this->delete();
 
             return;
         }
-
-        $path = Storage::disk('local')->path($this->storedPath);
-
-        $count = $this->format === 'csv'
-            ? $csv_importer->import($statement, $path)
-            : $import_service->importFile($statement, $path, $this->format);
 
         $this->notify(__('erp.messages.importedStatementLines', ['count' => $count]), 'success');
     }

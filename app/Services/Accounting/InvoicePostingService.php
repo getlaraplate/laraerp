@@ -102,8 +102,6 @@ final readonly class InvoicePostingService
             $journal_lines = $this->buildJournalLines($models, $company, $locked->direction, $locked->currency, $net_total, $tax_total, $gross_total);
             $fiscal_period = $this->resolveFiscalPeriod($models, $company, $posted_at);
 
-            $this->vat_register_service->register($invoice);
-
             $this->payment_schedule_generator_service->generate($locked, $gross_total);
 
             $this->applySalesOrderInvoicingProgress($models, $locked, $lines, true);
@@ -121,8 +119,13 @@ final readonly class InvoicePostingService
                 $posted_at,
             );
 
+            $this->vat_register_service->register($invoice);
+
             $invoice->journal_entry_id = $this->modelId($entry);
-            $models->query(Invoice::class)->whereKey($locked->id)->update(['journal_entry_id' => $invoice->journal_entry_id]);
+            $models->query(Invoice::class)->whereKey($locked->id)->update([
+                'reference' => $reference,
+                'journal_entry_id' => $invoice->journal_entry_id,
+            ]);
 
             $this->outbox_recorder->record($locked, 'erp.invoice.posted', [
                 'company_id' => (int) $locked->company_id,

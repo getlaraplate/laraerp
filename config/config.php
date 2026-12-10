@@ -13,6 +13,9 @@ return [
         // The submission job runs the provider calls with a 85 s job timeout: keep this well below it.
         'http_timeout_seconds' => max(1, (int) env('ERP_EINVOICE_HTTP_TIMEOUT_SECONDS', 20)),
         'driver' => env('ERP_EINVOICE_DRIVER', 'stub'),
+        // Minutes after which `erp:einvoice:refresh-statuses` re-dispatches `SubmitEInvoiceJob` for a submission
+        // still `Queued` (lost job, queue outage). Safe: the job claims the row atomically and is unique per submission.
+        'requeue_queued_after_minutes' => max(1, (int) env('ERP_EINVOICE_REQUEUE_QUEUED_AFTER_MINUTES', 30)),
         'aruba' => [
             'base_url' => env('ERP_EINVOICE_ARUBA_BASE_URL'),
             'auth_base_url' => env('ERP_EINVOICE_ARUBA_AUTH_BASE_URL'),

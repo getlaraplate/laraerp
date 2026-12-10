@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
+use Modules\ERP\Exceptions\BankStatementAlreadyImportedException;
 use Modules\ERP\Jobs\ImportBankStatementJob;
 use Modules\ERP\Models\BankAccount;
 use Modules\ERP\Models\BankStatement;
@@ -160,4 +161,20 @@ it('notifies the initiating user when the import fails', function (): void {
     expect($notification)->not->toBeNull()
         ->and($notification->data['title'])->toContain('boom')
         ->and($notification->data['status'])->toBe('danger');
+});
+
+it('does nothing when a redelivered attempt imports a statement another attempt already imported', function (): void {
+    $statement = bankImportJobStatement();
+    $redelivered = BankStatement::query()->findOrFail($statement->id);
+    $lines = [
+        new BankStatementLineData('2026-05-01', null, 'A', 'One', '1.0000', 'EUR', []),
+        new BankStatementLineData('2026-05-01', null, 'B', 'Two', '1.0000', 'EUR', []),
+    ];
+
+    app(BankStatementImportService::class)->importLines($statement, $lines);
+
+    expect($redelivered->imported_at)->toBeNull()
+        ->and(fn () => app(BankStatementImportService::class)->importLines($redelivered, $lines))
+        ->toThrow(BankStatementAlreadyImportedException::class)
+        ->and(BankStatementLine::query()->where('bank_statement_id', $statement->id)->count())->toBe(2);
 });

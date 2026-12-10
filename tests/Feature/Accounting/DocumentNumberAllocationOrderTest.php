@@ -11,11 +11,12 @@ use Modules\ERP\Models\Company;
 use Modules\ERP\Models\FiscalYear;
 use Modules\ERP\Models\Invoice;
 use Modules\ERP\Models\JournalEntry;
+use Modules\ERP\Models\TaxCode;
 use Modules\ERP\Services\Accounting\InvoicePostingService;
 
 uses(RefreshDatabase::class);
 
-it('allocates the number after the heavy work and never rewrites the posted journal', function (): void {
+it('allocates the number after the heavy work, takes the VAT counter after the journal and never rewrites the posted journal', function (): void {
     $company = Company::query()->create([
         'slug' => 'number-order-co',
         'name' => 'Number Order Co',
@@ -37,11 +38,23 @@ it('allocates the number after the heavy work and never rewrites the posted jour
         'currency' => 'EUR',
     ]);
 
+    $vat = TaxCode::query()->create([
+        'company_id' => $company->id,
+        'code' => 'VAT22',
+        'kind' => 'vat',
+        'country' => 'IT',
+        'rate' => 22,
+        'label' => 'IVA 22%',
+        'is_active' => true,
+        'effective_from' => now()->startOfYear()->toDateString(),
+    ]);
+
     $invoice->lines()->create([
         'line_no' => 1,
         'description' => 'Consulting',
         'quantity' => 1,
         'unit_price' => 100,
+        'tax_code_id' => $vat->id,
     ]);
 
     $invoice->posted_at = now()->toImmutable();
@@ -62,6 +75,8 @@ it('allocates the number after the heavy work and never rewrites the posted jour
 
     $sequence_positions = array_keys(array_filter($writes, static fn (string $sql): bool => str_contains($sql, 'document_sequences')));
     $schedule_positions = array_keys(array_filter($writes, static fn (string $sql): bool => str_contains($sql, 'payment_schedule')));
+    $journal_insert_positions = array_keys(array_filter($writes, static fn (string $sql): bool => str_starts_with($sql, 'insert') && str_contains($sql, 'journal_entries')));
+    $vat_counter_positions = array_keys(array_filter($writes, static fn (string $sql): bool => str_contains($sql, 'vat_protocol_sequences')));
     $journal_updates = array_filter($writes, static fn (string $sql): bool => str_starts_with($sql, 'update') && str_contains($sql, 'journal_entries'));
 
     $entry = JournalEntry::query()->withoutGlobalScopes()->findOrFail($invoice->journal_entry_id);
@@ -74,6 +89,10 @@ it('allocates the number after the heavy work and never rewrites the posted jour
         ->and($sequence_positions)->not->toBeEmpty()
         ->and($schedule_positions)->not->toBeEmpty()
         ->and(max($schedule_positions))->toBeLessThan(min($sequence_positions))
+        ->and($journal_insert_positions)->not->toBeEmpty()
+        ->and($vat_counter_positions)->not->toBeEmpty()
+        ->and(max($sequence_positions))->toBeLessThan(min($vat_counter_positions))
+        ->and(min($journal_insert_positions))->toBeLessThan(min($vat_counter_positions))
         ->and($journal_updates)->toBeEmpty()
         ->and($entry->description)->toContain((string) $invoice->reference)
         ->and($version_description)->toBe($entry->description);

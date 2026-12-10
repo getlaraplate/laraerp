@@ -93,7 +93,7 @@ final readonly class EInvoiceSubmissionService
         }
 
         try {
-            $invoice = $this->connection_context->model(Invoice::class)->newQuery()
+            $invoice = Invoice::query()
                 ->withoutGlobalScope(BelongsToCompanyScope::class)
                 ->findOrFail($submission->invoice_id);
 
@@ -259,7 +259,7 @@ final readonly class EInvoiceSubmissionService
      */
     private function submissionQuery(): Builder
     {
-        return $this->connection_context->model(EInvoiceSubmission::class)->newQuery()
+        return EInvoiceSubmission::query()
             ->withoutGlobalScope(BelongsToCompanyScope::class);
     }
 

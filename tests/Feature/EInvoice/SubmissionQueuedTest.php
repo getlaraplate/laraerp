@@ -270,3 +270,44 @@ it('moves a still queued submission to error when the job fails, since nothing w
 
     expect($submission->refresh()->status)->toBe(EInvoiceSubmissionStatus::Error);
 });
+
+it('re-dispatches the submission job for rows queued longer than the configured minutes', function (): void {
+    Queue::fake();
+    config()->set('erp.einvoice.requeue_queued_after_minutes', 30);
+    $queue_without_job = static function (Invoice $invoice): EInvoiceSubmission {
+        return EInvoiceSubmission::query()->create([
+            'company_id' => $invoice->company_id,
+            'invoice_id' => $invoice->id,
+            'provider_code' => 'stub',
+            'status' => EInvoiceSubmissionStatus::Queued,
+        ]);
+    };
+    $stale = $queue_without_job(queuedSubmissionInvoice());
+
+    $this->travel(31)->minutes();
+
+    $fresh = $queue_without_job(queuedSubmissionInvoice());
+
+    $this->artisan('erp:einvoice:refresh-statuses', ['--provider' => 'stub'])
+        ->expectsOutputToContain('Re-dispatched 1 e-invoice submissions')
+        ->assertSuccessful();
+
+    Queue::assertPushed(SubmitEInvoiceJob::class, 1);
+    Queue::assertPushed(SubmitEInvoiceJob::class, fn (SubmitEInvoiceJob $job): bool => $job->submissionId === $stale->id);
+
+    expect($stale->refresh()->status)->toBe(EInvoiceSubmissionStatus::Queued)
+        ->and($fresh->refresh()->status)->toBe(EInvoiceSubmissionStatus::Queued);
+});
+
+it('only counts stale queued submissions on a dry run without dispatching them', function (): void {
+    Queue::fake();
+    $stale = app(EInvoiceSubmissionService::class)->submit(queuedSubmissionInvoice());
+
+    $this->travel(31)->minutes();
+
+    $this->artisan('erp:einvoice:refresh-statuses', ['--provider' => $stale->provider_code, '--dry-run' => true])
+        ->expectsOutputToContain('Matched 1 stale queued')
+        ->assertSuccessful();
+
+    Queue::assertPushed(SubmitEInvoiceJob::class, 1);
+});
