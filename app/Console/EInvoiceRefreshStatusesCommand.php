@@ -75,7 +75,7 @@ final class EInvoiceRefreshStatusesCommand extends Command
             SubmitEInvoiceJob::dispatch($stale_id);
         }
 
-        $this->info(sprintf('Re-dispatched %d e-invoice submissions queued for more than %d minutes.', count($stale_ids), $requeue_after_minutes));
+        $this->info(sprintf('Dispatch attempted for %d e-invoice submissions queued for more than %d minutes.', count($stale_ids), $requeue_after_minutes));
 
         $refreshed = 0;
         $failed = 0;

@@ -289,7 +289,7 @@ it('re-dispatches the submission job for rows queued longer than the configured 
     $fresh = $queue_without_job(queuedSubmissionInvoice());
 
     $this->artisan('erp:einvoice:refresh-statuses', ['--provider' => 'stub'])
-        ->expectsOutputToContain('Re-dispatched 1 e-invoice submissions')
+        ->expectsOutputToContain('Dispatch attempted for 1 e-invoice submissions')
         ->assertSuccessful();
 
     Queue::assertPushed(SubmitEInvoiceJob::class, 1);
@@ -310,4 +310,14 @@ it('only counts stale queued submissions on a dry run without dispatching them',
         ->assertSuccessful();
 
     Queue::assertPushed(SubmitEInvoiceJob::class, 1);
+});
+
+it('lets the uniqueness lock of a submission job expire when a stuck queued row may be dispatched again', function (): void {
+    config()->set('erp.einvoice.requeue_queued_after_minutes', 30);
+
+    expect((new SubmitEInvoiceJob(1))->uniqueFor())->toBe(1800);
+
+    config()->set('erp.einvoice.requeue_queued_after_minutes', 0);
+
+    expect((new SubmitEInvoiceJob(1))->uniqueFor())->toBe(60);
 });

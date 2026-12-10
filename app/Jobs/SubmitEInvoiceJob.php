@@ -38,6 +38,16 @@ final class SubmitEInvoiceJob implements ShouldBeUnique, ShouldQueue
         return (string) $this->submissionId;
     }
 
+    /**
+     * The uniqueness lock expires when `erp:einvoice:refresh-statuses` may re-dispatch a stuck `Queued` row: a job
+     * lost while holding the lock (queue flushed, job deleted) must not block that re-dispatch forever. Two jobs for
+     * one submission are harmless, because the claim from `Queued` to `Submitted` is atomic.
+     */
+    public function uniqueFor(): int
+    {
+        return max(60, (int) config('erp.einvoice.requeue_queued_after_minutes', 30) * 60);
+    }
+
     public function handle(EInvoiceSubmissionService $service): void
     {
         $submission = EInvoiceSubmission::query()->withoutGlobalScope(BelongsToCompanyScope::class)->find($this->submissionId);
