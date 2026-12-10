@@ -35,6 +35,7 @@ return new class extends Migration
             MigrateUtils::timestamps($table, hasCreateUpdate: true, hasSoftDelete: true);
 
             $table->index(['company_id', 'item_id', 'warehouse_id'], "{$stock_cost_layers_table}_company_item_wh_idx");
+            $table->index(['company_id', 'item_id', 'warehouse_id', 'qty_remaining'], "{$stock_cost_layers_table}_fifo_idx");
         });
 
         ERPMigrateUtils::nonNegativeCheck($stock_cost_layers_table, 'scl_qr_nn_ck', 'qty_remaining');

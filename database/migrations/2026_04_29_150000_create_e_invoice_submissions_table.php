@@ -38,6 +38,8 @@ return new class extends Migration
             );
 
             $table->index(['invoice_id', 'provider_code'], "{$e_invoice_submissions_table}_invoice_provider_idx");
+            $table->index(['provider_code', 'external_id'], "{$e_invoice_submissions_table}_provider_external_idx");
+            $table->index(['provider_code', 'status'], "{$e_invoice_submissions_table}_provider_status_idx");
         });
     }
 

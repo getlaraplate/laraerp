@@ -39,6 +39,8 @@ return new class extends Migration
                 hasCreateUpdate: true,
                 hasSoftDelete: true,
             );
+
+            $table->index(['company_id', 'posted_at'], "{$journal_entries_table}_company_posted_at_idx");
         });
     }
 

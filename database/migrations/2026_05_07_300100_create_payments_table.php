@@ -46,6 +46,8 @@ return new class extends Migration
                 hasCreateUpdate: true,
                 hasSoftDelete: true,
             );
+
+            $table->index(['company_id', 'direction', 'currency_doc', 'payment_date'], "{$payments_table}_company_dir_ccy_date_idx");
         });
     }
 
