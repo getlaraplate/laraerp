@@ -72,7 +72,8 @@ it('allocates the number after the heavy work and never rewrites the posted jour
 
     expect($invoice->reference)->not->toBeNull()
         ->and($sequence_positions)->not->toBeEmpty()
-        ->and(max($schedule_positions ?: [0]))->toBeLessThan(min($sequence_positions))
+        ->and($schedule_positions)->not->toBeEmpty()
+        ->and(max($schedule_positions))->toBeLessThan(min($sequence_positions))
         ->and($journal_updates)->toBeEmpty()
         ->and($entry->description)->toContain((string) $invoice->reference)
         ->and($version_description)->toBe($entry->description);
