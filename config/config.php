@@ -35,6 +35,10 @@ return [
         // Lines iterated per chunk when a bank statement is imported (the whole import is one transaction).
         'import_chunk_size' => max(1, (int) env('ERP_BANKING_IMPORT_CHUNK_SIZE', 500)),
     ],
+    'reports' => [
+        // Rows per page of the stock valuation screen. The totals cover the whole filtered set; the CSV export streams every row.
+        'page_size' => max(1, (int) env('ERP_REPORTS_PAGE_SIZE', 100)),
+    ],
     'stock_reservation' => [
         // Minutes a soft reservation holds stock back before it lapses (`expires_at = now + soft_ttl`).
         // Read by whoever creates the soft hold (e.g. a checkout), not by the expiry sweep, which only

@@ -101,6 +101,7 @@ E-invoice provider configuration is read through Laravel config/env:
 -   `ERP_EINVOICE_ARUBA_SKIP_EXTRA_SCHEMA` / `ERP_EINVOICE_ARUBA_DRY_RUN`: optional upload flags
 -   `ERP_EINVOICE_HTTP_TIMEOUT_SECONDS`: total timeout of one HTTP call to the e-invoice provider (`erp.einvoice.http_timeout_seconds`), default `20`; the connect timeout is fixed at 5 s. Submission runs in `SubmitEInvoiceJob` (queue `default`, 85 s job timeout, below the 90 s of the `supervisor-default` Horizon supervisor), so keep this well below it
 -   `ERP_STOCK_RESERVATION_SOFT_TTL`: minutes a soft stock reservation holds stock back before it lapses (`erp.stock_reservation.soft_ttl`), default `1440`; read by whoever creates the soft hold, so keep it well above the payment window
+-   `ERP_REPORTS_PAGE_SIZE`: rows per page of the Filament stock valuation screen (`erp.reports.page_size`), default `100`. The page shows the totals of the whole filtered set (a separate aggregate); the CSV export streams every row in chunks of 1000 instead of loading them. The bank reconciliation page computes the suggestions of its 25 unmatched lines with one payments query (`BankReconciliationService::suggestionsFor()`).
 
 Per-company ERP settings are stored in `companies.settings` (JSON). Use `ErpCompanySettings` to read dotted keys (e.g. `erp.three_way_match.price_tolerance_percent`).
 

@@ -12,6 +12,7 @@ use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Modules\Core\Filament\Utils\HasPageForm;
 use Modules\ERP\Casts\AccountKind;
 use Modules\ERP\Casts\BankStatementLineStatus;
@@ -172,13 +173,7 @@ final class BankReconciliationPage extends Page
      */
     public function unmatchedLines(): array
     {
-        return $this->lineQuery()
-            ->with('bank_statement.bank_account')
-            ->where('status', BankStatementLineStatus::Imported->value)
-            ->whereNull('matched_payment_id')
-            ->orderByDesc('booked_at')
-            ->limit(25)
-            ->get()
+        return $this->unmatchedLineModels()
             ->mapWithKeys(static fn (BankStatementLine $line): array => [
                 (int) $line->getKey() => sprintf(
                     '%s | %s | %s %s | %s',
@@ -190,6 +185,33 @@ final class BankReconciliationPage extends Page
                 ),
             ])
             ->all();
+    }
+
+    /**
+     * The suggestions of every unmatched line, computed with one payments query, keyed by line id.
+     *
+     * @return array<int, array<int, string>>
+     */
+    public function suggestedPaymentsByLine(): array
+    {
+        $suggestions = app(BankReconciliationService::class)->suggestionsFor($this->unmatchedLineModels());
+
+        return array_map(
+            static fn (Collection $payments): array => $payments
+                ->take(5)
+                ->mapWithKeys(static fn (Payment $payment): array => [
+                    (int) $payment->getKey() => sprintf(
+                        '%s | %s | %s %s | %s',
+                        $payment->payment_date->format('Y-m-d'),
+                        $payment->party?->name ?? 'Party',
+                        $payment->amount_doc,
+                        $payment->currency_doc,
+                        $payment->reference ?? 'Payment #' . $payment->getKey(),
+                    ),
+                ])
+                ->all(),
+            $suggestions,
+        );
     }
 
     /**
@@ -219,6 +241,20 @@ final class BankReconciliationPage extends Page
     public function getTitle(): string
     {
         return (string) __('erp.pages.bankReconciliation');
+    }
+
+    /**
+     * @return Collection<int, BankStatementLine>
+     */
+    private function unmatchedLineModels(): Collection
+    {
+        return $this->lineQuery()
+            ->with('bank_statement.bank_account')
+            ->where('status', BankStatementLineStatus::Imported->value)
+            ->whereNull('matched_payment_id')
+            ->orderByDesc('booked_at')
+            ->limit(25)
+            ->get();
     }
 
     /**

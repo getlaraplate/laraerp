@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\ERP\Services\Banking;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use Modules\Core\Services\OutboxRecorder;
@@ -18,6 +19,8 @@ use Modules\ERP\Support\ConnectionScopedTransaction;
 
 final class BankReconciliationService
 {
+    private const int SUGGESTION_LIMIT = 50;
+
     public function __construct(
         private readonly BankDifferenceJournalService $bank_difference_journal_service,
         private readonly OutboxRecorder $outbox_recorder,
@@ -143,22 +146,69 @@ final class BankReconciliationService
     {
         $line->loadMissing('bank_statement');
 
-        $line_amount = (float) $line->amount_doc;
-        $direction = $line_amount >= 0 ? PaymentDirection::Inbound : PaymentDirection::Outbound;
-        $expected_amount = abs($line_amount);
-        $bank_statement = $line->bank_statement;
-        $bank_account_id = $bank_statement?->bank_account_id;
-        $booked_at = $line->booked_at;
+        $query = ConnectionScopedModels::for($line)->query(Payment::class)->with('party');
 
-        $query = ConnectionScopedModels::for($line)->query(Payment::class)
+        $this->constrainSuggestions($query, $line);
+
+        return $query
+            ->limit(self::SUGGESTION_LIMIT)
+            ->get()
+            ->sortByDesc(fn (Payment $payment): int => $this->suggestionScore($line, $payment))
+            ->values();
+    }
+
+    /**
+     * The candidates of {@see suggestPayments()} for many lines in one payments query, keyed by line id. A line
+     * with no candidate maps to an empty collection.
+     *
+     * @param  Collection<int, BankStatementLine>  $lines
+     * @return array<int, Collection<int, Payment>>
+     */
+    public function suggestionsFor(Collection $lines): array
+    {
+        $first = $lines->first();
+
+        if (! $first instanceof BankStatementLine) {
+            return [];
+        }
+
+        new EloquentCollection($lines->all())->loadMissing('bank_statement');
+
+        $payments = ConnectionScopedModels::for($first)->query(Payment::class)
             ->with('party')
-            ->where('company_id', $line->company_id)
+            ->where(function (Builder $outer) use ($lines): void {
+                foreach ($lines as $line) {
+                    $outer->orWhere(fn (Builder $inner) => $this->constrainSuggestions($inner, $line));
+                }
+            })
+            ->orderBy('id')
+            ->get();
+
+        $suggestions = [];
+
+        foreach ($lines as $line) {
+            $suggestions[(int) $line->getKey()] = $payments
+                ->filter(fn (Payment $payment): bool => $this->isSuggestionCandidate($line, $payment))
+                ->take(self::SUGGESTION_LIMIT)
+                ->sortByDesc(fn (Payment $payment): int => $this->suggestionScore($line, $payment))
+                ->values();
+        }
+
+        return $suggestions;
+    }
+
+    /**
+     * @param  Builder<Payment>  $query
+     */
+    private function constrainSuggestions(Builder $query, BankStatementLine $line): void
+    {
+        [$direction, $min_amount, $max_amount, $from, $to] = $this->suggestionWindow($line);
+        $bank_account_id = $line->bank_statement?->bank_account_id;
+
+        $query->where('company_id', $line->company_id)
             ->where('currency_doc', $line->currency_doc)
             ->where('direction', $direction->value)
-            ->whereBetween('amount_doc', [
-                number_format(max(0, $expected_amount - 1), 4, '.', ''),
-                number_format($expected_amount + 1, 4, '.', ''),
-            ]);
+            ->whereBetween('amount_doc', [$min_amount, $max_amount]);
 
         if ($bank_account_id !== null) {
             $query->where(static function (Builder $inner_query) use ($bank_account_id): void {
@@ -167,16 +217,42 @@ final class BankReconciliationService
             });
         }
 
-        $query->whereBetween('payment_date', [
+        $query->whereBetween('payment_date', [$from, $to]);
+    }
+
+    private function isSuggestionCandidate(BankStatementLine $line, Payment $payment): bool
+    {
+        [$direction, $min_amount, $max_amount, $from, $to] = $this->suggestionWindow($line);
+        $bank_account_id = $line->bank_statement?->bank_account_id;
+        $amount = (float) $payment->amount_doc;
+        $payment_date = $payment->payment_date->format('Y-m-d');
+
+        return (int) $payment->company_id === (int) $line->company_id
+            && $payment->currency_doc === $line->currency_doc
+            && $payment->direction === $direction
+            && $amount >= (float) $min_amount
+            && $amount <= (float) $max_amount
+            && ($bank_account_id === null || $payment->bank_account_id === null || (int) $payment->bank_account_id === (int) $bank_account_id)
+            && $payment_date >= $from
+            && $payment_date <= $to;
+    }
+
+    /**
+     * @return array{0: PaymentDirection, 1: string, 2: string, 3: string, 4: string}
+     */
+    private function suggestionWindow(BankStatementLine $line): array
+    {
+        $line_amount = (float) $line->amount_doc;
+        $expected_amount = abs($line_amount);
+        $booked_at = $line->booked_at;
+
+        return [
+            $line_amount >= 0 ? PaymentDirection::Inbound : PaymentDirection::Outbound,
+            number_format(max(0, $expected_amount - 1), 4, '.', ''),
+            number_format($expected_amount + 1, 4, '.', ''),
             $booked_at->copy()->subDays(5)->format('Y-m-d'),
             $booked_at->copy()->addDays(5)->format('Y-m-d'),
-        ]);
-
-        return $query
-            ->limit(50)
-            ->get()
-            ->sortByDesc(fn (Payment $payment): int => $this->suggestionScore($line, $payment))
-            ->values();
+        ];
     }
 
     private function recordPaymentMatched(BankStatementLine $line, Payment $payment): void
