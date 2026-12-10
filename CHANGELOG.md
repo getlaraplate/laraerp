@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.0] - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- *(accounting)* Allocate VAT protocol numbers from a locked counter row
+- *(accounting)* Create the VAT protocol counter row inside a savepoint
+- *(erp)* Persist posting markers inside the posting transaction
+- *(erp)* Claim queued e-invoice submissions atomically, keep model events on bank import, notify the importing user
+- *(erp)* Make the bank statement import atomic and drop duplicate imports quietly
+- *(erp)* Test reconciliation suggestion edges, load unmatched lines once, drop the per-line suggestion method
+- *(erp)* Find or create the party counterparty under the identity lock
+- *(erp)* Allocate the invoice number before the journal so a posted journal is never rewritten
+- *(erp)* Persist posting markers and reference in the locked transaction, take the VAT counter after the journal, re-dispatch stuck e-invoices, re-check bank imports under lock
+- *(erp)* Let a lost e-invoice job's uniqueness lock expire so the stuck submission can be dispatched again
+
+### ⚡ Performance
+
+- *(erp)* Queue e-invoice submission and bank statement import, chunk line inserts, bound provider HTTP timeouts
+- *(erp)* Add reporting indexes for journal entries, cost layers, payments and e-invoice submissions
+- *(erp)* Bound and server-search item, warehouse and order line selects in delivery note and goods receipt forms
+- *(erp)* Paginate stock valuation, stream its CSV and batch reconciliation suggestions
+- *(erp)* Allocate document numbers after the heavy work and lock stock in a stable order
+
+### 🧪 Testing
+
+- *(erp)* Assert the payment schedule write is logged before checking its order
+- *(erp)* Prove a party saved in a transaction keeps the counterparty identity lock until commit
+
 ## [2.4.0] - 2026-12-03
 
 ### 🚀 Features
@@ -572,8 +600,6 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 ### 🚀 Features
 
 - *(erp)* Add document sequence reset functionality and price rules management
-
-## [1.14.8] - 2026-07-10
 
 ### 🐛 Bug Fixes
 
