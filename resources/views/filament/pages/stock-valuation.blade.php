@@ -59,6 +59,18 @@
                         </tr>
                     </tfoot>
                 </table>
+
+                <div class="mt-4 flex items-center justify-between text-sm">
+                    <span>{{ $report_data['page'] }} / {{ $report_data['last_page'] }} ({{ $report_data['total_rows'] }})</span>
+                    <div class="flex gap-2">
+                        <x-filament::button type="button" color="gray" size="sm" wire:click="previousReportPage" :disabled="$report_data['page'] <= 1">
+                            &larr;
+                        </x-filament::button>
+                        <x-filament::button type="button" color="gray" size="sm" wire:click="nextReportPage" :disabled="$report_data['page'] >= $report_data['last_page']">
+                            &rarr;
+                        </x-filament::button>
+                    </div>
+                </div>
             @endif
         </x-filament::section>
     @endif

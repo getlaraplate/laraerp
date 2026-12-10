@@ -89,6 +89,8 @@ E-invoice provider configuration is read through Laravel config/env:
 -   `ERP_EINVOICE_ARUBA_SIGNATURE_CREDENTIAL` / `ERP_EINVOICE_ARUBA_SIGNATURE_DOMAIN`: optional Aruba signature parameters
 -   `ERP_EINVOICE_ARUBA_SENDER_PIVA`: optional sender VAT override; defaults to company fiscal country + tax id
 -   `ERP_EINVOICE_ARUBA_SKIP_EXTRA_SCHEMA` / `ERP_EINVOICE_ARUBA_DRY_RUN`: optional upload flags
+-   `ERP_EINVOICE_HTTP_TIMEOUT_SECONDS`: total timeout of one HTTP call to the e-invoice provider (`erp.einvoice.http_timeout_seconds`), default `20`; the connect timeout is fixed at 5 s. Submission runs in `SubmitEInvoiceJob` (queue `default`, 85 s job timeout, below the 90 s of the `supervisor-default` Horizon supervisor), so keep this well below it
+-   `ERP_EINVOICE_REQUEUE_QUEUED_AFTER_MINUTES`: minutes after which `erp:einvoice:refresh-statuses` re-dispatches `SubmitEInvoiceJob` for a submission still `Queued` (`erp.einvoice.requeue_queued_after_minutes`), default `30`. Safe: the job claims the row atomically and is unique per submission, so a row whose job is still pending or running is never sent twice
 
 Per-company ERP settings are stored in `companies.settings` (JSON). Use `ErpCompanySettings` to read dotted keys (e.g. `erp.three_way_match.price_tolerance_percent`).
 
@@ -217,6 +219,7 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 ### M3.5 — Invoice Posting & DDT Integration
 
 -   `InvoicePostingService` with full journal post / unpost cycle (observer-driven via `posted_at`)
+-   The document number is allocated last among the posting transaction's heavy work (after VAT register, payment schedule and sales-order progress) and just before the journal entry, which carries it in its description and is never rewritten afterwards; the whole transaction retries up to 3 times on a deadlock
 -   `DocumentNumberAllocator` integration at posting time (reference assigned on post, cleared on unpost)
 -   Tax snapshot on invoice lines (tax_code, tax_rate, tax_label frozen at posting)
 -   SO qty_invoiced tracking via `SalesOrderEvasionService`
@@ -269,7 +272,7 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 
 ### M5.3 — VAT Registers & Settlement (Italian Compliance)
 
--   `VatRegisterEntry` with progressive protocol numbers per register / year
+-   `VatRegisterEntry` with progressive protocol numbers per register / year. The protocol counter never reuses a number, so unposting the last posted invoice leaves a gap in the register numbering
 -   `VatRegisterService` (auto-registration at invoice posting, one entry per tax code)
 -   `VatSettlement` (IVA debito − IVA credito − credito precedente)
 -   `VatSettlementService` (compute + confirm with carry-forward)
@@ -288,10 +291,12 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 -   `EInvoiceSubmission` model + `EInvoiceSubmissionStatus` enum
 -   Stub provider binding and deterministic local submission workflow
 -   Filament actions for posted sale invoice submit / status refresh
+-   Submitting is asynchronous: `EInvoiceSubmissionService::submit` validates under the invoice lock and records a `Queued` submission (which already blocks a second submission), then `SubmitEInvoiceJob` (queue `default`, unique per submission) claims it atomically (`Queued` to `Submitted` with no external id yet), re-checks that the invoice is still a posted sale invoice with complete FatturaPA data, calls the provider outside any lock and stores `external_id` and `Submitted`, or `Error` with the reason in `response_payload`. A retried or duplicate job on a non-`Queued` row never transmits; if the job fails after the claim the row becomes `Error` ("outcome unknown: verify on the provider before resubmitting"). `erp:einvoice:refresh-statuses` only polls `Submitted` rows that have an `external_id`, and re-dispatches the job for rows still `Queued` after `erp.einvoice.requeue_queued_after_minutes` (default 30)
+-   Bank statement uploads (Filament action or `import_file` domain action) are stored on the `local` disk and imported by `ImportBankStatementJob` (queue `imports`, 600 s, unique per statement, an already imported statement is dropped with an info notification, also when another attempt imported it meanwhile: the import locks the statement and re-checks `imported_at`); lines are created through the model inside one transaction (all or nothing), and the initiating user gets a database notification on success or failure
 -   Phase 2C FatturaPA readiness: fiscal schema fields on company/party/invoice, `FatturaPaAnagraphicMapper`, `FatturaPaXmlBuilder`, vendored official FPR12 v1.2.3 XSD resources, and local `fatturapa` driver validation
 -   `aruba` driver: production-oriented adapter for Aruba v2-style upload (`dataFile`), notifications polling, optional auth signin, provider callbacks, and conservation availability metadata in `response_payload`
 -   `POST /api/v1/erp/einvoice/aruba/callbacks` applies signed provider callbacks when `ERP_EINVOICE_ARUBA_CALLBACK_API_KEY` is configured
--   `erp:einvoice:refresh-statuses` polls open submissions for the configured provider and supports `--company`, `--provider`, `--limit`, and `--dry-run`
+-   `erp:einvoice:refresh-statuses` polls open submissions for the configured provider and supports `--company`, `--provider`, `--limit`, and `--dry-run`; it first re-dispatches `SubmitEInvoiceJob` for submissions still `Queued` after `ERP_EINVOICE_REQUEUE_QUEUED_AFTER_MINUTES` (default 30; `--dry-run` only counts them)
 -   `erp:health-check --format=table|json` performs read-only installation and operational checks for the default company, chart of accounts, fiscal calendar, domain permissions, current-year sequences, and e-invoice configuration
 -   `erp:sequences:audit --company=ID --year=YYYY --format=table|json` cross-checks persisted invoice/order references against sequence formatters, counters, duplicates, and gap policy without repairing data
 -   `erp:bank-statements:import --bank-account=ID --path=FILE_OR_DIR --format=auto --dry-run` validates or imports CSV, CAMT.053, and MT940 files idempotently by SHA-256 checksum; `--archive-path` explicitly enables post-import file moves
@@ -445,7 +450,7 @@ services and in `ERPModelPolicy`.
 
 | Entity | Actions |
 |--------|---------|
-| `Invoice` | `post`, `unpost`, `submitEInvoice`, `refreshEInvoice` |
+| `Invoice` | `post`, `unpost`, `submitEInvoice` (returns the `Queued` submission; the provider call runs in a job), `refreshEInvoice` |
 | `DeliveryNote` | `post`, `unpost` |
 | `JournalEntry` | `reverse` — requires a `reversal_reason` in the payload |
 | `FiscalPeriod` | `close`, `reopen` |
@@ -458,7 +463,7 @@ services and in `ERPModelPolicy`.
 | `PaymentRequest` | `send` |
 | `PaymentRun` | `export_sepa`, `export_cbi_bonifici` — stream a file |
 | `Task` | `export_ics` — streams a file |
-| `BankStatement` | `import_file` — consumes a `multipart/form-data` upload |
+| `BankStatement` | `import_file` — consumes a `multipart/form-data` upload and returns `{"queued": true}`; the import runs in a job |
 
 \* `approve` overrides Core's generic verb, which votes on a pending `Modification`. Here it
 advances the return from Draft to Approved. Both models declare the override, and neither may

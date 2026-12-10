@@ -12,6 +12,7 @@ use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Modules\Core\Filament\Utils\HasPageForm;
 use Modules\ERP\Casts\AccountKind;
 use Modules\ERP\Casts\BankStatementLineStatus;
@@ -168,17 +169,12 @@ final class BankReconciliationPage extends Page
     }
 
     /**
+     * @param  Collection<int, BankStatementLine>|null  $lines  The lines already loaded by the caller, to load them once per render.
      * @return array<int, string>
      */
-    public function unmatchedLines(): array
+    public function unmatchedLines(?Collection $lines = null): array
     {
-        return $this->lineQuery()
-            ->with('bank_statement.bank_account')
-            ->where('status', BankStatementLineStatus::Imported->value)
-            ->whereNull('matched_payment_id')
-            ->orderByDesc('booked_at')
-            ->limit(25)
-            ->get()
+        return ($lines ?? $this->unmatchedLineModels())
             ->mapWithKeys(static fn (BankStatementLine $line): array => [
                 (int) $line->getKey() => sprintf(
                     '%s | %s | %s %s | %s',
@@ -193,32 +189,51 @@ final class BankReconciliationPage extends Page
     }
 
     /**
-     * @return array<int, string>
+     * The suggestions of every unmatched line, computed with one payments query, keyed by line id.
+     *
+     * @param  Collection<int, BankStatementLine>|null  $lines
+     * @return array<int, array<int, string>>
      */
-    public function suggestedPaymentsForLine(int $bank_statement_line_id): array
+    public function suggestedPaymentsByLine(?Collection $lines = null): array
     {
-        $line = $this->lineSource($bank_statement_line_id);
+        $suggestions = app(BankReconciliationService::class)->suggestionsFor($lines ?? $this->unmatchedLineModels());
 
-        return app(BankReconciliationService::class)
-            ->suggestPayments($line)
-            ->take(5)
-            ->mapWithKeys(static fn (Payment $payment): array => [
-                (int) $payment->getKey() => sprintf(
-                    '%s | %s | %s %s | %s',
-                    $payment->payment_date->format('Y-m-d'),
-                    $payment->party?->name ?? 'Party',
-                    $payment->amount_doc,
-                    $payment->currency_doc,
-                    $payment->reference ?? 'Payment #' . $payment->getKey(),
-                ),
-            ])
-            ->all();
+        return array_map(
+            static fn (Collection $payments): array => $payments
+                ->take(5)
+                ->mapWithKeys(static fn (Payment $payment): array => [
+                    (int) $payment->getKey() => sprintf(
+                        '%s | %s | %s %s | %s',
+                        $payment->payment_date->format('Y-m-d'),
+                        $payment->party?->name ?? 'Party',
+                        $payment->amount_doc,
+                        $payment->currency_doc,
+                        $payment->reference ?? 'Payment #' . $payment->getKey(),
+                    ),
+                ])
+                ->all(),
+            $suggestions,
+        );
     }
 
     #[Override]
     public function getTitle(): string
     {
         return (string) __('erp.pages.bankReconciliation');
+    }
+
+    /**
+     * @return Collection<int, BankStatementLine>
+     */
+    public function unmatchedLineModels(): Collection
+    {
+        return $this->lineQuery()
+            ->with('bank_statement.bank_account')
+            ->where('status', BankStatementLineStatus::Imported->value)
+            ->whereNull('matched_payment_id')
+            ->orderByDesc('booked_at')
+            ->limit(25)
+            ->get();
     }
 
     /**

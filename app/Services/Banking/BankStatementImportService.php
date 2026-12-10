@@ -8,7 +8,9 @@ use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
 use Modules\ERP\Casts\BankStatementLineStatus;
 use Modules\ERP\Contracts\BankStatementParser;
+use Modules\ERP\Exceptions\BankStatementAlreadyImportedException;
 use Modules\ERP\Models\BankStatement;
+use Modules\ERP\Scopes\BelongsToCompanyScope;
 use Modules\ERP\Support\ConnectionScopedModels;
 use Modules\ERP\Support\ConnectionScopedTransaction;
 
@@ -50,36 +52,56 @@ final readonly class BankStatementImportService
     }
 
     /**
+     * Validates every line first, then creates them through the model (events, versions and validations stay
+     * as before) inside one transaction, iterating in chunks of `erp.banking.import_chunk_size` lines. The
+     * statement is stamped `imported_at` in the same transaction, so any failure leaves it untouched. The
+     * statement row is locked and `imported_at` re-checked first, so a redelivered attempt writes nothing.
+     *
      * @param  list<BankStatementLineData>  $lines
+     *
+     * @throws BankStatementAlreadyImportedException When another attempt already imported the statement.
      */
     public function importLines(BankStatement $statement, array $lines): int
     {
-        $created = 0;
+        foreach ($lines as $index => $line) {
+            $this->assertLineIsValid($line, $index);
+        }
 
-        ConnectionScopedTransaction::run($statement, function (ConnectionScopedModels $models) use ($statement, $lines, &$created): void {
+        $created = 0;
+        $chunk_size = max(1, (int) config('erp.banking.import_chunk_size', 500));
+
+        ConnectionScopedTransaction::run($statement, function (ConnectionScopedModels $models) use ($statement, $lines, $chunk_size, &$created): void {
+            $locked = $models->query(BankStatement::class)
+                ->withoutGlobalScope(BelongsToCompanyScope::class)
+                ->whereKey($statement->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($locked->imported_at !== null) {
+                throw BankStatementAlreadyImportedException::forStatement((int) $statement->getKey());
+            }
+
             $statement->loadMissing('bank_account');
             $default_currency = $statement->bank_account?->currency ?? 'EUR';
 
-            foreach ($lines as $index => $line) {
-                $this->assertLineIsValid($line, $index);
-
-                $currency = $line->currency_doc !== '' ? $line->currency_doc : $default_currency;
-
-                $statement->lines()->create([
-                    'company_id' => $statement->company_id,
-                    'booked_at' => CarbonImmutable::parse($line->booked_at)->toDateString(),
-                    'value_at' => $line->value_at !== null ? CarbonImmutable::parse($line->value_at)->toDateString() : null,
-                    'reference' => $line->reference,
-                    'description' => $line->description,
-                    'amount_doc' => $line->amount_doc,
-                    'currency_doc' => $currency,
-                    'amount_local' => $line->amount_doc,
-                    'currency_local' => $default_currency,
-                    'fx_rate' => '1.00000000',
-                    'status' => BankStatementLineStatus::Imported,
-                    'raw_payload' => $line->raw_payload,
-                ]);
-                $created++;
+            foreach (array_chunk($lines, $chunk_size) as $chunk) {
+                foreach ($chunk as $line) {
+                    $statement->lines()->create([
+                        'company_id' => $statement->company_id,
+                        'booked_at' => CarbonImmutable::parse($line->booked_at)->toDateString(),
+                        'value_at' => $line->value_at !== null ? CarbonImmutable::parse($line->value_at)->toDateString() : null,
+                        'reference' => $line->reference,
+                        'description' => $line->description,
+                        'amount_doc' => $line->amount_doc,
+                        'currency_doc' => $line->currency_doc !== '' ? $line->currency_doc : $default_currency,
+                        'amount_local' => $line->amount_doc,
+                        'currency_local' => $default_currency,
+                        'fx_rate' => '1.00000000',
+                        'status' => BankStatementLineStatus::Imported,
+                        'raw_payload' => $line->raw_payload,
+                    ]);
+                    $created++;
+                }
             }
 
             $statement->imported_at = now();

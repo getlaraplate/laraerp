@@ -30,6 +30,8 @@ final class StockValuationPage extends Page
      */
     public array $report_data = [];
 
+    public int $report_page = 1;
+
     #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartPie;
 
@@ -69,28 +71,32 @@ final class StockValuationPage extends Page
 
     public function generate(): void
     {
-        $state = $this->pageForm()->getState();
+        $this->report_page = 1;
+        $this->loadReportPage();
+    }
 
-        $service = resolve(StockValuationService::class);
+    public function nextReportPage(): void
+    {
+        $this->report_page = min($this->report_page + 1, max(1, (int) ($this->report_data['last_page'] ?? 1)));
+        $this->loadReportPage();
+    }
 
-        $this->report_data = $service->generate((int) $state['company_id'], [
-            'warehouse_id' => isset($state['warehouse_id']) && $state['warehouse_id'] !== null
-                ? (int) $state['warehouse_id']
-                : null,
-        ]);
+    public function previousReportPage(): void
+    {
+        $this->report_page = max(1, $this->report_page - 1);
+        $this->loadReportPage();
     }
 
     public function exportCsv(): StreamedResponse
     {
-        if ($this->report_data === []) {
-            $this->generate();
-        }
+        [$company_id, $filters] = $this->reportScope();
 
-        $csv = resolve(OperationalReportCsvExporter::class)->stockValuation($this->report_data);
+        $service = resolve(StockValuationService::class);
+        $exporter = resolve(OperationalReportCsvExporter::class);
 
         return response()->streamDownload(
-            static function () use ($csv): void {
-                echo $csv;
+            static function () use ($service, $exporter, $company_id, $filters): void {
+                $exporter->streamStockValuation($service->rows($company_id, $filters));
             },
             'stock-valuation.csv',
             ['Content-Type' => 'text/csv; charset=UTF-8'],
@@ -101,6 +107,30 @@ final class StockValuationPage extends Page
     public function getTitle(): string
     {
         return (string) __('erp.pages.stockValuation');
+    }
+
+    private function loadReportPage(): void
+    {
+        [$company_id, $filters] = $this->reportScope();
+
+        $this->report_data = resolve(StockValuationService::class)->paginate($company_id, $filters, $this->report_page);
+    }
+
+    /**
+     * @return array{0: int, 1: array{warehouse_id: int|null}}
+     */
+    private function reportScope(): array
+    {
+        $state = $this->pageForm()->getState();
+
+        return [
+            (int) $state['company_id'],
+            [
+                'warehouse_id' => isset($state['warehouse_id']) && $state['warehouse_id'] !== null
+                    ? (int) $state['warehouse_id']
+                    : null,
+            ],
+        ];
     }
 
     /**

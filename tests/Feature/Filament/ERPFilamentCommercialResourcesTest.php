@@ -113,7 +113,7 @@ it('defines Filament pages for bank reconciliation resources', function (): void
     expect(BankAccountResource::getPages())->toHaveKeys(['index', 'create', 'edit'])
         ->and(BankStatementResource::getPages())->toHaveKeys(['index', 'create', 'edit'])
         ->and(class_exists(BankReconciliationPage::class))->toBeTrue()
-        ->and(method_exists(BankReconciliationPage::class, 'suggestedPaymentsForLine'))->toBeTrue();
+        ->and(method_exists(BankReconciliationPage::class, 'suggestedPaymentsByLine'))->toBeTrue();
 });
 
 it('bank account and statement forms include core fields', function (): void {

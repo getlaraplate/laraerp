@@ -4,18 +4,22 @@ declare(strict_types=1);
 
 namespace Modules\ERP\Services\EInvoice;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
 use Modules\ERP\Casts\EInvoiceSubmissionStatus;
 use Modules\ERP\Casts\InvoiceDirection;
 use Modules\ERP\Contracts\EInvoiceProvider;
 use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Modules\ERP\Jobs\SubmitEInvoiceJob;
 use Modules\ERP\Models\Company;
 use Modules\ERP\Models\EInvoiceSubmission;
 use Modules\ERP\Models\Invoice;
 use Modules\ERP\Models\Party;
+use Modules\ERP\Scopes\BelongsToCompanyScope;
 use Modules\ERP\Support\ConnectionScopedModels;
 use Modules\ERP\Support\ConnectionScopedTransaction;
 use Modules\ERP\Support\ErpConnectionContext;
+use Throwable;
 
 final readonly class EInvoiceSubmissionService
 {
@@ -24,31 +28,24 @@ final readonly class EInvoiceSubmissionService
         private ErpConnectionContext $connection_context,
     ) {}
 
+    /**
+     * Validates the invoice and records a `Queued` submission; the XML build and the provider call run in
+     * {@see SubmitEInvoiceJob}, outside the invoice lock.
+     */
     public function submit(Invoice $invoice): EInvoiceSubmission
     {
-        return ConnectionScopedTransaction::run($invoice, function (ConnectionScopedModels $models) use ($invoice): EInvoiceSubmission {
+        $submission = ConnectionScopedTransaction::run($invoice, function (ConnectionScopedModels $models) use ($invoice): EInvoiceSubmission {
             $invoice_query = $models->query(Invoice::class);
             $submission_query = $models->query(EInvoiceSubmission::class);
             $models->model(Company::class);
             $models->model(Party::class);
             $locked = $invoice_query->whereKey($invoice->id)->lockForUpdate()->firstOrFail();
 
-            if ($locked->posted_at === null) {
-                throw ValidationException::withMessages([
-                    'invoice' => ['Only posted invoices can be submitted as e-invoices.'],
-                ]);
-            }
-
-            if ($locked->direction !== InvoiceDirection::Sale) {
-                throw ValidationException::withMessages([
-                    'invoice' => ['Only sale invoices can be submitted as e-invoices.'],
-                ]);
-            }
-
-            $this->validateFatturaPaReadiness($locked);
+            $this->assertSubmittable($locked);
 
             $has_active_submission = $locked->eInvoiceSubmissions()
                 ->whereIn('status', [
+                    EInvoiceSubmissionStatus::Queued->value,
                     EInvoiceSubmissionStatus::Submitted->value,
                     EInvoiceSubmissionStatus::Accepted->value,
                 ])
@@ -60,24 +57,98 @@ final readonly class EInvoiceSubmissionService
                 ]);
             }
 
-            $payload = $this->provider->prepare($locked);
-            $result = $this->provider->submit($payload);
-
             return $submission_query->create([
                 'company_id' => $locked->company_id,
                 'invoice_id' => $locked->id,
                 'provider_code' => $this->provider->code(),
-                'external_id' => $result->externalId,
-                'status' => $result->success
-                    ? EInvoiceSubmissionStatus::Submitted
-                    : EInvoiceSubmissionStatus::Error,
-                'submitted_at' => now(),
-                'response_payload' => [
-                    'message' => $result->message,
-                    'raw' => $result->raw,
-                ],
+                'status' => EInvoiceSubmissionStatus::Queued,
             ]);
         });
+
+        SubmitEInvoiceJob::dispatch($submission->id);
+
+        return $submission;
+    }
+
+    /**
+     * Claims a `Queued` submission atomically (`Queued` to `Submitted` with no external id yet), re-checks the
+     * preconditions of the synchronous path, then builds the payload, calls the provider and records the outcome.
+     * Only the job that wins the claim transmits, so a retried or duplicate job does nothing. A provider failure
+     * leaves `Error` with the reason in the response payload.
+     */
+    public function process(EInvoiceSubmission $submission): EInvoiceSubmission
+    {
+        $claimed = $this->submissionQuery()
+            ->whereKey($submission->getKey())
+            ->where('status', EInvoiceSubmissionStatus::Queued->value)
+            ->update([
+                'status' => EInvoiceSubmissionStatus::Submitted->value,
+                'submitted_at' => now(),
+            ]);
+
+        $submission->refresh();
+
+        if ($claimed !== 1) {
+            return $submission;
+        }
+
+        try {
+            $invoice = Invoice::query()
+                ->withoutGlobalScope(BelongsToCompanyScope::class)
+                ->findOrFail($submission->invoice_id);
+
+            $this->assertSubmittable($invoice);
+
+            $result = $this->provider->submit($this->provider->prepare($invoice));
+
+            $submission->external_id = $result->externalId;
+            $submission->status = $result->success
+                ? EInvoiceSubmissionStatus::Submitted
+                : EInvoiceSubmissionStatus::Error;
+            $submission->response_payload = [
+                'message' => $result->message,
+                'raw' => $result->raw,
+            ];
+        } catch (Throwable $exception) {
+            report($exception);
+
+            $submission->status = EInvoiceSubmissionStatus::Error;
+            $submission->response_payload = ['message' => $exception->getMessage(), 'raw' => null];
+        }
+
+        $submission->save();
+
+        return $submission;
+    }
+
+    /**
+     * Marks a claimed submission whose transmission never reported back (worker killed, timeout) as `Error`, so
+     * the operator can act on it from the existing error path. A still `Queued` row also becomes `Error`: nothing was sent.
+     */
+    public function markOutcomeUnknown(int $submission_id): void
+    {
+        $this->submissionQuery()
+            ->whereKey($submission_id)
+            ->where('status', EInvoiceSubmissionStatus::Submitted->value)
+            ->whereNull('external_id')
+            ->update([
+                'status' => EInvoiceSubmissionStatus::Error->value,
+                'response_payload' => json_encode([
+                    'message' => 'Outcome unknown: verify on the provider before resubmitting.',
+                    'raw' => null,
+                ], JSON_THROW_ON_ERROR),
+            ]);
+
+        $this->submissionQuery()
+            ->whereKey($submission_id)
+            ->where('status', EInvoiceSubmissionStatus::Queued->value)
+            ->update([
+                'status' => EInvoiceSubmissionStatus::Error->value,
+                'response_payload' => json_encode([
+                    'message' => 'The job failed before transmission; nothing was sent to the provider.',
+                    'raw' => null,
+                ], JSON_THROW_ON_ERROR),
+            ]);
     }
 
     public function refresh(EInvoiceSubmission $submission): EInvoiceSubmission
@@ -181,6 +252,32 @@ final readonly class EInvoiceSubmissionService
         $section = $payload[$key] ?? [];
 
         return is_array($section) ? $section : [];
+    }
+
+    /**
+     * @return Builder<EInvoiceSubmission>
+     */
+    private function submissionQuery(): Builder
+    {
+        return EInvoiceSubmission::query()
+            ->withoutGlobalScope(BelongsToCompanyScope::class);
+    }
+
+    private function assertSubmittable(Invoice $invoice): void
+    {
+        if ($invoice->posted_at === null) {
+            throw ValidationException::withMessages([
+                'invoice' => ['Only posted invoices can be submitted as e-invoices.'],
+            ]);
+        }
+
+        if ($invoice->direction !== InvoiceDirection::Sale) {
+            throw ValidationException::withMessages([
+                'invoice' => ['Only sale invoices can be submitted as e-invoices.'],
+            ]);
+        }
+
+        $this->validateFatturaPaReadiness($invoice);
     }
 
     private function mapRemoteStatus(

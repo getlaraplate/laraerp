@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\ERP\Services\Inventory;
 
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use Modules\ERP\Casts\PurchaseOrderStatus;
@@ -14,7 +15,6 @@ use Modules\ERP\Models\PurchaseOrder;
 use Modules\ERP\Models\PurchaseOrderLine;
 use Modules\ERP\Models\Warehouse;
 use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Posts inventory for a {@see GoodsReceipt} after `posted_at` is set: inbound
@@ -28,17 +28,21 @@ final readonly class GoodsReceiptInventoryService
     ) {}
 
     /**
-     * Idempotent when {@see GoodsReceipt::$inventory_posted_at} is already set.
+     * Idempotent when {@see GoodsReceipt::$inventory_posted_at} is already set. The marker is
+     * written through the locked row inside the transaction, so a concurrent post of the same
+     * receipt sees it once the lock is released, and mirrored on the caller's instance afterwards.
      *
      * @throws ValidationException When header/lines are inconsistent with stock or PO.
      */
     public function postInventory(GoodsReceipt $receipt): void
     {
-        ConnectionScopedTransaction::run($receipt, function (ConnectionScopedModels $models) use ($receipt): void {
+        $models = ConnectionScopedModels::for($receipt);
+
+        $inventory_posted_at = $receipt->getConnection()->transaction(function () use ($models, $receipt): CarbonInterface {
             $locked = $models->query(GoodsReceipt::class)->whereKey($receipt->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->inventory_posted_at !== null) {
-                return;
+                return $locked->inventory_posted_at;
             }
 
             if ($receipt->posted_at === null) {
@@ -60,7 +64,9 @@ final readonly class GoodsReceiptInventoryService
 
             $this->validatePurchaseOrderLines($models, $locked, $lines);
 
-            foreach ($lines as $line) {
+            $stock_lines = $lines->sort(static fn (GoodsReceiptLine $a, GoodsReceiptLine $b): int => [$a->item_id, $a->warehouse_id, $a->id] <=> [$b->item_id, $b->warehouse_id, $b->id])->values();
+
+            foreach ($stock_lines as $line) {
                 $this->stock_movement_service->recordInbound(
                     $locked->company_id,
                     $line->item_id,
@@ -99,8 +105,16 @@ final readonly class GoodsReceiptInventoryService
                 }
             }
 
-            $receipt->inventory_posted_at = now();
-        });
+            $locked->inventory_posted_at = now();
+
+            $models->query(GoodsReceipt::class)
+                ->whereKey($locked->id)
+                ->update(['inventory_posted_at' => $locked->getAttributes()['inventory_posted_at']]);
+
+            return $locked->inventory_posted_at;
+        }, 3);
+
+        $receipt->inventory_posted_at = $inventory_posted_at;
     }
 
     /**

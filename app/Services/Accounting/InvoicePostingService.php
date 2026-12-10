@@ -25,7 +25,6 @@ use Modules\ERP\Services\Purchasing\ThreeWayMatchService;
 use Modules\ERP\Services\SalesOrders\SalesOrderEvasionService;
 use Modules\ERP\Services\Taxation\TaxLineCalculator;
 use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
 use Modules\ERP\Support\Decimal;
 
 final readonly class InvoicePostingService
@@ -47,7 +46,9 @@ final readonly class InvoicePostingService
 
     public function post(Invoice $invoice): void
     {
-        ConnectionScopedTransaction::run($invoice, function (ConnectionScopedModels $models) use ($invoice): void {
+        $models = ConnectionScopedModels::for($invoice);
+
+        $invoice->getConnection()->transaction(function () use ($models, $invoice): void {
             $locked = $models->query(Invoice::class)->whereKey($invoice->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->journal_entry_id !== null) {
@@ -88,8 +89,6 @@ final readonly class InvoicePostingService
             $posted_at = $this->postedAtForPosting($invoice, $locked);
 
             $fiscal_year = $posted_at->year;
-            $reference = $this->document_number_allocator->next($company, $document_type, $fiscal_year);
-            $invoice->reference = $reference;
 
             [$net_total, $tax_total, $gross_total] = $this->resolveAndSnapshotTaxes($models, $lines);
 
@@ -102,6 +101,14 @@ final readonly class InvoicePostingService
 
             $journal_lines = $this->buildJournalLines($models, $company, $locked->direction, $locked->currency, $net_total, $tax_total, $gross_total);
             $fiscal_period = $this->resolveFiscalPeriod($models, $company, $posted_at);
+
+            $this->payment_schedule_generator_service->generate($locked, $gross_total);
+
+            $this->applySalesOrderInvoicingProgress($models, $locked, $lines, true);
+
+            $reference = $this->document_number_allocator->next($company, $document_type, $fiscal_year);
+            $invoice->reference = $reference;
+
             $entry = $this->journal_posting_service->post(
                 $company,
                 $journal_lines,
@@ -114,22 +121,25 @@ final readonly class InvoicePostingService
 
             $this->vat_register_service->register($invoice);
 
-            $this->payment_schedule_generator_service->generate($locked, $gross_total);
-
-            $this->applySalesOrderInvoicingProgress($models, $locked, $lines, true);
             $invoice->journal_entry_id = $this->modelId($entry);
+            $models->query(Invoice::class)->whereKey($locked->id)->update([
+                'reference' => $reference,
+                'journal_entry_id' => $invoice->journal_entry_id,
+            ]);
 
             $this->outbox_recorder->record($locked, 'erp.invoice.posted', [
                 'company_id' => (int) $locked->company_id,
                 'reference' => $reference,
                 'journal_entry_id' => $this->modelId($entry),
             ]);
-        });
+        }, 3);
     }
 
     public function unpost(Invoice $invoice): void
     {
-        ConnectionScopedTransaction::run($invoice, function (ConnectionScopedModels $models) use ($invoice): void {
+        $models = ConnectionScopedModels::for($invoice);
+
+        $invoice->getConnection()->transaction(function () use ($models, $invoice): void {
             $locked = $models->query(Invoice::class)->whereKey($invoice->id)->lockForUpdate()->firstOrFail();
 
             $lines = $models->query(InvoiceLine::class)

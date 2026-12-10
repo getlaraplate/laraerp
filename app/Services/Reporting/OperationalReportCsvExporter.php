@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\ERP\Services\Reporting;
 
 use Modules\Core\Services\Export\TabularCsvExporter;
+use RuntimeException;
 
 final readonly class OperationalReportCsvExporter
 {
@@ -41,5 +42,35 @@ final readonly class OperationalReportCsvExporter
             ],
             rows: $report['rows'],
         );
+    }
+
+    /**
+     * Writes the stock valuation CSV to the output one row at a time, in the format of {@see stockValuation()}.
+     *
+     * @param  iterable<int, array{sku: string, item_name: string, warehouse_code: string, warehouse_name: string, quantity: string, weighted_avg_cost: string, value: string}>  $rows
+     */
+    public function streamStockValuation(iterable $rows): void
+    {
+        $handle = fopen('php://output', 'w');
+
+        if ($handle === false) {
+            throw new RuntimeException('Unable to open the CSV output stream.');
+        }
+
+        fputcsv($handle, ['SKU', 'Item name', 'Warehouse code', 'Warehouse name', 'Quantity', 'Weighted avg cost', 'Value'], ',', '"', '', "\n");
+
+        foreach ($rows as $row) {
+            fputcsv($handle, [
+                $row['sku'],
+                $row['item_name'],
+                $row['warehouse_code'],
+                $row['warehouse_name'],
+                $row['quantity'],
+                $row['weighted_avg_cost'],
+                $row['value'],
+            ], ',', '"', '', "\n");
+        }
+
+        fclose($handle);
     }
 }

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
 use Modules\ERP\Casts\EInvoiceSubmissionStatus;
 use Modules\ERP\Casts\InvoiceDirection;
@@ -171,7 +172,9 @@ it('persists an e-invoice submission for a posted sale invoice', function (): vo
     $company = createEInvoiceCompany();
     $invoice = createEInvoiceInvoice($company);
 
+    Queue::fake();
     $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+    $submission = app(EInvoiceSubmissionService::class)->process($submission);
 
     expect($submission)->toBeInstanceOf(EInvoiceSubmission::class)
         ->and($submission->company_id)->toBe($company->id)
@@ -188,7 +191,9 @@ it('submits a schema-valid FatturaPA XML payload when the driver is fatturapa', 
     $company = createEInvoiceCompany('einvoice-fatturapa');
     $invoice = createEInvoiceInvoice($company);
 
+    Queue::fake();
     $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+    $submission = app(EInvoiceSubmissionService::class)->process($submission);
 
     expect($submission->provider_code)->toBe('fatturapa')
         ->and($submission->external_id)->toBe('FATTURAPA-' . $invoice->id)
@@ -219,7 +224,8 @@ it('rejects sale e-invoice submission when mandatory fatturapa readiness data is
 it('refreshes a submitted stub e-invoice to accepted', function (): void {
     $company = createEInvoiceCompany();
     $invoice = createEInvoiceInvoice($company);
-    $submission = app(EInvoiceSubmissionService::class)->submit($invoice);
+    Queue::fake();
+    $submission = app(EInvoiceSubmissionService::class)->process(app(EInvoiceSubmissionService::class)->submit($invoice));
 
     $refreshed = app(EInvoiceSubmissionService::class)->refresh($submission);
 

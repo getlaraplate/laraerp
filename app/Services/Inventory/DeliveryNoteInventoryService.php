@@ -19,7 +19,6 @@ use Modules\ERP\Models\SupplierReturnLine;
 use Modules\ERP\Models\Warehouse;
 use Modules\ERP\Services\SalesOrders\SalesOrderEvasionService;
 use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Posts inventory for a {@see DeliveryNote} after `posted_at` is set: outbound
@@ -40,7 +39,9 @@ final readonly class DeliveryNoteInventoryService
      */
     public function postInventory(DeliveryNote $note): void
     {
-        ConnectionScopedTransaction::run($note, function (ConnectionScopedModels $models) use ($note): void {
+        $models = ConnectionScopedModels::for($note);
+
+        $note->getConnection()->transaction(function () use ($models, $note): void {
             /** @var DeliveryNote $locked */
             $locked = $models->query(DeliveryNote::class)->whereKey($note->id)->lockForUpdate()->firstOrFail();
 
@@ -69,12 +70,12 @@ final readonly class DeliveryNoteInventoryService
 
             if ($locked->direction === DeliveryNoteDirection::Inbound) {
                 $this->postInboundMovements($models, $locked, $lines);
-                $note->inventory_posted_at = now();
+                $this->markInventoryPosted($models, $locked, $note);
 
                 return;
             }
 
-            foreach ($lines as $line) {
+            foreach ($this->sortedForStockLocking($lines) as $line) {
                 $this->stock_movement_service->recordOutbound(
                     $locked->company_id,
                     $line->item_id,
@@ -111,18 +112,21 @@ final readonly class DeliveryNoteInventoryService
                 }
             }
 
-            $note->inventory_posted_at = now();
-        });
+            $this->markInventoryPosted($models, $locked, $note);
+        }, 3);
     }
 
     /**
-     * Reverts inventory effects for a previously posted delivery note.
+     * Reverts inventory effects for a previously posted delivery note. Idempotent
+     * when the persisted {@see DeliveryNote::$inventory_posted_at} is already null.
      *
      * @throws ValidationException When original outbound movements cannot be matched.
      */
     public function unpostInventory(DeliveryNote $note): void
     {
-        ConnectionScopedTransaction::run($note, function (ConnectionScopedModels $models) use ($note): void {
+        $models = ConnectionScopedModels::for($note);
+
+        $note->getConnection()->transaction(function () use ($models, $note): void {
             /** @var DeliveryNote $locked */
             $locked = $models->query(DeliveryNote::class)->whereKey($note->id)->lockForUpdate()->firstOrFail();
 
@@ -143,7 +147,7 @@ final readonly class DeliveryNoteInventoryService
 
             if ($locked->direction === DeliveryNoteDirection::Inbound) {
                 $this->revertInboundMovements($models, $locked, $lines);
-                $note->inventory_posted_at = null;
+                $this->clearInventoryPosted($models, $locked);
 
                 return;
             }
@@ -174,8 +178,48 @@ final readonly class DeliveryNoteInventoryService
                 }
             }
 
-            $note->inventory_posted_at = null;
-        });
+            $this->clearInventoryPosted($models, $locked);
+        }, 3);
+
+        $note->inventory_posted_at = null;
+    }
+
+    /**
+     * Persists the idempotency marker inside the posting transaction, so a
+     * concurrent post of the same note sees it once the row lock is released,
+     * and mirrors the same value on the caller's instance for its later save.
+     */
+    private function markInventoryPosted(ConnectionScopedModels $models, DeliveryNote $locked, DeliveryNote $note): void
+    {
+        $note->inventory_posted_at = now();
+
+        $models->query(DeliveryNote::class)
+            ->whereKey($locked->id)
+            ->update(['inventory_posted_at' => $note->getAttributes()['inventory_posted_at']]);
+    }
+
+    /**
+     * Clears the idempotency marker inside the unposting transaction, so a
+     * concurrent unpost of the same note sees it once the row lock is released.
+     */
+    private function clearInventoryPosted(ConnectionScopedModels $models, DeliveryNote $locked): void
+    {
+        $models->query(DeliveryNote::class)
+            ->whereKey($locked->id)
+            ->update(['inventory_posted_at' => null]);
+    }
+
+    /**
+     * Lines ordered by (item, warehouse) so every posting locks stock rows in the same order and cannot deadlock.
+     *
+     * @param  Collection<int, DeliveryNoteLine>  $lines
+     * @return Collection<int, DeliveryNoteLine>
+     */
+    private function sortedForStockLocking(Collection $lines): Collection
+    {
+        return $lines
+            ->sort(static fn (DeliveryNoteLine $a, DeliveryNoteLine $b): int => [$a->item_id, $a->warehouse_id, $a->id] <=> [$b->item_id, $b->warehouse_id, $b->id])
+            ->values();
     }
 
     /**
@@ -260,7 +304,7 @@ final readonly class DeliveryNoteInventoryService
      */
     private function postInboundMovements(ConnectionScopedModels $models, DeliveryNote $header, Collection $lines): void
     {
-        foreach ($lines as $line) {
+        foreach ($this->sortedForStockLocking($lines) as $line) {
             $this->stock_movement_service->recordInbound(
                 $header->company_id,
                 $line->item_id,
@@ -286,7 +330,7 @@ final readonly class DeliveryNoteInventoryService
             ->get()
             ->keyBy('source_id');
 
-        foreach ($lines as $line) {
+        foreach ($this->sortedForStockLocking($lines) as $line) {
             /** @var StockMovement|null $outbound */
             $outbound = $outbound_movements->get($line->id);
 
@@ -321,7 +365,7 @@ final readonly class DeliveryNoteInventoryService
             ->get()
             ->keyBy('source_id');
 
-        foreach ($lines as $line) {
+        foreach ($this->sortedForStockLocking($lines) as $line) {
             /** @var StockMovement|null $inbound */
             $inbound = $inbound_movements->get($line->id);
 

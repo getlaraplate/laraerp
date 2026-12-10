@@ -216,19 +216,6 @@ trait ProxiesCounterparty
         );
     }
 
-    /**
-     * A fiscal identifier staged for the counterparty, as the string the lookup matches on. An identifier typed as a
-     * number (an import reading a VAT number as an integer) is the same identifier.
-     *
-     * @param  array<string, mixed>  $pending
-     */
-    private static function pendingIdentifier(array $pending, string $key): ?string
-    {
-        $value = $pending[$key] ?? null;
-
-        return is_string($value) || is_int($value) ? (string) $value : null;
-    }
-
     private function resolveCounterparty(): void
     {
         $pending = $this->pendingCounterpartyAttributes;
@@ -244,15 +231,7 @@ trait ProxiesCounterparty
                 }
             }
         } else {
-            $counterparty = Counterparty::findByFiscalIdentity(
-                self::pendingIdentifier($pending, 'fiscal_country'),
-                self::pendingIdentifier($pending, 'vat_number'),
-                self::pendingIdentifier($pending, 'tax_id'),
-            ) ?? Counterparty::query()->create($pending);
-
-            if ($counterparty->trashed()) {
-                $counterparty->restore();
-            }
+            $counterparty = Counterparty::findOrCreateByFiscalIdentity($pending);
 
             parent::setAttribute('counterparty_id', $counterparty->getKey());
             $this->setRelation('counterparty', $counterparty);

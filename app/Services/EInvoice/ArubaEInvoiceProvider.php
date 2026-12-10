@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\ERP\Services\EInvoice;
 
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
@@ -61,7 +62,7 @@ final readonly class ArubaEInvoiceProvider implements EInvoiceProvider
 
         $endpoint = $this->endpoint($this->uploadPath());
 
-        $response = Http::withToken($this->token())
+        $response = $this->http()->withToken($this->token())
             ->acceptJson()
             ->asJson()
             ->post($endpoint, [
@@ -116,7 +117,7 @@ final readonly class ArubaEInvoiceProvider implements EInvoiceProvider
     {
         $endpoint = $this->endpoint($this->notificationsPath());
 
-        $response = Http::withToken($this->token())
+        $response = $this->http()->withToken($this->token())
             ->acceptJson()
             ->get($endpoint, ['filename' => $externalId])
             ->throw();
@@ -156,6 +157,14 @@ final readonly class ArubaEInvoiceProvider implements EInvoiceProvider
         };
     }
 
+    /**
+     * HTTP client with bounded connect and total timeouts, so a slow provider cannot hold a worker.
+     */
+    private function http(): PendingRequest
+    {
+        return Http::timeout(max(1, (int) config('erp.einvoice.http_timeout_seconds', 20)))->connectTimeout(5);
+    }
+
     private function baseUrl(): string
     {
         $base_url = config('erp.einvoice.aruba.base_url');
@@ -188,7 +197,7 @@ final readonly class ArubaEInvoiceProvider implements EInvoiceProvider
             throw new RuntimeException('Aruba e-invoice token is not configured.');
         }
 
-        $response = Http::asForm()
+        $response = $this->http()->asForm()
             ->acceptJson()
             ->post(mb_rtrim($auth_base_url, '/') . '/auth/signin', [
                 'grant_type' => 'password',

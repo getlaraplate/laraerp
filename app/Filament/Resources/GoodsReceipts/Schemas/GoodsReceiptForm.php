@@ -9,11 +9,13 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Models\Item;
+use Modules\ERP\Filament\Support\ItemOptions;
+use Modules\ERP\Filament\Support\OrderLineOptions;
+use Modules\ERP\Filament\Support\WarehouseOptions;
 use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\Warehouse;
 
 final class GoodsReceiptForm
 {
@@ -45,18 +47,14 @@ final class GoodsReceiptForm
                 Repeater::make('line_items')
                     ->schema([
                         Select::make('item_id')
-                            ->options(static fn (): array => Item::query()
-                                ->orderBy('name')
-                                ->pluck('name', 'id')
-                                ->all())
                             ->searchable()
+                            ->getSearchResultsUsing(static fn (string $search): array => ItemOptions::search($search))
+                            ->getOptionLabelUsing(static fn (mixed $value): ?string => ItemOptions::label($value))
                             ->required(),
                         Select::make('warehouse_id')
-                            ->options(static fn (): array => Warehouse::query()
-                                ->orderBy('name')
-                                ->pluck('name', 'id')
-                                ->all())
                             ->searchable()
+                            ->getSearchResultsUsing(static fn (string $search): array => WarehouseOptions::search($search))
+                            ->getOptionLabelUsing(static fn (mixed $value): ?string => WarehouseOptions::label($value))
                             ->required(),
                         TextInput::make('quantity')
                             ->numeric()
@@ -69,14 +67,9 @@ final class GoodsReceiptForm
                             ->default(0)
                             ->minValue(0),
                         Select::make('purchase_order_line_id')
-                            ->options(static fn (): array => PurchaseOrderLine::query()
-                                ->orderBy('id')
-                                ->get()
-                                ->mapWithKeys(static fn (PurchaseOrderLine $line): array => [
-                                    (string) $line->id => mb_trim("{$line->id} - {$line->name}"),
-                                ])
-                                ->all())
                             ->searchable()
+                            ->getSearchResultsUsing(static fn (string $search, Get $get): array => OrderLineOptions::search($search, self::orderId($get), PurchaseOrderLine::class))
+                            ->getOptionLabelUsing(static fn (mixed $value): ?string => OrderLineOptions::label($value, PurchaseOrderLine::class))
                             ->nullable(),
                     ])
                     ->defaultItems(1)
@@ -87,5 +80,15 @@ final class GoodsReceiptForm
                     ->nullable()
                     ->columnSpanFull(),
             ]);
+    }
+
+    /**
+     * The order selected on the parent form, read from inside the line repeater.
+     */
+    private static function orderId(Get $get): ?int
+    {
+        $order_id = $get('../../purchase_order_id');
+
+        return filled($order_id) ? (int) $order_id : null;
     }
 }
