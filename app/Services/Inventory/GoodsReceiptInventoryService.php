@@ -14,7 +14,6 @@ use Modules\ERP\Models\PurchaseOrder;
 use Modules\ERP\Models\PurchaseOrderLine;
 use Modules\ERP\Models\Warehouse;
 use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Posts inventory for a {@see GoodsReceipt} after `posted_at` is set: inbound
@@ -34,7 +33,9 @@ final readonly class GoodsReceiptInventoryService
      */
     public function postInventory(GoodsReceipt $receipt): void
     {
-        ConnectionScopedTransaction::run($receipt, function (ConnectionScopedModels $models) use ($receipt): void {
+        $models = ConnectionScopedModels::for($receipt);
+
+        $receipt->getConnection()->transaction(function () use ($models, $receipt): void {
             $locked = $models->query(GoodsReceipt::class)->whereKey($receipt->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->inventory_posted_at !== null) {
@@ -60,7 +61,9 @@ final readonly class GoodsReceiptInventoryService
 
             $this->validatePurchaseOrderLines($models, $locked, $lines);
 
-            foreach ($lines as $line) {
+            $stock_lines = $lines->sort(static fn (GoodsReceiptLine $a, GoodsReceiptLine $b): int => [$a->item_id, $a->warehouse_id, $a->id] <=> [$b->item_id, $b->warehouse_id, $b->id])->values();
+
+            foreach ($stock_lines as $line) {
                 $this->stock_movement_service->recordInbound(
                     $locked->company_id,
                     $line->item_id,
@@ -100,7 +103,7 @@ final readonly class GoodsReceiptInventoryService
             }
 
             $receipt->inventory_posted_at = now();
-        });
+        }, 3);
     }
 
     /**

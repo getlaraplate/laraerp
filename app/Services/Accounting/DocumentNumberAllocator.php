@@ -28,6 +28,10 @@ final class DocumentNumberAllocator
      */
     public function next(Company $company, DocumentType $document_type, int $fiscal_year = 0): string
     {
+        if ($company->getConnection()->transactionLevel() > 0) {
+            return $this->nextInsideCallerTransaction($company, $document_type, $fiscal_year);
+        }
+
         for ($attempt = 1; $attempt <= self::MAX_RETRY_ATTEMPTS; $attempt++) {
             try {
                 return ConnectionScopedTransaction::run($company, fn (ConnectionScopedModels $models): string => $this->allocate($models, $company, $document_type, $fiscal_year));
@@ -46,6 +50,23 @@ final class DocumentNumberAllocator
         }
 
         throw new DocumentNumberAllocationRetryException('Unable to allocate the next document number after retrying.');
+    }
+
+    /**
+     * Allocates inside the caller's transaction: no sleeping while its locks are held. A lost compare-and-swap is
+     * retried at once; a lock conflict propagates so the caller retries its whole transaction.
+     */
+    private function nextInsideCallerTransaction(Company $company, DocumentType $document_type, int $fiscal_year): string
+    {
+        for ($attempt = 1; $attempt < self::MAX_RETRY_ATTEMPTS; $attempt++) {
+            try {
+                return ConnectionScopedTransaction::run($company, fn (ConnectionScopedModels $models): string => $this->allocate($models, $company, $document_type, $fiscal_year));
+            } catch (DocumentNumberAllocationRetryException) {
+                continue;
+            }
+        }
+
+        return ConnectionScopedTransaction::run($company, fn (ConnectionScopedModels $models): string => $this->allocate($models, $company, $document_type, $fiscal_year));
     }
 
     private function allocate(ConnectionScopedModels $models, Company $company, DocumentType $document_type, int $fiscal_year): string
