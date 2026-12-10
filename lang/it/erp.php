@@ -344,6 +344,7 @@ return [
         'eInvoiceQueued' => 'Fattura elettronica in coda per l\'invio: :provider',
         'statementImportQueued' => 'Importazione dell\'estratto conto in coda',
         'statementImportFailed' => 'Importazione dell\'estratto conto non riuscita: :reason',
+        'statementAlreadyImported' => 'Estratto conto già importato; nessuna modifica',
         'invoicePosted' => 'Fattura registrata',
         'invoiceUnposted' => 'Registrazione della fattura annullata',
         'journalReversed' => 'Registrazione stornata',

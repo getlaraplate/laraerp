@@ -344,6 +344,7 @@ return [
         'eInvoiceQueued' => 'E-Rechnung zur Übermittlung eingereiht: :provider',
         'statementImportQueued' => 'Import des Kontoauszugs eingereiht',
         'statementImportFailed' => 'Import des Kontoauszugs fehlgeschlagen: :reason',
+        'statementAlreadyImported' => 'Kontoauszug bereits importiert; nichts geändert',
         'invoicePosted' => 'Rechnung gebucht',
         'invoiceUnposted' => 'Rechnungsbuchung aufgehoben',
         'journalReversed' => 'Buchung storniert',

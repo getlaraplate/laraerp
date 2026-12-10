@@ -123,7 +123,7 @@ final readonly class EInvoiceSubmissionService
 
     /**
      * Marks a claimed submission whose transmission never reported back (worker killed, timeout) as `Error`, so
-     * the operator can act on it from the existing error path.
+     * the operator can act on it from the existing error path. A still `Queued` row also becomes `Error`: nothing was sent.
      */
     public function markOutcomeUnknown(int $submission_id): void
     {
@@ -135,6 +135,17 @@ final readonly class EInvoiceSubmissionService
                 'status' => EInvoiceSubmissionStatus::Error->value,
                 'response_payload' => json_encode([
                     'message' => 'Outcome unknown: verify on the provider before resubmitting.',
+                    'raw' => null,
+                ], JSON_THROW_ON_ERROR),
+            ]);
+
+        $this->submissionQuery()
+            ->whereKey($submission_id)
+            ->where('status', EInvoiceSubmissionStatus::Queued->value)
+            ->update([
+                'status' => EInvoiceSubmissionStatus::Error->value,
+                'response_payload' => json_encode([
+                    'message' => 'The job failed before transmission; nothing was sent to the provider.',
                     'raw' => null,
                 ], JSON_THROW_ON_ERROR),
             ]);

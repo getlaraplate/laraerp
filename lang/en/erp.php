@@ -344,6 +344,7 @@ return [
         'eInvoiceQueued' => 'E-invoice queued for submission: :provider',
         'statementImportQueued' => 'Bank statement import queued',
         'statementImportFailed' => 'Bank statement import failed: :reason',
+        'statementAlreadyImported' => 'Bank statement already imported; nothing was changed',
         'invoicePosted' => 'Invoice posted',
         'invoiceUnposted' => 'Invoice unposted',
         'journalReversed' => 'Journal reversed',

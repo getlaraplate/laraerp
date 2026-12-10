@@ -11,8 +11,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
 use Modules\Core\Models\User;
+use Modules\ERP\Exceptions\BankStatementAlreadyImportedException;
 use Modules\ERP\Models\BankStatement;
 use Modules\ERP\Scopes\BelongsToCompanyScope;
 use Modules\ERP\Services\Banking\BankStatementCsvImporter;
@@ -57,10 +57,15 @@ final class ImportBankStatementJob implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        if ($statement->imported_at !== null || $statement->lines()->exists()) {
-            throw ValidationException::withMessages([
-                'file' => ['This bank statement has already been imported.'],
-            ]);
+        try {
+            if ($statement->imported_at !== null || $statement->lines()->exists()) {
+                throw BankStatementAlreadyImportedException::forStatement($this->statementId);
+            }
+        } catch (BankStatementAlreadyImportedException) {
+            $this->notify(__('erp.messages.statementAlreadyImported'), 'info');
+            $this->delete();
+
+            return;
         }
 
         $path = Storage::disk('local')->path($this->storedPath);
@@ -69,18 +74,12 @@ final class ImportBankStatementJob implements ShouldBeUnique, ShouldQueue
             ? $csv_importer->import($statement, $path)
             : $import_service->importFile($statement, $path, $this->format);
 
-        $this->notify(__('erp.messages.importedStatementLines', ['count' => $count]), true);
+        $this->notify(__('erp.messages.importedStatementLines', ['count' => $count]), 'success');
     }
 
     public function failed(Throwable $exception): void
     {
-        $statement = $this->statement();
-
-        if ($statement !== null && $statement->imported_at === null && ! $exception instanceof ValidationException) {
-            $statement->lines()->forceDelete();
-        }
-
-        $this->notify(__('erp.messages.statementImportFailed', ['reason' => $exception->getMessage()]), false);
+        $this->notify(__('erp.messages.statementImportFailed', ['reason' => $exception->getMessage()]), 'danger');
     }
 
     private function statement(): ?BankStatement
@@ -88,7 +87,10 @@ final class ImportBankStatementJob implements ShouldBeUnique, ShouldQueue
         return BankStatement::query()->withoutGlobalScope(BelongsToCompanyScope::class)->find($this->statementId);
     }
 
-    private function notify(string $title, bool $success): void
+    /**
+     * @param  'success'|'danger'|'info'  $level
+     */
+    private function notify(string $title, string $level): void
     {
         if ($this->userId === null) {
             return;
@@ -102,6 +104,12 @@ final class ImportBankStatementJob implements ShouldBeUnique, ShouldQueue
 
         $notification = Notification::make()->title($title);
 
-        ($success ? $notification->success() : $notification->danger())->sendToDatabase($user);
+        match ($level) {
+            'success' => $notification->success(),
+            'danger' => $notification->danger(),
+            'info' => $notification->info(),
+        };
+
+        $notification->sendToDatabase($user);
     }
 }

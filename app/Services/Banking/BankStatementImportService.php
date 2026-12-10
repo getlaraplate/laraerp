@@ -15,11 +15,6 @@ use Modules\ERP\Support\ConnectionScopedTransaction;
 final readonly class BankStatementImportService
 {
     /**
-     * Lines written per transaction.
-     */
-    public const int INSERT_CHUNK_SIZE = 500;
-
-    /**
      * @var list<BankStatementParser>
      */
     private array $parsers;
@@ -56,7 +51,8 @@ final readonly class BankStatementImportService
 
     /**
      * Validates every line first, then creates them through the model (events, versions and validations stay
-     * as before) in one transaction per chunk of {@see self::INSERT_CHUNK_SIZE} lines.
+     * as before) inside one transaction, iterating in chunks of `erp.banking.import_chunk_size` lines. The
+     * statement is stamped `imported_at` in the same transaction, so any failure leaves it untouched.
      *
      * @param  list<BankStatementLineData>  $lines
      */
@@ -67,11 +63,13 @@ final readonly class BankStatementImportService
         }
 
         $created = 0;
-        $statement->loadMissing('bank_account');
-        $default_currency = $statement->bank_account?->currency ?? 'EUR';
+        $chunk_size = max(1, (int) config('erp.banking.import_chunk_size', 500));
 
-        foreach (array_chunk($lines, self::INSERT_CHUNK_SIZE) as $chunk) {
-            ConnectionScopedTransaction::run($statement, function (ConnectionScopedModels $models) use ($statement, $chunk, $default_currency, &$created): void {
+        ConnectionScopedTransaction::run($statement, function (ConnectionScopedModels $models) use ($statement, $lines, $chunk_size, &$created): void {
+            $statement->loadMissing('bank_account');
+            $default_currency = $statement->bank_account?->currency ?? 'EUR';
+
+            foreach (array_chunk($lines, $chunk_size) as $chunk) {
                 foreach ($chunk as $line) {
                     $statement->lines()->create([
                         'company_id' => $statement->company_id,
@@ -89,10 +87,8 @@ final readonly class BankStatementImportService
                     ]);
                     $created++;
                 }
-            });
-        }
+            }
 
-        ConnectionScopedTransaction::run($statement, function (ConnectionScopedModels $models) use ($statement): void {
             $statement->imported_at = now();
             $statement->save();
         });

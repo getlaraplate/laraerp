@@ -261,3 +261,12 @@ it('leaves queued and claimed submissions out of the status refresh command', fu
         ->expectsOutputToContain('Matched 0 open')
         ->assertSuccessful();
 });
+
+it('moves a still queued submission to error when the job fails, since nothing was transmitted', function (): void {
+    Queue::fake();
+    $submission = app(EInvoiceSubmissionService::class)->submit(queuedSubmissionInvoice());
+
+    (new SubmitEInvoiceJob($submission->id))->failed(new RuntimeException('worker died'));
+
+    expect($submission->refresh()->status)->toBe(EInvoiceSubmissionStatus::Error);
+});

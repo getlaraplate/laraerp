@@ -344,6 +344,7 @@ return [
         'eInvoiceQueued' => 'Factura electrónica en cola para el envío: :provider',
         'statementImportQueued' => 'Importación del extracto en cola',
         'statementImportFailed' => 'La importación del extracto falló: :reason',
+        'statementAlreadyImported' => 'Extracto ya importado; sin cambios',
         'invoicePosted' => 'Factura contabilizada',
         'invoiceUnposted' => 'Contabilización de la factura anulada',
         'journalReversed' => 'Asiento revertido',

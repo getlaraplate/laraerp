@@ -344,6 +344,7 @@ return [
         'eInvoiceQueued' => 'E-račun je v čakalni vrsti za pošiljanje: :provider',
         'statementImportQueued' => 'Uvoz izpiska je v čakalni vrsti',
         'statementImportFailed' => 'Uvoz izpiska ni uspel: :reason',
+        'statementAlreadyImported' => 'Izpisek je že uvožen; brez sprememb',
         'invoicePosted' => 'Račun knjižen',
         'invoiceUnposted' => 'Knjiženje računa razveljavljeno',
         'journalReversed' => 'Knjižba stornirana',
