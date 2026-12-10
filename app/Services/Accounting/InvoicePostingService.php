@@ -101,27 +101,28 @@ final readonly class InvoicePostingService
 
             $journal_lines = $this->buildJournalLines($models, $company, $locked->direction, $locked->currency, $net_total, $tax_total, $gross_total);
             $fiscal_period = $this->resolveFiscalPeriod($models, $company, $posted_at);
-            $entry = $this->journal_posting_service->post(
-                $company,
-                $journal_lines,
-                $fiscal_period,
-                'Invoice posted',
-                null,
-                $locked,
-                $posted_at,
-            );
 
             $this->vat_register_service->register($invoice);
 
             $this->payment_schedule_generator_service->generate($locked, $gross_total);
 
             $this->applySalesOrderInvoicingProgress($models, $locked, $lines, true);
-            $invoice->journal_entry_id = $this->modelId($entry);
-            $models->query(Invoice::class)->whereKey($locked->id)->update(['journal_entry_id' => $invoice->journal_entry_id]);
 
             $reference = $this->document_number_allocator->next($company, $document_type, $fiscal_year);
             $invoice->reference = $reference;
-            $models->query(JournalEntry::class)->withoutGlobalScopes()->whereKey($this->modelId($entry))->update(['description' => 'Invoice posted ' . $reference]);
+
+            $entry = $this->journal_posting_service->post(
+                $company,
+                $journal_lines,
+                $fiscal_period,
+                'Invoice posted ' . $reference,
+                null,
+                $locked,
+                $posted_at,
+            );
+
+            $invoice->journal_entry_id = $this->modelId($entry);
+            $models->query(Invoice::class)->whereKey($locked->id)->update(['journal_entry_id' => $invoice->journal_entry_id]);
 
             $this->outbox_recorder->record($locked, 'erp.invoice.posted', [
                 'company_id' => (int) $locked->company_id,

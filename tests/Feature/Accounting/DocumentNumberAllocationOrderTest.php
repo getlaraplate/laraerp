@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Modules\Core\Models\Version;
 use Modules\ERP\Casts\InvoiceDirection;
 use Modules\ERP\Casts\InvoiceType;
 use Modules\ERP\Models\Company;
 use Modules\ERP\Models\FiscalYear;
 use Modules\ERP\Models\Invoice;
+use Modules\ERP\Models\JournalEntry;
 use Modules\ERP\Services\Accounting\InvoicePostingService;
 
 uses(RefreshDatabase::class);
 
-it('writes the document sequence after the heavy work, followed only by the journal description', function (): void {
+it('allocates the number after the heavy work and never rewrites the posted journal', function (): void {
     $company = Company::query()->create([
         'slug' => 'number-order-co',
         'name' => 'Number Order Co',
@@ -59,9 +61,19 @@ it('writes the document sequence after the heavy work, followed only by the jour
     }
 
     $sequence_positions = array_keys(array_filter($writes, static fn (string $sql): bool => str_contains($sql, 'document_sequences')));
+    $schedule_positions = array_keys(array_filter($writes, static fn (string $sql): bool => str_contains($sql, 'payment_schedule')));
+    $journal_updates = array_filter($writes, static fn (string $sql): bool => str_starts_with($sql, 'update') && str_contains($sql, 'journal_entries'));
 
-    expect($sequence_positions)->not->toBeEmpty()
-        ->and(max($sequence_positions))->toBe(count($writes) - 2)
-        ->and($writes[count($writes) - 1])->toContain('journal_entries')
-        ->and($invoice->reference)->not->toBeNull();
+    $entry = JournalEntry::query()->withoutGlobalScopes()->findOrFail($invoice->journal_entry_id);
+    $version_description = $entry->versions()->get()
+        ->map(static fn (Version $version): ?string => is_string($description = ($version->contents ?? [])['description'] ?? null) ? $description : null)
+        ->filter()
+        ->last();
+
+    expect($invoice->reference)->not->toBeNull()
+        ->and($sequence_positions)->not->toBeEmpty()
+        ->and(max($schedule_positions ?: [0]))->toBeLessThan(min($sequence_positions))
+        ->and($journal_updates)->toBeEmpty()
+        ->and($entry->description)->toContain((string) $invoice->reference)
+        ->and($version_description)->toBe($entry->description);
 });

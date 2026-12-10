@@ -218,6 +218,7 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 ### M3.5 — Invoice Posting & DDT Integration
 
 -   `InvoicePostingService` with full journal post / unpost cycle (observer-driven via `posted_at`)
+-   The document number is allocated last among the posting transaction's heavy work (after VAT register, payment schedule and sales-order progress) and just before the journal entry, which carries it in its description and is never rewritten afterwards; the whole transaction retries up to 3 times on a deadlock
 -   `DocumentNumberAllocator` integration at posting time (reference assigned on post, cleared on unpost)
 -   Tax snapshot on invoice lines (tax_code, tax_rate, tax_label frozen at posting)
 -   SO qty_invoiced tracking via `SalesOrderEvasionService`
