@@ -2,7 +2,7 @@
   "name": "getlaraplate/laraerp",
   "vendor": "getlaraplate",
   "description": "Laraplate ERP module: multi-company accounting, sales, purchases, invoicing, inventory and projects.",
-  "version": "v3.0.0",
+  "version": "v3.0.1",
   "keywords": [
     "laravel",
     "laraplate",

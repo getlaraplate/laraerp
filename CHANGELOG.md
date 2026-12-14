@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.1] - 2026-12-14
+
+### 🚜 Refactor
+
+- *(erp)* Fold the reporting indexes into the create migrations
+
 ## [3.0.0] - 2026-12-10
 
 ### 🐛 Bug Fixes
@@ -600,6 +606,8 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 ### 🚀 Features
 
 - *(erp)* Add document sequence reset functionality and price rules management
+
+## [1.14.8] - 2026-07-10
 
 ### 🐛 Bug Fixes
 
