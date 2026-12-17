@@ -108,8 +108,11 @@ final class Movement extends Model
     protected function casts(): array
     {
         return [
+            'company_id' => 'integer',
             'type' => MovementType::class,
             'occurred_on' => 'immutable_date',
+            'counterparty_account_id' => 'integer',
+            'posted_journal_entry_id' => 'integer',
         ];
     }
 
