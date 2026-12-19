@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Models\PaymentScheduleLine;
 
 it('defines invoice and payments relationships', function (): void {
     $line = new PaymentScheduleLine;

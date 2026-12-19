@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Enums\VersionStrategy;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Database\Factories\InvoiceFactory;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Observers\InvoiceObserver;
+use Laraplate\Core\Enums\VersionStrategy;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Database\Factories\InvoiceFactory;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Observers\InvoiceObserver;
 use Override;
 
 /**

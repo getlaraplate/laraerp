@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Quotations\Actions;
+namespace Laraplate\ERP\Filament\Resources\Quotations\Actions;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Filament\Resources\Quotations\QuotationResource;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Services\Quotations\QuotationRevisionService;
+use Laraplate\ERP\Filament\Resources\Quotations\QuotationResource;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Services\Quotations\QuotationRevisionService;
 
 final class QuotationActions
 {

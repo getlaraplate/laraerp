@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SupplierReturns\Pages;
+namespace Laraplate\ERP\Filament\Resources\SupplierReturns\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Filament\Resources\Invoices\InvoiceResource;
-use Modules\ERP\Filament\Resources\SupplierReturns\SupplierReturnResource;
-use Modules\ERP\Models\SupplierReturn;
-use Modules\ERP\Services\Returns\SupplierReturnService;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Filament\Resources\Invoices\InvoiceResource;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\SupplierReturnResource;
+use Laraplate\ERP\Models\SupplierReturn;
+use Laraplate\ERP\Services\Returns\SupplierReturnService;
 use Override;
 
 final class EditSupplierReturn extends EditRecord

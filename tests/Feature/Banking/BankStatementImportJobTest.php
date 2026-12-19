@@ -6,16 +6,16 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\ERP\Exceptions\BankStatementAlreadyImportedException;
-use Modules\ERP\Jobs\ImportBankStatementJob;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Banking\BankStatementCsvImporter;
-use Modules\ERP\Services\Banking\BankStatementImportService;
-use Modules\ERP\Services\Banking\BankStatementLineData;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\ERP\Exceptions\BankStatementAlreadyImportedException;
+use Laraplate\ERP\Jobs\ImportBankStatementJob;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Banking\BankStatementCsvImporter;
+use Laraplate\ERP\Services\Banking\BankStatementImportService;
+use Laraplate\ERP\Services\Banking\BankStatementLineData;
 
 uses(RefreshDatabase::class);
 
@@ -109,7 +109,7 @@ it('runs the queued import from a stored file path without carrying the contents
 
     Storage::disk('local')->put('erp-bank-statements/big.csv', $csv);
 
-    $user = Modules\Core\Models\User::factory()->create();
+    $user = Laraplate\Core\Models\User::factory()->create();
     $job = new ImportBankStatementJob($statement->id, 'erp-bank-statements/big.csv', 'csv', $user->id);
     $job->handle(app(BankStatementImportService::class), app(BankStatementCsvImporter::class));
 
@@ -140,7 +140,7 @@ it('drops a statement that is already imported with an info notification and no 
     $statement->forceFill(['imported_at' => now()])->save();
     Storage::disk('local')->put('erp-bank-statements/a.csv', "booked_at,reference,description,amount_doc,currency_doc\n2026-05-02,R1,P,2.0000,EUR\n");
 
-    $user = Modules\Core\Models\User::factory()->create();
+    $user = Laraplate\Core\Models\User::factory()->create();
     $job = new ImportBankStatementJob($statement->id, 'erp-bank-statements/a.csv', 'csv', $user->id);
 
     $job->handle(app(BankStatementImportService::class), app(BankStatementCsvImporter::class));
@@ -151,7 +151,7 @@ it('drops a statement that is already imported with an info notification and no 
 
 it('notifies the initiating user when the import fails', function (): void {
     $statement = bankImportJobStatement();
-    $user = Modules\Core\Models\User::factory()->create();
+    $user = Laraplate\Core\Models\User::factory()->create();
 
     (new ImportBankStatementJob($statement->id, 'erp-bank-statements/missing.csv', 'csv', $user->id))
         ->failed(new RuntimeException('boom'));

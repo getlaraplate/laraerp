@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Brick\Math\BigDecimal;
-use Modules\ERP\Exceptions\UnbalancedJournalException;
+use Laraplate\ERP\Exceptions\UnbalancedJournalException;
 
 /**
  * Validates that signed functional-currency amounts net to zero (double-entry balance).

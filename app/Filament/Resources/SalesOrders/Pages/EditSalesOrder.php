@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SalesOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\SalesOrders\Pages;
 
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Filament\Utils\HasRecordLease;
-use Modules\ERP\Filament\Resources\SalesOrders\Actions\SalesOrderAmendmentActions;
-use Modules\ERP\Filament\Resources\SalesOrders\SalesOrderResource;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Filament\Utils\HasRecordLease;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Actions\SalesOrderAmendmentActions;
+use Laraplate\ERP\Filament\Resources\SalesOrders\SalesOrderResource;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
 use Override;
 
 final class EditSalesOrder extends EditRecord

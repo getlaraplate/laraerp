@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\Core\Models\Setting;
-use Modules\Core\Services\PerModelSettingResolver;
-use Modules\Core\Services\SettingsCacheCoordinator;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Services\PerModelSettingResolver;
+use Laraplate\Core\Services\SettingsCacheCoordinator;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
 
 uses(RefreshDatabase::class);
 

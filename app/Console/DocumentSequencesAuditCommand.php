@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
 use JsonException;
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Accounting\DocumentSequenceAuditService;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Accounting\DocumentSequenceAuditService;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Override;
 use Symfony\Component\Console\Command\Command as BaseCommand;
 use Throwable;
@@ -22,7 +22,7 @@ final class DocumentSequencesAuditCommand extends Command
         {--format=table : Output format: table or json}';
 
     #[Override]
-    protected $description = 'Audit ERP document sequence counters against persisted references without changing data <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Audit ERP document sequence counters against persisted references without changing data <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(private readonly DocumentSequenceAuditService $audit_service)
     {

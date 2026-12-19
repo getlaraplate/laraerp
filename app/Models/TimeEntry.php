@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Rules\TimeEntryOverlap;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Rules\TimeEntryOverlap;
 use Override;
 
 /**
@@ -74,7 +74,7 @@ final class TimeEntry extends Model
     }
 
     /**
-     * @return BelongsTo<\Modules\Core\Models\User, $this>
+     * @return BelongsTo<\Laraplate\Core\Models\User, $this>
      */
     public function user(): BelongsTo
     {

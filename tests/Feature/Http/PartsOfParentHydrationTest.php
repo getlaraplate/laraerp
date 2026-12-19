@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
 
 uses(RefreshDatabase::class);
 

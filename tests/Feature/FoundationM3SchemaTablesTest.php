@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\ERP\Enums\ERPTables;
 
 uses(RefreshDatabase::class);
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models\Pivot;
+namespace Laraplate\ERP\Models\Pivot;
 
-use Modules\Core\Models\Pivot\Presettable as CorePresettable;
-use Modules\ERP\Models\Entity;
-use Modules\ERP\Models\Preset;
+use Laraplate\Core\Models\Pivot\Presettable as CorePresettable;
+use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\Preset;
 use Override;
 
 final class Presettable extends CorePresettable

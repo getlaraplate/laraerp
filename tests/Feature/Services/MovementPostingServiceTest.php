@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Services\Cash\CashBalanceService;
-use Modules\ERP\Services\Cash\MovementPostingService;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Services\Cash\CashBalanceService;
+use Laraplate\ERP\Services\Cash\MovementPostingService;
+use Laraplate\ERP\Support\Decimal;
 
 uses(RefreshDatabase::class)->group('db2');
 

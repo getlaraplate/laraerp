@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Sites\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Sites\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\Core\Models\Place;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\Core\Models\Place;
 
 final class SiteForm
 {

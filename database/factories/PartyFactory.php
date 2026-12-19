@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
 
 /**
  * A party is a customer, a supplier, or both. The definition picks customer because that is the

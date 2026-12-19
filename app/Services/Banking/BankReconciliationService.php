@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Banking;
+namespace Laraplate\ERP\Services\Banking;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Services\OutboxRecorder;
-use Modules\ERP\Casts\BankStatementLineStatus;
-use Modules\ERP\Casts\PaymentDirection;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\Core\Services\OutboxRecorder;
+use Laraplate\ERP\Casts\BankStatementLineStatus;
+use Laraplate\ERP\Casts\PaymentDirection;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final class BankReconciliationService
 {
@@ -365,7 +365,7 @@ final class BankReconciliationService
         return is_int($payment->id) ? $payment->id : (int) $payment->id;
     }
 
-    private function journalEntryId(\Modules\ERP\Models\JournalEntry $journal_entry): int
+    private function journalEntryId(\Laraplate\ERP\Models\JournalEntry $journal_entry): int
     {
         return is_int($journal_entry->id) ? $journal_entry->id : (int) $journal_entry->id;
     }

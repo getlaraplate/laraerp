@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
 
 uses(RefreshDatabase::class);
 

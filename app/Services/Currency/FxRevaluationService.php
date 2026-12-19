@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Currency;
+namespace Laraplate\ERP\Services\Currency;
 
 use DateTimeInterface;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Contracts\CurrencyConverter;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\JournalEntryLine;
-use Modules\ERP\Models\PaymentScheduleLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Contracts\CurrencyConverter;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\JournalEntryLine;
+use Laraplate\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\ErpConnectionContext;
 
 final readonly class FxRevaluationService
 {

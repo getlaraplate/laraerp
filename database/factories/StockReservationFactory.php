@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\StockReservation;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\StockReservation;
 
 /**
  * A live soft reservation with no warehouse. The item belongs to the reservation's own company so

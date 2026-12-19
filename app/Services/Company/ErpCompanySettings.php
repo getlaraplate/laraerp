@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Company;
+namespace Laraplate\ERP\Services\Company;
 
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\Core\Models\Setting;
-use Modules\Core\Services\PerModelSettingResolver;
-use Modules\ERP\Models\Company;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Services\PerModelSettingResolver;
+use Laraplate\ERP\Models\Company;
 
 /**
  * Reads ERP settings with resolution order:
@@ -68,7 +68,7 @@ final class ErpCompanySettings
      * Global {@see Setting} rows (group {@see GLOBAL_SETTINGS_GROUP}) aligned with {@see defaultSettings()}.
      *
      * Every row carries the same column set (`encrypted`, `choices` included even when null):
-     * {@see \Modules\Core\Seeding\SeedReconciler} batches these rows into a single `upsert()`,
+     * {@see \Laraplate\Core\Seeding\SeedReconciler} batches these rows into a single `upsert()`,
      * which requires a uniform column set across the whole batch.
      *
      * @return list<array{name: string, value: mixed, encrypted: bool, choices: ?list<string>, type: SettingTypeEnum, group_name: string, description: string}>

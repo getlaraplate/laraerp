@@ -7,14 +7,14 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
-use Modules\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
-use Modules\ERP\Console\ImportCommand;
-use Modules\ERP\Import\Contracts\BulkImporterInterface;
-use Modules\ERP\Import\Support\SiblingImportersDiscovery;
-use Modules\ERP\Tests\Stubs\Import\FailingErpImporter;
-use Modules\ERP\Tests\Stubs\Import\FakeImportRow;
-use Modules\ERP\Tests\Stubs\Import\SuccessfulErpImporter;
-use Modules\ERP\Tests\Stubs\Import\CoreOnlyImporter;
+use Laraplate\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
+use Laraplate\ERP\Console\ImportCommand;
+use Laraplate\ERP\Import\Contracts\BulkImporterInterface;
+use Laraplate\ERP\Import\Support\SiblingImportersDiscovery;
+use Laraplate\ERP\Tests\Stubs\Import\CoreOnlyImporter;
+use Laraplate\ERP\Tests\Stubs\Import\FailingErpImporter;
+use Laraplate\ERP\Tests\Stubs\Import\FakeImportRow;
+use Laraplate\ERP\Tests\Stubs\Import\SuccessfulErpImporter;
 
 uses(RefreshDatabase::class);
 
@@ -63,7 +63,7 @@ it('inherits the shared import options under the ERP command identity', function
     $definition = $command->getDefinition();
 
     expect($command->getName())->toBe('erp:import')
-        ->and($command->getDescription())->toContain('<fg=yellow>(💼 Modules\\ERP)</fg=yellow>')
+        ->and($command->getDescription())->toContain('<fg=yellow>(💼 Laraplate\\ERP)</fg=yellow>')
         ->and($definition->getArguments())->toBe([])
         ->and(array_keys($definition->getOptions()))->toContain(
             'importer',
@@ -137,7 +137,7 @@ it('discovers only ERP importer implementations from the sibling package', funct
     file_put_contents($source . '/SelectableErpImporter.php', <<<'PHP'
 <?php
 namespace Demo;
-final class SelectableErpImporter implements \Modules\ERP\Import\Contracts\BulkImporterInterface
+final class SelectableErpImporter implements \Laraplate\ERP\Import\Contracts\BulkImporterInterface
 {
     public function import(?\Symfony\Component\Console\Output\OutputInterface $output = null): int { return 0; }
 }
@@ -145,7 +145,7 @@ PHP);
     file_put_contents($source . '/CoreOnlyImporter.php', <<<'PHP'
 <?php
 namespace Demo;
-final class CoreOnlyImporter implements \Modules\Core\Import\Contracts\BulkImporterInterface
+final class CoreOnlyImporter implements \Laraplate\Core\Import\Contracts\BulkImporterInterface
 {
     public function import(?\Symfony\Component\Console\Output\OutputInterface $output = null): int { return 0; }
 }

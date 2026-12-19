@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Currency;
+namespace Laraplate\ERP\Services\Currency;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use Modules\ERP\Contracts\CurrencyConverter;
-use Modules\ERP\Exceptions\UnsupportedCurrencyConversionException;
-use Modules\ERP\Models\ExchangeRate;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Contracts\CurrencyConverter;
+use Laraplate\ERP\Exceptions\UnsupportedCurrencyConversionException;
+use Laraplate\ERP\Models\ExchangeRate;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 
 final class DatabaseCurrencyConverter implements CurrencyConverter

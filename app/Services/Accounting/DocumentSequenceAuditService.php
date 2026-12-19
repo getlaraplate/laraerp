@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Illuminate\Support\Collection;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 
 final class DocumentSequenceAuditService
 {

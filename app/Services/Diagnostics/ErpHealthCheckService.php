@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Diagnostics;
+namespace Laraplate\ERP\Services\Diagnostics;
 
 use Illuminate\Database\Schema\Builder as SchemaBuilder;
-use Modules\Core\Models\Permission;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Models\Permission;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Throwable;
 
 final class ErpHealthCheckService

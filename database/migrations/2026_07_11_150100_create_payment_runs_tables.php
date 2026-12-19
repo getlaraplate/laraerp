@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\Core\Helpers\MigrateUtils;
-use Modules\ERP\Casts\PaymentRunFormat;
-use Modules\ERP\Casts\PaymentRunLineStatus;
-use Modules\ERP\Casts\PaymentRunStatus;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Helpers\ERPMigrateUtils;
+use Laraplate\Core\Helpers\MigrateUtils;
+use Laraplate\ERP\Casts\PaymentRunFormat;
+use Laraplate\ERP\Casts\PaymentRunLineStatus;
+use Laraplate\ERP\Casts\PaymentRunStatus;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Helpers\ERPMigrateUtils;
 
 return new class extends Migration
 {

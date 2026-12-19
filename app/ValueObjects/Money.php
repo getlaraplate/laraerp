@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\ValueObjects;
+namespace Laraplate\ERP\ValueObjects;
 
 use InvalidArgumentException;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Support\Decimal;
 
 final readonly class Money
 {

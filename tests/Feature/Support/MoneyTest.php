@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\ValueObjects\Money;
+use Laraplate\ERP\ValueObjects\Money;
 
 it('performs exact same-currency money arithmetic', function (): void {
     $money = Money::of('10.1250', 'eur')

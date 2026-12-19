@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Invoices\Pages;
+namespace Laraplate\ERP\Filament\Resources\Invoices\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -13,18 +13,18 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\EInvoiceSubmissionStatus;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
-use Modules\ERP\Filament\Resources\Invoices\InvoiceResource;
-use Modules\ERP\Filament\Support\LineAttributes;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Services\Accounting\CreditNoteService;
-use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\EInvoiceSubmissionStatus;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
+use Laraplate\ERP\Filament\Resources\Invoices\InvoiceResource;
+use Laraplate\ERP\Filament\Support\LineAttributes;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Services\Accounting\CreditNoteService;
+use Laraplate\ERP\Services\EInvoice\EInvoiceSubmissionService;
 use Override;
 
 final class EditInvoice extends EditRecord

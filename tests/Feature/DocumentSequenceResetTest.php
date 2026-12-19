@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Filament\Resources\DocumentSequences\Actions\DocumentSequenceActions;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Policies\ERPModelPolicy;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
-use Modules\ERP\Services\Accounting\DocumentSequenceResetService;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Actions\DocumentSequenceActions;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Policies\ERPModelPolicy;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Services\Accounting\DocumentSequenceResetService;
 
 uses(RefreshDatabase::class);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DeliveryNotes\Schemas;
+namespace Laraplate\ERP\Filament\Resources\DeliveryNotes\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
@@ -11,12 +11,12 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Filament\Support\ItemOptions;
-use Modules\ERP\Filament\Support\OrderLineOptions;
-use Modules\ERP\Filament\Support\WarehouseOptions;
-use Modules\ERP\Models\SalesOrderLine;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Filament\Support\ItemOptions;
+use Laraplate\ERP\Filament\Support\OrderLineOptions;
+use Laraplate\ERP\Filament\Support\WarehouseOptions;
+use Laraplate\ERP\Models\SalesOrderLine;
 
 final class DeliveryNoteForm
 {

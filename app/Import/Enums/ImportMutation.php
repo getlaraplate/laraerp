@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Enums;
+namespace Laraplate\ERP\Import\Enums;
 
 enum ImportMutation: string
 {

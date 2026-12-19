@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRuns\Pages;
+namespace Laraplate\ERP\Filament\Resources\PaymentRuns\Pages;
 
 use Filament\Resources\Pages\EditRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\PaymentRuns\Actions\PaymentRunActions;
-use Modules\ERP\Filament\Resources\PaymentRuns\PaymentRunResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Actions\PaymentRunActions;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\PaymentRunResource;
 use Override;
 
 final class EditPaymentRun extends EditRecord

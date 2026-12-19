@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Movements\Tables;
+namespace Laraplate\ERP\Filament\Resources\Movements\Tables;
 
 use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\ERP\Filament\Resources\Movements\MovementResource;
-use Modules\ERP\Models\Movement;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\ERP\Filament\Resources\Movements\MovementResource;
+use Laraplate\ERP\Models\Movement;
 
 final class MovementsTable
 {

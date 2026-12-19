@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 

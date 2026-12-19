@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Http\Controllers;
+namespace Laraplate\ERP\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Services\Payments\PaymentRequestService;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Services\Payments\PaymentRequestService;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Symfony\Component\HttpFoundation\Response;
 
 final class PaymentRequestProviderCallbackController extends Controller

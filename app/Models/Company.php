@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,12 +10,12 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Overrides\Model;
-use Modules\CRM\Casts\CounterpartyKind;
-use Modules\CRM\Enums\CRMTables;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Database\Factories\CompanyFactory;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\CRM\Casts\CounterpartyKind;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Database\Factories\CompanyFactory;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

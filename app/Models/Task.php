@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IValidatableModel;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Concerns\HasValidity;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\IValidatableModel;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Concerns\HasValidity;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
-// use Modules\ERP\Database\Factories\TaskFactory;
+// use Laraplate\ERP\Database\Factories\TaskFactory;
 
 /**
  * @property int $id

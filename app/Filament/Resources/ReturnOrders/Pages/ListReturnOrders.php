@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\ReturnOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\ReturnOrders\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\ReturnOrders\ReturnOrderResource;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\ReturnOrderResource;
 use Override;
 
 final class ListReturnOrders extends ListRecords

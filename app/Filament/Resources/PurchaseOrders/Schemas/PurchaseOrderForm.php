@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PurchaseOrders\Schemas;
+namespace Laraplate\ERP\Filament\Resources\PurchaseOrders\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
@@ -11,13 +11,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\PurchaseOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\PurchaseOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ErpConnectionContext;
 
 final class PurchaseOrderForm
 {

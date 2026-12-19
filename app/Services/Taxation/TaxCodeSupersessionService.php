@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Taxation;
+namespace Laraplate\ERP\Services\Taxation;
 
 use InvalidArgumentException;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Deactivates a superseded row and points it to the replacement {@see TaxCode}.

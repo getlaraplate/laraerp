@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRequests;
+namespace Laraplate\ERP\Filament\Resources\PaymentRequests;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\PaymentRequests\Pages\CreatePaymentRequest;
-use Modules\ERP\Filament\Resources\PaymentRequests\Pages\EditPaymentRequest;
-use Modules\ERP\Filament\Resources\PaymentRequests\Pages\ListPaymentRequests;
-use Modules\ERP\Filament\Resources\PaymentRequests\Schemas\PaymentRequestForm;
-use Modules\ERP\Filament\Resources\PaymentRequests\Tables\PaymentRequestsTable;
-use Modules\ERP\Models\PaymentRequest;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\Pages\CreatePaymentRequest;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\Pages\EditPaymentRequest;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\Pages\ListPaymentRequests;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\Schemas\PaymentRequestForm;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\Tables\PaymentRequestsTable;
+use Laraplate\ERP\Models\PaymentRequest;
 use Override;
 use UnitEnum;
 

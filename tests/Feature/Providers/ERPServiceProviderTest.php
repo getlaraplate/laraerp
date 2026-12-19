@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Gate;
-use Modules\ERP\Contracts\EInvoiceProvider;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Policies\ERPModelPolicy;
-use Modules\ERP\Providers\ERPServiceProvider;
-use Modules\ERP\Services\EInvoice\ArubaEInvoiceProvider;
-use Modules\ERP\Services\EInvoice\StubEInvoiceProvider;
+use Laraplate\ERP\Contracts\EInvoiceProvider;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Policies\ERPModelPolicy;
+use Laraplate\ERP\Providers\ERPServiceProvider;
+use Laraplate\ERP\Services\EInvoice\ArubaEInvoiceProvider;
+use Laraplate\ERP\Services\EInvoice\StubEInvoiceProvider;
 
 it('binds the stub e-invoice provider for the default driver', function (): void {
     $provider = new ERPServiceProvider(app());

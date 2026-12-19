@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRequests\Pages;
+namespace Laraplate\ERP\Filament\Resources\PaymentRequests\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\PaymentRequests\PaymentRequestResource;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\PaymentRequestResource;
 use Override;
 
 final class ListPaymentRequests extends ListRecords

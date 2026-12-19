@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Services\Accounting\DocumentNumberFormatter;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Services\Accounting\DocumentNumberFormatter;
 
 it('formats numbers with fiscal year segment when year is positive (default layout)', function (): void {
     expect(DocumentNumberFormatter::defaultLayout('INV-', '', 2026, '00007'))

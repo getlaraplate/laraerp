@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\ERP\Casts\PaymentRequestStatus;
-use Modules\ERP\Contracts\PaymentRequestProvider;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Services\Payments\PaymentRequestService;
-use Modules\ERP\Services\Payments\StubPaymentRequestProvider;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\ERP\Casts\PaymentRequestStatus;
+use Laraplate\ERP\Contracts\PaymentRequestProvider;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Services\Payments\PaymentRequestService;
+use Laraplate\ERP\Services\Payments\StubPaymentRequestProvider;
 
 uses(RefreshDatabase::class);
 

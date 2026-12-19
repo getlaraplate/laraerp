@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Companies\Pages;
+namespace Laraplate\ERP\Filament\Resources\Companies\Pages;
 
 use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\Companies\CompanyResource;
-use Modules\ERP\Models\Company;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\Companies\CompanyResource;
+use Laraplate\ERP\Models\Company;
 use Override;
 
 final class EditCompany extends EditRecord

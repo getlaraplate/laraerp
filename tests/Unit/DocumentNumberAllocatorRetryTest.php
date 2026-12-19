@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Database\QueryException;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
 
 function document_number_allocator_retries(?string $sql_state, int $driver_code, string $message): bool
 {

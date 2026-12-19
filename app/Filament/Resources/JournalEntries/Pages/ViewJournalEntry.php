@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries\Pages;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries\Pages;
 
 use Filament\Resources\Pages\ViewRecord;
-use Modules\ERP\Filament\Resources\JournalEntries\Actions\JournalEntryActions;
-use Modules\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Actions\JournalEntryActions;
+use Laraplate\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
 use Override;
 
 final class ViewJournalEntry extends ViewRecord

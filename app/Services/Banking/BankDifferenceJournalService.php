@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Banking;
+namespace Laraplate\ERP\Services\Banking;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Services\Accounting\JournalPostingService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Services\Accounting\JournalPostingService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class BankDifferenceJournalService
 {

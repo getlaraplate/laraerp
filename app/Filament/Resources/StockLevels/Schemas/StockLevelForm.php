@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\StockLevels\Schemas;
+namespace Laraplate\ERP\Filament\Resources\StockLevels\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
+use Laraplate\Core\Filament\Utils\HasForm;
 
 final class StockLevelForm
 {

@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Exceptions\PostedJournalImmutableException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\JournalEntry;
+use Laraplate\ERP\Exceptions\PostedJournalImmutableException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\JournalEntry;
 
 uses(RefreshDatabase::class);
 

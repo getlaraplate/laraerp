@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Casts;
+namespace Laraplate\ERP\Casts;
 
 enum DiscountType: string
 {

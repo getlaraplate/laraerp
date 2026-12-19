@@ -116,7 +116,7 @@ The ERP module aligns with the same quality toolchain as **Cms** and **Core**:
 ### Module metadata
 
 -   **Priority:** `999` in `module.json` (load order consistent with other feature modules)
--   **Namespace:** `Modules\ERP\...`
+-   **Namespace:** `Laraplate\ERP\...`
 -   **Composer package:** `getlaraplate/laraerp`
 -   **Web / API routes:** `Modules/ERP/routes/web.php`, `Modules/ERP/routes/api.php`
 

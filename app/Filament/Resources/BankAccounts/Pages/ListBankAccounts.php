@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankAccounts\Pages;
+namespace Laraplate\ERP\Filament\Resources\BankAccounts\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\BankAccounts\BankAccountResource;
+use Laraplate\ERP\Filament\Resources\BankAccounts\BankAccountResource;
 use Override;
 
 final class ListBankAccounts extends ListRecords

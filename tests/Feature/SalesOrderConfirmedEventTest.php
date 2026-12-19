@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Events\SalesOrderConfirmed;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\SalesOrder;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Events\SalesOrderConfirmed;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\SalesOrder;
 
 uses(RefreshDatabase::class);
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Support;
+namespace Laraplate\ERP\Filament\Support;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\ERP\Models\Warehouse;
 
 /**
  * Server-searched, bounded options for warehouse selects: nothing is preloaded, the picker asks for a page

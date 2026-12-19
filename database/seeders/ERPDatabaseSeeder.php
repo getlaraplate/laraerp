@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Seeders;
+namespace Laraplate\ERP\Database\Seeders;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Authorization\PermissionManifest;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Setting;
-use Modules\Core\Overrides\Seeder;
-use Modules\Core\Seeding\SeedReconciler;
-use Modules\Core\Services\PresetVersioningService;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Entity;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Pivot\Presettable;
-use Modules\ERP\Models\Preset;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Services\Accounting\ChartOfAccountsInstaller;
-use Modules\ERP\Services\Accounting\FiscalCalendarInstaller;
-use Modules\ERP\Services\Company\ErpCompanySettings;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\Core\Authorization\PermissionManifest;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Overrides\Seeder;
+use Laraplate\Core\Seeding\SeedReconciler;
+use Laraplate\Core\Services\PresetVersioningService;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Pivot\Presettable;
+use Laraplate\ERP\Models\Preset;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Services\Accounting\ChartOfAccountsInstaller;
+use Laraplate\ERP\Services\Accounting\FiscalCalendarInstaller;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 use Spatie\Permission\PermissionRegistrar;
 
 /**

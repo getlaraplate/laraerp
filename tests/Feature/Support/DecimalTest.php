@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Support\Decimal;
 
 it('adds and subtracts at scale 4', function (): void {
     expect(Decimal::add('0.1', '0.2'))->toBe('0.3000')

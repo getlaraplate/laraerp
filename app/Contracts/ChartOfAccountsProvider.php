@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Contracts;
+namespace Laraplate\ERP\Contracts;
 
-use Modules\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\AccountKind;
 
 /**
  * Pluggable chart of accounts definition for seeding / import.

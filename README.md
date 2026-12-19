@@ -140,7 +140,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 ### Module metadata
 
 -   **Priority:** `999` in `module.json` (load order consistent with other feature modules)
--   **Namespace:** `Modules\ERP\...`
+-   **Namespace:** `Laraplate\ERP\...`
 -   **Composer package:** `getlaraplate/laraerp`
 -   **Web / API routes:** `Modules/ERP/routes/web.php`, `Modules/ERP/routes/api.php`
 
@@ -342,7 +342,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 
 ### External ERP imports
 
--   `php artisan erp:import --importer='Vendor\\Importer'` runs only importers implementing `Modules\ERP\Import\Contracts\BulkImporterInterface`. `--bootstrap`, repeated `--arg`, `--limit`, `--dry-run`, `--no-search`, and `--index-batch` use the shared Core import contract.
+-   `php artisan erp:import --importer='Vendor\\Importer'` runs only importers implementing `Laraplate\ERP\Import\Contracts\BulkImporterInterface`. `--bootstrap`, repeated `--arg`, `--limit`, `--dry-run`, `--no-search`, and `--index-batch` use the shared Core import contract.
 -   Source adapters remain external runtime plugins. They map source records explicitly to a company, Core users, accounts, pool, currency, and categories, then call `ExternalCashMovementImportService` and `ExternalExpenseAllocationService`; ERP contains no Symfony, SPLID, or Tricount schema knowledge.
 -   Every source record uses a stable `(source_key, external_id)` plus a lowercase SHA-256 fingerprint of normalized fields. Unchanged reruns skip, changed unposted records may be replaced, and changed posted movements throw `PostedImportConflict` instead of rewriting a journal.
 -   Import boundaries accept decimal strings normalized to scale 4 and never floats. Expense allocations preserve both owed and paid totals; dated contributions, withdrawals, and reimbursements remain separate cash events rather than allocation rows.
@@ -469,7 +469,7 @@ Three rules they keep, because the domain enforces them:
   items and the lines inside that company: the models refuse a party or an item from another one.
 - **Enum columns take their backing value.** Validation runs before the cast and stringifies.
 
-`php artisan db:seed --class="Modules\\ERP\\Database\\Seeders\\DevERPDatabaseSeeder"` (or the
+`php artisan db:seed --class="Laraplate\\ERP\\Database\\Seeders\\DevERPDatabaseSeeder"` (or the
 root `DevDatabaseSeeder`, which discovers it) produces the CRM taxonomies plus one demo company
 carrying both commercial flows: a customer and a supplier, a warehouse, three articles
 (`DEMO-ITEM-001..003`), sales order to delivery note to invoice, and purchase order to goods

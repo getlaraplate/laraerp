@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Core\Database\StoredClassNameRewriter;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Database\StoredClassNameRewriter;
+use Laraplate\ERP\Enums\ERPTables;
 
 /**
  * Rewrites the Laraplate class names stored in the ERP tables, once the modules have left their old root. Before

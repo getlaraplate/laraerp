@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Models\PaymentScheduleLine;
 
 test('the payment-allocation many-to-many relations target the erp_payment_allocations pivot', function (): void {
     // Regression: these relations previously named the pivot 'payment_allocations'

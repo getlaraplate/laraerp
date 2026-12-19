@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\ILockableModel;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Locking\Traits\HasLocks;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Database\Factories\SalesOrderLineFactory;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\ILockableModel;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Locking\Traits\HasLocks;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Database\Factories\SalesOrderLineFactory;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

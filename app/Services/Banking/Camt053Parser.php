@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Banking;
+namespace Laraplate\ERP\Services\Banking;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Contracts\BankStatementParser;
+use Laraplate\ERP\Contracts\BankStatementParser;
 use Override;
 use SimpleXMLElement;
 

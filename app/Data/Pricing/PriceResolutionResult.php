@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Data\Pricing;
+namespace Laraplate\ERP\Data\Pricing;
 
-use Modules\ERP\Models\PartyPriceRule;
-use Modules\ERP\Models\PriceListItem;
+use Laraplate\ERP\Models\PartyPriceRule;
+use Laraplate\ERP\Models\PriceListItem;
 
 final readonly class PriceResolutionResult
 {

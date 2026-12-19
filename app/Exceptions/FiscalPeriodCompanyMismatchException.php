@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Exceptions;
+namespace Laraplate\ERP\Exceptions;
 
 use function sprintf;
 

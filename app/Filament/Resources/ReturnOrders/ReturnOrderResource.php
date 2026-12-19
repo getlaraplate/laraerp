@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\ReturnOrders;
+namespace Laraplate\ERP\Filament\Resources\ReturnOrders;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\ReturnOrders\Pages\CreateReturnOrder;
-use Modules\ERP\Filament\Resources\ReturnOrders\Pages\EditReturnOrder;
-use Modules\ERP\Filament\Resources\ReturnOrders\Pages\ListReturnOrders;
-use Modules\ERP\Filament\Resources\ReturnOrders\Schemas\ReturnOrderForm;
-use Modules\ERP\Filament\Resources\ReturnOrders\Tables\ReturnOrdersTable;
-use Modules\ERP\Models\ReturnOrder;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\Pages\CreateReturnOrder;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\Pages\EditReturnOrder;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\Pages\ListReturnOrders;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\Schemas\ReturnOrderForm;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\Tables\ReturnOrdersTable;
+use Laraplate\ERP\Models\ReturnOrder;
 use Override;
 use UnitEnum;
 

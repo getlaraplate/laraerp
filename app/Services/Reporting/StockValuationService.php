@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Reporting;
+namespace Laraplate\ERP\Services\Reporting;
 
 use Generator;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\StockLevel;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\StockLevel;
 
 /**
  * Generates stock valuation snapshots from current stock levels.

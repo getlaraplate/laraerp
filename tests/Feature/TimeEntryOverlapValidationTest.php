@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Date;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\ContextualValidationException;
-use Modules\ERP\Models\TimeEntry;
-use Modules\ERP\Tests\Support\ActivityTaxonomy;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\ContextualValidationException;
+use Laraplate\ERP\Models\TimeEntry;
+use Laraplate\ERP\Tests\Support\ActivityTaxonomy;
 
 uses(RefreshDatabase::class);
 

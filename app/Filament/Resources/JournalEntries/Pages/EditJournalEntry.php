@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries\Pages;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries\Pages;
 
 use Filament\Resources\Pages\EditRecord;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
-use Modules\ERP\Filament\Resources\JournalEntries\Schemas\JournalEntryEditForm;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Schemas\JournalEntryEditForm;
 use Override;
 
 final class EditJournalEntry extends EditRecord

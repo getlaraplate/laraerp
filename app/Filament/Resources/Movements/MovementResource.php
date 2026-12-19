@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Movements;
+namespace Laraplate\ERP\Filament\Resources\Movements;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,14 +11,14 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Movements\Pages\CreateMovement;
-use Modules\ERP\Filament\Resources\Movements\Pages\ListMovements;
-use Modules\ERP\Filament\Resources\Movements\Pages\ViewMovement;
-use Modules\ERP\Filament\Resources\Movements\Schemas\MovementForm;
-use Modules\ERP\Filament\Resources\Movements\Schemas\MovementInfolist;
-use Modules\ERP\Filament\Resources\Movements\Tables\MovementsTable;
-use Modules\ERP\Models\Movement;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Movements\Pages\CreateMovement;
+use Laraplate\ERP\Filament\Resources\Movements\Pages\ListMovements;
+use Laraplate\ERP\Filament\Resources\Movements\Pages\ViewMovement;
+use Laraplate\ERP\Filament\Resources\Movements\Schemas\MovementForm;
+use Laraplate\ERP\Filament\Resources\Movements\Schemas\MovementInfolist;
+use Laraplate\ERP\Filament\Resources\Movements\Tables\MovementsTable;
+use Laraplate\ERP\Models\Movement;
 use Override;
 use UnitEnum;
 

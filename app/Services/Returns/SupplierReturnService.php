@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Returns;
+namespace Laraplate\ERP\Services\Returns;
 
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Services\OutboxRecorder;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Data\Returns\ReturnLineCreditOverride;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\GoodsReceiptLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\SupplierReturn;
-use Modules\ERP\Models\SupplierReturnLine;
-use Modules\ERP\Services\Company\ErpCompanySettings;
-use Modules\ERP\Services\Inventory\DeliveryNoteInventoryService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\Core\Services\OutboxRecorder;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Data\Returns\ReturnLineCreditOverride;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\GoodsReceiptLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Models\SupplierReturn;
+use Laraplate\ERP\Models\SupplierReturnLine;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\ERP\Services\Inventory\DeliveryNoteInventoryService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class SupplierReturnService
 {

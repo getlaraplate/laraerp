@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\ILockableModel;
-use Modules\Core\Contracts\IValidatableModel;
-use Modules\Core\Enums\VersionStrategy;
-use Modules\Core\Locking\Traits\HasLocks;
-use Modules\Core\Models\Concerns\HasValidity;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Database\Factories\SalesOrderFactory;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Events\SalesOrderCancelled;
-use Modules\ERP\Events\SalesOrderConfirmed;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\Core\Contracts\ILockableModel;
+use Laraplate\Core\Contracts\IValidatableModel;
+use Laraplate\Core\Enums\VersionStrategy;
+use Laraplate\Core\Locking\Traits\HasLocks;
+use Laraplate\Core\Models\Concerns\HasValidity;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Database\Factories\SalesOrderFactory;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Events\SalesOrderCancelled;
+use Laraplate\ERP\Events\SalesOrderConfirmed;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 
 /**

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankStatements\Schemas;
+namespace Laraplate\ERP\Filament\Resources\BankStatements\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
+use Laraplate\Core\Filament\Utils\HasForm;
 
 final class BankStatementForm
 {

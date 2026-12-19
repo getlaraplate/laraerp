@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRuns\Pages;
+namespace Laraplate\ERP\Filament\Resources\PaymentRuns\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\PaymentRuns\PaymentRunResource;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Services\Payments\PaymentRunBuilderService;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\PaymentRunResource;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Services\Payments\PaymentRunBuilderService;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Override;
 
 final class CreatePaymentRun extends CreateRecord

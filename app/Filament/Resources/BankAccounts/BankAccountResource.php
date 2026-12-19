@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankAccounts;
+namespace Laraplate\ERP\Filament\Resources\BankAccounts;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\BankAccounts\Pages\CreateBankAccount;
-use Modules\ERP\Filament\Resources\BankAccounts\Pages\EditBankAccount;
-use Modules\ERP\Filament\Resources\BankAccounts\Pages\ListBankAccounts;
-use Modules\ERP\Filament\Resources\BankAccounts\Schemas\BankAccountForm;
-use Modules\ERP\Filament\Resources\BankAccounts\Tables\BankAccountsTable;
-use Modules\ERP\Models\BankAccount;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\BankAccounts\Pages\CreateBankAccount;
+use Laraplate\ERP\Filament\Resources\BankAccounts\Pages\EditBankAccount;
+use Laraplate\ERP\Filament\Resources\BankAccounts\Pages\ListBankAccounts;
+use Laraplate\ERP\Filament\Resources\BankAccounts\Schemas\BankAccountForm;
+use Laraplate\ERP\Filament\Resources\BankAccounts\Tables\BankAccountsTable;
+use Laraplate\ERP\Models\BankAccount;
 use Override;
 use UnitEnum;
 

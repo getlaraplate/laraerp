@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\EInvoice;
+namespace Laraplate\ERP\Services\EInvoice;
 
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
-use Modules\ERP\Contracts\EInvoiceProvider;
-use Modules\ERP\Data\EInvoice\EInvoicePayload;
-use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
-use Modules\ERP\Data\EInvoice\EInvoiceSubmissionResult;
-use Modules\ERP\Models\Invoice;
+use Laraplate\ERP\Contracts\EInvoiceProvider;
+use Laraplate\ERP\Data\EInvoice\EInvoicePayload;
+use Laraplate\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Laraplate\ERP\Data\EInvoice\EInvoiceSubmissionResult;
+use Laraplate\ERP\Models\Invoice;
 use Override;
 use RuntimeException;
 

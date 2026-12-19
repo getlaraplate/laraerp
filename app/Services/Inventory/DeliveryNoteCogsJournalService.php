@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Inventory;
+namespace Laraplate\ERP\Services\Inventory;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\StockMovementDirection;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Services\Accounting\ChartOfAccountsInstaller;
-use Modules\ERP\Services\Accounting\JournalPostingService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\StockMovementDirection;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Services\Accounting\ChartOfAccountsInstaller;
+use Laraplate\ERP\Services\Accounting\JournalPostingService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Posts a balanced COGS / inventory relief journal when a {@see DeliveryNote}

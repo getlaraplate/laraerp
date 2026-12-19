@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PurchaseOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\PurchaseOrders\PurchaseOrderResource;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\PurchaseOrderResource;
 use Override;
 
 class ListPurchaseOrders extends ListRecords

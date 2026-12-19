@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\EInvoice;
+namespace Laraplate\ERP\Services\EInvoice;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\EInvoiceSubmissionStatus;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Contracts\EInvoiceProvider;
-use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
-use Modules\ERP\Jobs\SubmitEInvoiceJob;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\EInvoiceSubmission;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\ERP\Casts\EInvoiceSubmissionStatus;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Contracts\EInvoiceProvider;
+use Laraplate\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Laraplate\ERP\Jobs\SubmitEInvoiceJob;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\EInvoiceSubmission;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Throwable;
 
 final readonly class EInvoiceSubmissionService

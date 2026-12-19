@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DeliveryNotes\Actions;
+namespace Laraplate\ERP\Filament\Resources\DeliveryNotes\Actions;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNote;
 
 final class DeliveryNotePostingActions
 {

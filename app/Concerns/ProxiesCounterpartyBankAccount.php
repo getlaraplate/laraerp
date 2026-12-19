@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Concerns;
+namespace Laraplate\ERP\Concerns;
 
 use BackedEnum;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\CRM\Models\CounterpartyBankAccount;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\CRM\Models\CounterpartyBankAccount;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
 use Override;
 
 /**

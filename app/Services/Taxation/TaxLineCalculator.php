@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Taxation;
+namespace Laraplate\ERP\Services\Taxation;
 
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use DateTimeInterface;
-use Modules\ERP\Casts\TaxKind;
-use Modules\ERP\Exceptions\TaxCodeNotActiveException;
-use Modules\ERP\Exceptions\TaxKindMismatchException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Casts\TaxKind;
+use Laraplate\ERP\Exceptions\TaxCodeNotActiveException;
+use Laraplate\ERP\Exceptions\TaxKindMismatchException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 
 /**
  * VAT / withholding math and resolution of active {@see TaxCode} rows at a posting date.

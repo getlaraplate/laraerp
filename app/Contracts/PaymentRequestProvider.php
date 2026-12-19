@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Contracts;
+namespace Laraplate\ERP\Contracts;
 
-use Modules\ERP\Data\Payments\PaymentCheckout;
-use Modules\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Data\Payments\PaymentCheckout;
+use Laraplate\ERP\Models\PaymentRequest;
 
 interface PaymentRequestProvider
 {

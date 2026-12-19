@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Quotations\Pages;
+namespace Laraplate\ERP\Filament\Resources\Quotations\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\Quotations\QuotationResource;
-use Modules\ERP\Models\Quotation;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\Quotations\QuotationResource;
+use Laraplate\ERP\Models\Quotation;
 use Override;
 
 final class CreateQuotation extends CreateRecord

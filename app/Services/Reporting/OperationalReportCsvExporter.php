@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Reporting;
+namespace Laraplate\ERP\Services\Reporting;
 
-use Modules\Core\Services\Export\TabularCsvExporter;
+use Laraplate\Core\Services\Export\TabularCsvExporter;
 use RuntimeException;
 
 final readonly class OperationalReportCsvExporter

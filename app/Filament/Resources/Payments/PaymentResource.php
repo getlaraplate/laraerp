@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Payments;
+namespace Laraplate\ERP\Filament\Resources\Payments;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Payments\Pages\CreatePayment;
-use Modules\ERP\Filament\Resources\Payments\Pages\EditPayment;
-use Modules\ERP\Filament\Resources\Payments\Pages\ListPayments;
-use Modules\ERP\Filament\Resources\Payments\Schemas\PaymentForm;
-use Modules\ERP\Filament\Resources\Payments\Tables\PaymentsTable;
-use Modules\ERP\Models\Payment;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Payments\Pages\CreatePayment;
+use Laraplate\ERP\Filament\Resources\Payments\Pages\EditPayment;
+use Laraplate\ERP\Filament\Resources\Payments\Pages\ListPayments;
+use Laraplate\ERP\Filament\Resources\Payments\Schemas\PaymentForm;
+use Laraplate\ERP\Filament\Resources\Payments\Tables\PaymentsTable;
+use Laraplate\ERP\Models\Payment;
 use Override;
 use UnitEnum;
 

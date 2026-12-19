@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Illuminate\Database\QueryException;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Exceptions\DocumentNumberAllocationRetryException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Exceptions\DocumentNumberAllocationRetryException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Issues the next document number for a company stream, using a pessimistic row lock.

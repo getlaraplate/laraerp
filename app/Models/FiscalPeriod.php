@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IVersionedModel;
-use Modules\Core\Enums\VersionStrategy;
-use Modules\Core\Models\Concerns\HasValidations;
-use Modules\Core\Models\Concerns\HasVersions;
-use Modules\ERP\Database\Factories\FiscalPeriodFactory;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\IVersionedModel;
+use Laraplate\Core\Enums\VersionStrategy;
+use Laraplate\Core\Models\Concerns\HasValidations;
+use Laraplate\Core\Models\Concerns\HasVersions;
+use Laraplate\ERP\Database\Factories\FiscalPeriodFactory;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Scopes;
+namespace Laraplate\ERP\Scopes;
 
-use function Modules\ERP\Helpers\current_company_id;
+use function Laraplate\ERP\Helpers\current_company_id;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;

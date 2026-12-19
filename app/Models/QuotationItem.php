@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\BillingMode;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\BillingMode;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

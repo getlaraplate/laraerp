@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Casts\EInvoiceSubmissionStatus;
-use Modules\ERP\Contracts\EInvoiceProvider;
-use Modules\ERP\Jobs\SubmitEInvoiceJob;
-use Modules\ERP\Models\EInvoiceSubmission;
-use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Casts\EInvoiceSubmissionStatus;
+use Laraplate\ERP\Contracts\EInvoiceProvider;
+use Laraplate\ERP\Jobs\SubmitEInvoiceJob;
+use Laraplate\ERP\Models\EInvoiceSubmission;
+use Laraplate\ERP\Services\EInvoice\EInvoiceSubmissionService;
 use Override;
 use Symfony\Component\Console\Command\Command as BaseCommand;
 use Throwable;
@@ -25,7 +25,7 @@ final class EInvoiceRefreshStatusesCommand extends Command
         {--dry-run : Show matching submissions without contacting the provider}';
 
     #[Override]
-    protected $description = 'Refresh open ERP e-invoice submissions through the configured provider and re-dispatch stuck queued ones <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Refresh open ERP e-invoice submissions through the configured provider and re-dispatch stuck queued ones <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(
         private readonly EInvoiceSubmissionService $submission_service,

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Casts;
+namespace Laraplate\ERP\Casts;
 
-use Modules\Core\Contracts\IDynamicEntityTypable;
+use Laraplate\Core\Contracts\IDynamicEntityTypable;
 
 /**
  * Selects which Business-owned taxonomy tree rows in `taxonomies` belong to.

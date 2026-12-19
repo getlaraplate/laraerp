@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
 use JsonException;
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Accounting\VatSettlementBatchService;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Accounting\VatSettlementBatchService;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Override;
 use Symfony\Component\Console\Command\Command as BaseCommand;
 use Throwable;
@@ -24,7 +24,7 @@ final class VatSettlementsComputeCommand extends Command
         {--format=table : Output format: table or json}';
 
     #[Override]
-    protected $description = 'Compute draft VAT settlements for open fiscal periods <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Compute draft VAT settlements for open fiscal periods <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(private readonly VatSettlementBatchService $batch_service)
     {

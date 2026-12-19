@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Quotations\Pages;
+namespace Laraplate\ERP\Filament\Resources\Quotations\Pages;
 
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Filament\Utils\HasRecordLease;
-use Modules\ERP\Filament\Resources\Quotations\Actions\QuotationActions;
-use Modules\ERP\Filament\Resources\Quotations\QuotationResource;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\QuotationItem;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Filament\Utils\HasRecordLease;
+use Laraplate\ERP\Filament\Resources\Quotations\Actions\QuotationActions;
+use Laraplate\ERP\Filament\Resources\Quotations\QuotationResource;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\QuotationItem;
 use Override;
 
 final class EditQuotation extends EditRecord

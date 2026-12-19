@@ -116,7 +116,7 @@ The ERP module aligns with the same quality toolchain as **Cms** and **Core**:
 ### Module metadata
 
 -   **Priority:** `999` in `module.json` (load order consistent with other feature modules)
--   **Namespace:** `Modules\ERP\...`
+-   **Namespace:** `Laraplate\ERP\...`
 -   **Composer package:** `getlaraplate/laraerp`
 -   **Web / API routes:** `Modules/ERP/routes/web.php`, `Modules/ERP/routes/api.php`
 
@@ -183,7 +183,7 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 -   `StockReservation` is company-scoped (`BelongsToCompany`), not versioned, and implements `RestrictsCrudWrites` (generic CRUD writes answer `403`): it changes only through `StockReservationService`. `source_type` / `source_id` are plain columns, not a morph relation: ERP never resolves the source document, so a source can live in a module ERP must not import. Current source aliases: `erp.sales_order_line` (ERP) and `mes.production_order_material` (MES, see the MES module doc).
 -   `soft` and `hard` are the live states; `consumed` (already reflected in the on-hand drop) and `released` are terminal and never count. `StockReservation::active()` is the scope for soft + hard by state alone.
 
-**`StockReservationService` contract** (`Modules\ERP\Services\Inventory`, exact decimal strings of scale 4 through `Decimal`, no floats)
+**`StockReservationService` contract** (`Laraplate\ERP\Services\Inventory`, exact decimal strings of scale 4 through `Decimal`, no floats)
 
 -   `available(companyId, itemId): string`: on hand minus live reservations, item-level and company-wide. An expired soft is ignored on read, whether or not the sweep has closed it.
 -   `reserve(companyId, itemId, quantity, mode, sourceType, sourceId, ?warehouseId, ?expiresAt): StockReservation`: `mode` is `soft` or `hard`; `expiresAt` applies only to `soft` (null means it does not lapse), a `hard` row never expires. Throws `InsufficientStockException` when the quantity exceeds availability, `ValidationException` for a non-positive quantity or an item/warehouse of another company, `LockTimeoutException` when the item lock cannot be taken.

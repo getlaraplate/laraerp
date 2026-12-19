@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Services\Diagnostics\ErpHealthCheckService;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Services\Diagnostics\ErpHealthCheckService;
 use Symfony\Component\Console\Command\Command;
 
 uses(RefreshDatabase::class);

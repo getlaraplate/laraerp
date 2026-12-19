@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\EInvoice;
+namespace Laraplate\ERP\Services\EInvoice;
 
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use DOMDocument;
 use DOMElement;
+use Laraplate\ERP\Models\Invoice;
 use LibXMLError;
-use Modules\ERP\Models\Invoice;
 use RuntimeException;
 
 final readonly class FatturaPaXmlBuilder

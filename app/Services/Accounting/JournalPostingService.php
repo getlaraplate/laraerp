@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
-use Modules\ERP\Exceptions\CannotReverseUnpostedJournalException;
-use Modules\ERP\Exceptions\FiscalPeriodCompanyMismatchException;
-use Modules\ERP\Exceptions\JournalAccountNotInCompanyException;
-use Modules\ERP\Exceptions\JournalAlreadyReversedException;
-use Modules\ERP\Exceptions\JournalEntryCompanyMismatchException;
-use Modules\ERP\Exceptions\PostingToClosedFiscalPeriodException;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\JournalEntryLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Exceptions\CannotReverseUnpostedJournalException;
+use Laraplate\ERP\Exceptions\FiscalPeriodCompanyMismatchException;
+use Laraplate\ERP\Exceptions\JournalAccountNotInCompanyException;
+use Laraplate\ERP\Exceptions\JournalAlreadyReversedException;
+use Laraplate\ERP\Exceptions\JournalEntryCompanyMismatchException;
+use Laraplate\ERP\Exceptions\PostingToClosedFiscalPeriodException;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\JournalEntryLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Persists balanced double-entry journal entries in the company functional currency.

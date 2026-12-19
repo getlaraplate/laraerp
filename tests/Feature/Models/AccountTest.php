@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\ERP\Models\Account;
+use Laraplate\ERP\Models\Account;
 
 it('defines parent and children relationships', function (): void {
     $account = new Account;

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Events;
+namespace Laraplate\ERP\Events;
 
 use Illuminate\Queue\SerializesModels;
-use Modules\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrder;
 
 /**
  * Dispatched when a sales order transitions into the confirmed state.

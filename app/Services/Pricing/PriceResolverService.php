@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Pricing;
+namespace Laraplate\ERP\Services\Pricing;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DiscountType;
-use Modules\ERP\Data\Pricing\PriceResolutionResult;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\PartyPriceRule;
-use Modules\ERP\Models\PriceList;
-use Modules\ERP\Models\PriceListItem;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Casts\DiscountType;
+use Laraplate\ERP\Data\Pricing\PriceResolutionResult;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\PartyPriceRule;
+use Laraplate\ERP\Models\PriceList;
+use Laraplate\ERP\Models\PriceListItem;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\Decimal;
 
 final class PriceResolverService
 {

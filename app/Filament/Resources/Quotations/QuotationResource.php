@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Quotations;
+namespace Laraplate\ERP\Filament\Resources\Quotations;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Quotations\Pages\CreateQuotation;
-use Modules\ERP\Filament\Resources\Quotations\Pages\EditQuotation;
-use Modules\ERP\Filament\Resources\Quotations\Pages\ListQuotations;
-use Modules\ERP\Filament\Resources\Quotations\Schemas\QuotationForm;
-use Modules\ERP\Filament\Resources\Quotations\Tables\QuotationsTable;
-use Modules\ERP\Models\Quotation;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Quotations\Pages\CreateQuotation;
+use Laraplate\ERP\Filament\Resources\Quotations\Pages\EditQuotation;
+use Laraplate\ERP\Filament\Resources\Quotations\Pages\ListQuotations;
+use Laraplate\ERP\Filament\Resources\Quotations\Schemas\QuotationForm;
+use Laraplate\ERP\Filament\Resources\Quotations\Tables\QuotationsTable;
+use Laraplate\ERP\Models\Quotation;
 use Override;
 use UnitEnum;
 

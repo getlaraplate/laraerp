@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\MatchStatus;
-use Modules\ERP\Database\Factories\InvoiceLineFactory;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Pivot\InvoiceLineHasDeliveryNoteLine;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\MatchStatus;
+use Laraplate\ERP\Database\Factories\InvoiceLineFactory;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Pivot\InvoiceLineHasDeliveryNoteLine;
 use Override;
 
 /**

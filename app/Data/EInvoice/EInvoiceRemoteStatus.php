@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Data\EInvoice;
+namespace Laraplate\ERP\Data\EInvoice;
 
 /**
  * Provider-agnostic remote status returned when polling a submission channel.

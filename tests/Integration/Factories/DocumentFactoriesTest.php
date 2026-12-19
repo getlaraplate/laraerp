@@ -11,18 +11,18 @@ declare(strict_types=1);
  */
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
 
 uses(RefreshDatabase::class);
 

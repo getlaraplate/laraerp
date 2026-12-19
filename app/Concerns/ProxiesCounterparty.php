@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Concerns;
+namespace Laraplate\ERP\Concerns;
 
 use BackedEnum;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\ValidationException;
-use Modules\CRM\Models\Counterparty;
+use Laraplate\CRM\Models\Counterparty;
 use Override;
 
 /**
@@ -28,7 +28,7 @@ use Override;
  * @property string|null $name
  * @property string|null $first_name
  * @property string|null $last_name
- * @property \Modules\CRM\Casts\CounterpartyKind|null $kind
+ * @property \Laraplate\CRM\Casts\CounterpartyKind|null $kind
  * @property string|null $tax_id
  * @property string|null $vat_number
  * @property string|null $fiscal_country

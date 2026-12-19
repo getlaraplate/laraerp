@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
+use Laraplate\Core\Tests\Support\HttpContext;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\Pages\ListPaymentRequests;
+use Laraplate\ERP\Filament\Resources\Payments\Pages\ListPayments;
+use Laraplate\ERP\Filament\Resources\Projects\Pages\ListProjects;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages\ListPurchaseOrders;
+use Laraplate\ERP\Filament\Resources\Quotations\Pages\ListQuotations;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\Pages\ListReturnOrders;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Pages\ListSalesOrders;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\Pages\ListSupplierReturns;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Quotation;
 use Livewire\Livewire;
-use Modules\Core\Tests\Support\HttpContext;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Filament\Resources\PaymentRequests\Pages\ListPaymentRequests;
-use Modules\ERP\Filament\Resources\Payments\Pages\ListPayments;
-use Modules\ERP\Filament\Resources\Projects\Pages\ListProjects;
-use Modules\ERP\Filament\Resources\PurchaseOrders\Pages\ListPurchaseOrders;
-use Modules\ERP\Filament\Resources\Quotations\Pages\ListQuotations;
-use Modules\ERP\Filament\Resources\ReturnOrders\Pages\ListReturnOrders;
-use Modules\ERP\Filament\Resources\SalesOrders\Pages\ListSalesOrders;
-use Modules\ERP\Filament\Resources\SupplierReturns\Pages\ListSupplierReturns;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Quotation;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Pricing;
+namespace Laraplate\ERP\Services\Pricing;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 
 final readonly class InvoiceLinePricingService
 {

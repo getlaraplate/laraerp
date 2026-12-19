@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\SalesOrders;
+namespace Laraplate\ERP\Services\SalesOrders;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Project;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\QuotationItem;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Project;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\QuotationItem;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Creates a new draft amendment order from an existing sales order.

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\Core\Models\Version;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Services\Accounting\InvoicePostingService;
+use Laraplate\Core\Models\Version;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Services\Accounting\InvoicePostingService;
 
 uses(RefreshDatabase::class);
 

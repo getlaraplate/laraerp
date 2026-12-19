@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Listeners;
+namespace Laraplate\ERP\Listeners;
 
 use Illuminate\Validation\ValidationException;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
 
 /**
  * A counterparty with a live party carries fiscal documents and cannot be deleted; a soft-deleted party

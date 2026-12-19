@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
 use DateTimeInterface;
-use Modules\CRM\Enums\CRMTables;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\PaymentScheduleLine;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\PaymentScheduleLine;
 
 final class AgingReportService
 {

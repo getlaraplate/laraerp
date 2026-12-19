@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Seeders;
+namespace Laraplate\ERP\Database\Seeders;
 
-use Modules\Core\Overrides\Seeder;
-use Modules\Core\Seeding\Contracts\DeclaresSeedDependencies;
-use Modules\ERP\Casts\TaxKind;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\Core\Overrides\Seeder;
+use Laraplate\Core\Seeding\Contracts\DeclaresSeedDependencies;
+use Laraplate\ERP\Casts\TaxKind;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 
 /**

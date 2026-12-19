@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use function Modules\ERP\Helpers\current_company_id;
-use function Modules\ERP\Helpers\with_company;
+use function Laraplate\ERP\Helpers\current_company_id;
+use function Laraplate\ERP\Helpers\with_company;
 
 it('returns null when no company context is active', function (): void {
     app()->forgetInstance('erp.current_company_id');

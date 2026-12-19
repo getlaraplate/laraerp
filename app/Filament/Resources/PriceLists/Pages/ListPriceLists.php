@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PriceLists\Pages;
+namespace Laraplate\ERP\Filament\Resources\PriceLists\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\PriceLists\PriceListResource;
+use Laraplate\ERP\Filament\Resources\PriceLists\PriceListResource;
 use Override;
 
 final class ListPriceLists extends ListRecords

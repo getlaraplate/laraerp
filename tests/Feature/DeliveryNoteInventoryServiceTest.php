@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Inventory\StockMovementService;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
 
 uses(RefreshDatabase::class);
 

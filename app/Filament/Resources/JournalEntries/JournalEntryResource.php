@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -12,14 +12,14 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\JournalEntries\Pages\CreateJournalEntry;
-use Modules\ERP\Filament\Resources\JournalEntries\Pages\EditJournalEntry;
-use Modules\ERP\Filament\Resources\JournalEntries\Pages\ListJournalEntries;
-use Modules\ERP\Filament\Resources\JournalEntries\Pages\ViewJournalEntry;
-use Modules\ERP\Filament\Resources\JournalEntries\Schemas\JournalEntryInfolist;
-use Modules\ERP\Filament\Resources\JournalEntries\Tables\JournalEntriesTable;
-use Modules\ERP\Models\JournalEntry;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Pages\CreateJournalEntry;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Pages\EditJournalEntry;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Pages\ListJournalEntries;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Pages\ViewJournalEntry;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Schemas\JournalEntryInfolist;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Tables\JournalEntriesTable;
+use Laraplate\ERP\Models\JournalEntry;
 use Override;
 use UnitEnum;
 

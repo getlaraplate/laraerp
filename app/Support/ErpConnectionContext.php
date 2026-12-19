@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Support;
+namespace Laraplate\ERP\Support;
 
 use Illuminate\Database\Eloquent\Model;
 use LogicException;

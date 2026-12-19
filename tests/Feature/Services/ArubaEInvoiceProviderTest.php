@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Contracts\EInvoiceProvider;
-use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\EInvoiceSubmission;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Services\EInvoice\ArubaEInvoiceProvider;
-use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Contracts\EInvoiceProvider;
+use Laraplate\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\EInvoiceSubmission;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Services\EInvoice\ArubaEInvoiceProvider;
+use Laraplate\ERP\Services\EInvoice\EInvoiceSubmissionService;
 
 uses(RefreshDatabase::class);
 
@@ -174,12 +174,12 @@ it('refreshes Aruba submissions through the submission service', function (): vo
         'invoice_id' => $invoice->id,
         'provider_code' => 'aruba',
         'external_id' => 'IT01234567890_INV-ARUBA-001.xml.p7m',
-        'status' => Modules\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
+        'status' => Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
     ]);
 
     $refreshed = app(EInvoiceSubmissionService::class)->refresh($submission);
 
-    expect($refreshed->status)->toBe(Modules\ERP\Casts\EInvoiceSubmissionStatus::Rejected)
+    expect($refreshed->status)->toBe(Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Rejected)
         ->and($refreshed->response_payload['last_remote_status'])->toBe('rejected')
         ->and($refreshed->response_payload['provider_poll']['notifications'][0]['docType'])->toBe('NS')
         ->and($refreshed->response_payload['conservation']['pdd_available'])->toBeFalse();
@@ -210,7 +210,7 @@ it('applies Aruba callback payloads to stored submissions', function (): void {
         'invoice_id' => $invoice->id,
         'provider_code' => 'aruba',
         'external_id' => 'IT01234567890_INV-ARUBA-001.xml.p7m',
-        'status' => Modules\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
+        'status' => Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
     ]);
 
     $updated = app(EInvoiceSubmissionService::class)->applyProviderCallback('aruba', [
@@ -223,7 +223,7 @@ it('applies Aruba callback payloads to stored submissions', function (): void {
     ]);
 
     expect($updated->id)->toBe($submission->id)
-        ->and($updated->status)->toBe(Modules\ERP\Casts\EInvoiceSubmissionStatus::Accepted)
+        ->and($updated->status)->toBe(Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Accepted)
         ->and($updated->response_payload['callbacks'][0]['notifyType'])->toBe('RC')
         ->and($updated->response_payload['aruba']['sdi_identification'])->toBe('123456789');
 });
@@ -240,7 +240,7 @@ it('accepts signed Aruba callbacks through the module api route', function (): v
         'invoice_id' => $invoice->id,
         'provider_code' => 'aruba',
         'external_id' => 'IT01234567890_INV-ARUBA-001.xml.p7m',
-        'status' => Modules\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
+        'status' => Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
     ]);
 
     $this->withHeader('Authorization', 'Bearer callback-secret')
@@ -290,7 +290,7 @@ it('refreshes open Aruba submissions through the polling command', function (): 
         'invoice_id' => $invoice->id,
         'provider_code' => 'aruba',
         'external_id' => 'IT01234567890_INV-ARUBA-001.xml.p7m',
-        'status' => Modules\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
+        'status' => Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Submitted,
     ]);
 
     $this->artisan('erp:einvoice:refresh-statuses', [
@@ -298,6 +298,6 @@ it('refreshes open Aruba submissions through the polling command', function (): 
         '--limit' => '10',
     ])->assertSuccessful();
 
-    expect($submission->refresh()->status)->toBe(Modules\ERP\Casts\EInvoiceSubmissionStatus::Accepted)
+    expect($submission->refresh()->status)->toBe(Laraplate\ERP\Casts\EInvoiceSubmissionStatus::Accepted)
         ->and($submission->response_payload['conservation']['pdd_available'])->toBeTrue();
 });

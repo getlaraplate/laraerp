@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Calendar;
+namespace Laraplate\ERP\Services\Calendar;
 
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\Place;
-use Modules\ERP\Models\Task;
+use Laraplate\Core\Models\Place;
+use Laraplate\ERP\Models\Task;
 
 final class TaskIcsExporter
 {

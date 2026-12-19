@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs\Import;
+namespace Laraplate\ERP\Tests\Stubs\Import;
 
 use Carbon\CarbonImmutable;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Import\Data\ExternalCashMovementInput;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Import\Data\ExternalCashMovementInput;
 
 final class NonStrictCashInputFactory
 {

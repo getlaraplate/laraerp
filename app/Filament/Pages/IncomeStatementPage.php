@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Pages;
+namespace Laraplate\ERP\Filament\Pages;
 
 use BackedEnum;
 use DateTimeImmutable;
@@ -11,10 +11,10 @@ use Filament\Forms\Components\Select;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasPageForm;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Reporting\FinancialReportCsvExporter;
-use Modules\ERP\Services\Reporting\IncomeStatementService;
+use Laraplate\Core\Filament\Utils\HasPageForm;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Reporting\FinancialReportCsvExporter;
+use Laraplate\ERP\Services\Reporting\IncomeStatementService;
 use Override;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;

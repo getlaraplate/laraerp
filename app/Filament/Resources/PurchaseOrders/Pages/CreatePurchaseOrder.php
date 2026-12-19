@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PurchaseOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Filament\Resources\PurchaseOrders\PurchaseOrderResource;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\PurchaseOrderResource;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Override;
 
 final class CreatePurchaseOrder extends CreateRecord

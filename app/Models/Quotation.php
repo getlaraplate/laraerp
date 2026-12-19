@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\ILockableModel;
-use Modules\Core\Contracts\IValidatableModel;
-use Modules\Core\Locking\Traits\HasLocks;
-use Modules\Core\Models\Concerns\HasValidity;
-use Modules\Core\Overrides\Model;
-use Modules\CRM\Enums\CRMTables;
-use Modules\CRM\Models\Opportunity;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Observers\QuotationObserver;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\Core\Contracts\ILockableModel;
+use Laraplate\Core\Contracts\IValidatableModel;
+use Laraplate\Core\Locking\Traits\HasLocks;
+use Laraplate\Core\Models\Concerns\HasValidity;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\CRM\Models\Opportunity;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Observers\QuotationObserver;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 
 /**

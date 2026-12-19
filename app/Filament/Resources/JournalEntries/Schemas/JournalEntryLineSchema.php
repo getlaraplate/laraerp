@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries\Schemas;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\TaxCode;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\TaxCode;
 
 final class JournalEntryLineSchema
 {

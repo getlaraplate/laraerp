@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 use Illuminate\Database\QueryException;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Casts\CrudExecutor;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\StockMovementDirection;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\GoodsReceiptLine;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\ReturnOrderLine;
-use Modules\ERP\Models\StockCostLayer;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Models\StockReservation;
-use Modules\ERP\Models\SupplierReturnLine;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\Core\Casts\CrudExecutor;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\StockMovementDirection;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\GoodsReceiptLine;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\ReturnOrderLine;
+use Laraplate\ERP\Models\StockCostLayer;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Models\StockReservation;
+use Laraplate\ERP\Models\SupplierReturnLine;
+use Laraplate\ERP\Models\Warehouse;
 
 it('rejects negative operational quantities through model rules', function (Model $model, string $field): void {
     $model->forceFill([$field => '-0.0001']);

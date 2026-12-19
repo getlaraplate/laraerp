@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IActivatableModel;
-use Modules\Core\Models\Concerns\HasActivation;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Pivot\PartnerPoolHasUser;
+use Laraplate\Core\Contracts\IActivatableModel;
+use Laraplate\Core\Models\Concerns\HasActivation;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Pivot\PartnerPoolHasUser;
 use Override;
 
 /**

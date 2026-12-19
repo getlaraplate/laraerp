@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Accounts\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Accounts\Schemas;
 
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
@@ -10,8 +10,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Query\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\AccountKind;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\AccountKind;
 
 final class AccountForm
 {

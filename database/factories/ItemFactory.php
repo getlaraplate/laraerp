@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Casts\TracingType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
+use Laraplate\ERP\Casts\TracingType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
 
 /**
  * `sku` is unique per company, so it is generated from the factory's own unique sequence rather

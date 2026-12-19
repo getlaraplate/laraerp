@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Invoices\Tables;
+namespace Laraplate\ERP\Filament\Resources\Invoices\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
 
 final class InvoicesTable
 {

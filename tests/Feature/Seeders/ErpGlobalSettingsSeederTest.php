@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Setting;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\Core\Models\Setting;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
 
 uses(RefreshDatabase::class);
 

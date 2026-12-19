@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
 
 uses(RefreshDatabase::class);
 

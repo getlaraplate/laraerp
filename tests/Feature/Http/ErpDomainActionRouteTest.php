@@ -3,23 +3,23 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Permission;
-use Modules\Core\Services\Crud\DomainActionRegistry;
-use Modules\Core\Support\PermissionName;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Models\PaymentRun;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SupplierReturn;
-use Modules\ERP\Models\Task;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Services\Crud\DomainActionRegistry;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Models\PaymentRun;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SupplierReturn;
+use Laraplate\ERP\Models\Task;
 
 uses(RefreshDatabase::class);
 
@@ -59,7 +59,7 @@ it('registers the return lifecycle actions', function (): void {
 });
 
 it('seeds the return domain permissions', function (): void {
-    $this->seed(Modules\ERP\Database\Seeders\ERPDatabaseSeeder::class);
+    $this->seed(Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder::class);
 
     expect(Permission::query()->where('name', PermissionName::forClass(ReturnOrder::class, 'approve'))->exists())->toBeTrue()
         ->and(Permission::query()->where('name', PermissionName::forClass(SupplierReturn::class, 'complete'))->exists())->toBeTrue();

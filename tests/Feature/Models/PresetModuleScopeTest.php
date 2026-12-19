@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Enums\CoreTables;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Models\Preset;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Models\Preset;
 
 uses(RefreshDatabase::class);
 

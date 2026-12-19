@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import;
+namespace Laraplate\ERP\Import;
 
-use function Modules\ERP\Helpers\current_company_id;
+use function Laraplate\ERP\Helpers\current_company_id;
 
 use Illuminate\Support\Facades\Validator;
-use Modules\Core\Import\Contracts\EntityImporterInterface;
-use Modules\Core\Import\Enums\ImportRowOutcome;
-use Modules\Core\Import\Exceptions\RowImportException;
-use Modules\Core\Import\Support\ImportRowContext;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\Core\Import\ValueObjects\ExternalRecordIdentity;
-use Modules\Core\Import\ValueObjects\ImportField;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
+use Laraplate\Core\Import\Contracts\EntityImporterInterface;
+use Laraplate\Core\Import\Enums\ImportRowOutcome;
+use Laraplate\Core\Import\Exceptions\RowImportException;
+use Laraplate\Core\Import\Support\ImportRowContext;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\Core\Import\ValueObjects\ExternalRecordIdentity;
+use Laraplate\Core\Import\ValueObjects\ImportField;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
 use Override;
 
 /**

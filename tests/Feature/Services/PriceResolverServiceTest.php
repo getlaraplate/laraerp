@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DiscountType;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Models\Activity;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Entity;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PartyPriceRule;
-use Modules\ERP\Models\Pivot\Presettable;
-use Modules\ERP\Models\PriceList;
-use Modules\ERP\Models\PriceListItem;
-use Modules\ERP\Services\Pricing\PriceResolverService;
+use Laraplate\ERP\Casts\DiscountType;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Models\Activity;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PartyPriceRule;
+use Laraplate\ERP\Models\Pivot\Presettable;
+use Laraplate\ERP\Models\PriceList;
+use Laraplate\ERP\Models\PriceListItem;
+use Laraplate\ERP\Services\Pricing\PriceResolverService;
 
 uses(RefreshDatabase::class);
 

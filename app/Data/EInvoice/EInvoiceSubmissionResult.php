@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Data\EInvoice;
+namespace Laraplate\ERP\Data\EInvoice;
 
 /**
  * Outcome of a submit call to an e-invoice gateway (transport-agnostic).

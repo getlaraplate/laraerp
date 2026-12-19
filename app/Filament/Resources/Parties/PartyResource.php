@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Parties;
+namespace Laraplate\ERP\Filament\Resources\Parties;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,14 +11,14 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Parties\Pages\CreateParty;
-use Modules\ERP\Filament\Resources\Parties\Pages\EditParty;
-use Modules\ERP\Filament\Resources\Parties\Pages\ListParties;
-use Modules\ERP\Filament\Resources\Parties\RelationManagers\PriceRulesRelationManager;
-use Modules\ERP\Filament\Resources\Parties\Schemas\PartyForm;
-use Modules\ERP\Filament\Resources\Parties\Tables\PartiesTable;
-use Modules\ERP\Models\Party;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Parties\Pages\CreateParty;
+use Laraplate\ERP\Filament\Resources\Parties\Pages\EditParty;
+use Laraplate\ERP\Filament\Resources\Parties\Pages\ListParties;
+use Laraplate\ERP\Filament\Resources\Parties\RelationManagers\PriceRulesRelationManager;
+use Laraplate\ERP\Filament\Resources\Parties\Schemas\PartyForm;
+use Laraplate\ERP\Filament\Resources\Parties\Tables\PartiesTable;
+use Laraplate\ERP\Models\Party;
 use Override;
 use UnitEnum;
 

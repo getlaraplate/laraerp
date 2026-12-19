@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Contracts;
+namespace Laraplate\ERP\Contracts;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;

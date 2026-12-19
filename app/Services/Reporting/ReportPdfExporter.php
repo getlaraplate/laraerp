@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Reporting;
+namespace Laraplate\ERP\Services\Reporting;
 
-use Modules\Core\Services\Export\TabularPdfExporter;
+use Laraplate\Core\Services\Export\TabularPdfExporter;
 
 /**
  * Renders a report payload as a simple PDF by dumping each row's values on a

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Invoices;
+namespace Laraplate\ERP\Filament\Resources\Invoices;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Invoices\Pages\CreateInvoice;
-use Modules\ERP\Filament\Resources\Invoices\Pages\EditInvoice;
-use Modules\ERP\Filament\Resources\Invoices\Pages\ListInvoices;
-use Modules\ERP\Filament\Resources\Invoices\Schemas\InvoiceForm;
-use Modules\ERP\Filament\Resources\Invoices\Tables\InvoicesTable;
-use Modules\ERP\Models\Invoice;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Invoices\Pages\CreateInvoice;
+use Laraplate\ERP\Filament\Resources\Invoices\Pages\EditInvoice;
+use Laraplate\ERP\Filament\Resources\Invoices\Pages\ListInvoices;
+use Laraplate\ERP\Filament\Resources\Invoices\Schemas\InvoiceForm;
+use Laraplate\ERP\Filament\Resources\Invoices\Tables\InvoicesTable;
+use Laraplate\ERP\Models\Invoice;
 use Override;
 use UnitEnum;
 

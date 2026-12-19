@@ -5,13 +5,13 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\PaymentScheduleLine;
-use Modules\ERP\Models\PaymentTerm;
-use Modules\ERP\Services\Payments\PaymentScheduleGeneratorService;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Models\PaymentTerm;
+use Laraplate\ERP\Services\Payments\PaymentScheduleGeneratorService;
 
 uses(RefreshDatabase::class);
 

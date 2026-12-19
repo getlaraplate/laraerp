@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Inventory;
+namespace Laraplate\ERP\Services\Inventory;
 
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Casts\StockMovementDirection;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\ReturnOrderLine;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Models\SupplierReturnLine;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\SalesOrders\SalesOrderEvasionService;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Casts\StockMovementDirection;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\ReturnOrderLine;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Models\SupplierReturnLine;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\SalesOrders\SalesOrderEvasionService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 
 /**
  * Posts inventory for a {@see DeliveryNote} after `posted_at` is set: outbound

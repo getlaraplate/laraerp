@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DocumentSequences\Actions;
+namespace Laraplate\ERP\Filament\Resources\DocumentSequences\Actions;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Services\Accounting\DocumentSequenceResetService;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Services\Accounting\DocumentSequenceResetService;
 
 final class DocumentSequenceActions
 {

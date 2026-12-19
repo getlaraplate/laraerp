@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs;
+namespace Laraplate\ERP\Tests\Stubs;
 
 use InvalidArgumentException;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Contracts\ChartOfAccountsProvider;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Accounting\ChartOfAccountsInstaller;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Contracts\ChartOfAccountsProvider;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Accounting\ChartOfAccountsInstaller;
 
 /**
  * Exposes a deterministic sort order for installer edge-case tests.

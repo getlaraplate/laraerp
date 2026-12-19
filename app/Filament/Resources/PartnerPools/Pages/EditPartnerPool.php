@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PartnerPools\Pages;
+namespace Laraplate\ERP\Filament\Resources\PartnerPools\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -13,13 +13,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Filament\Resources\PartnerPools\PartnerPoolResource;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Models\PartnerPool;
-use Modules\ERP\Services\Cash\PartnerPoolSettlementService;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Filament\Resources\PartnerPools\PartnerPoolResource;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Models\PartnerPool;
+use Laraplate\ERP\Services\Cash\PartnerPoolSettlementService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 use UnexpectedValueException;
 

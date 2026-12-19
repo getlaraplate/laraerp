@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Parties\Tables;
+namespace Laraplate\ERP\Filament\Resources\Parties\Tables;
 
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -10,8 +10,8 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\ERP\Models\Party;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\ERP\Models\Party;
 
 final class PartiesTable
 {

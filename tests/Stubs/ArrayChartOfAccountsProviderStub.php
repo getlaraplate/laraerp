@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs;
+namespace Laraplate\ERP\Tests\Stubs;
 
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Contracts\ChartOfAccountsProvider;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Contracts\ChartOfAccountsProvider;
 
 /**
  * Configurable chart definition provider for installer tests.

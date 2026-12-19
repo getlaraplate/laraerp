@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Services;
+namespace Laraplate\ERP\Import\Services;
 
+use Laraplate\Core\Import\Enums\ExternalRecordState;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\ERP\Import\Data\ExternalCashMovementInput;
+use Laraplate\ERP\Import\Enums\ImportMutation;
+use Laraplate\ERP\Import\Exceptions\PostedImportConflict;
+use Laraplate\ERP\Import\ValueObjects\CashMovementImportResult;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Services\Cash\MovementPostingService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use LogicException;
-use Modules\Core\Import\Enums\ExternalRecordState;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\ERP\Import\Data\ExternalCashMovementInput;
-use Modules\ERP\Import\Enums\ImportMutation;
-use Modules\ERP\Import\Exceptions\PostedImportConflict;
-use Modules\ERP\Import\ValueObjects\CashMovementImportResult;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Services\Cash\MovementPostingService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\ErpConnectionContext;
 
 final readonly class ExternalCashMovementImportService
 {

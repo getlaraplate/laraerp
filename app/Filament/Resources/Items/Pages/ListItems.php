@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Items\Pages;
+namespace Laraplate\ERP\Filament\Resources\Items\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\Items\ItemResource;
+use Laraplate\ERP\Filament\Resources\Items\ItemResource;
 use Override;
 
 class ListItems extends ListRecords

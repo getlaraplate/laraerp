@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Contracts;
+namespace Laraplate\ERP\Contracts;
 
-use Modules\ERP\Data\EInvoice\EInvoicePayload;
-use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
-use Modules\ERP\Data\EInvoice\EInvoiceSubmissionResult;
-use Modules\ERP\Models\Invoice;
+use Laraplate\ERP\Data\EInvoice\EInvoicePayload;
+use Laraplate\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Laraplate\ERP\Data\EInvoice\EInvoiceSubmissionResult;
+use Laraplate\ERP\Models\Invoice;
 
 /**
  * Contract for national or third-party e-invoice gateways (e.g. SDI bindings live in separate packages).
@@ -15,7 +15,7 @@ use Modules\ERP\Models\Invoice;
 interface EInvoiceProvider
 {
     /**
-     * Stable provider identifier stored on {@see \Modules\ERP\Models\EInvoiceSubmission::$provider_code}.
+     * Stable provider identifier stored on {@see \Laraplate\ERP\Models\EInvoiceSubmission::$provider_code}.
      */
     public function code(): string;
 

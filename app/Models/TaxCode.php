@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IActivatableModel;
-use Modules\Core\Enums\VersionStrategy;
-use Modules\Core\Models\Concerns\HasActivation;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\TaxKind;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Exceptions\TaxCodeImmutableAttributeException;
+use Laraplate\Core\Contracts\IActivatableModel;
+use Laraplate\Core\Enums\VersionStrategy;
+use Laraplate\Core\Models\Concerns\HasActivation;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\TaxKind;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Exceptions\TaxCodeImmutableAttributeException;
 use Override;
 
 /**

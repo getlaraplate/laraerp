@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use Filament\Actions\Action;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
-use Modules\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
 
 uses(RefreshDatabase::class);
 

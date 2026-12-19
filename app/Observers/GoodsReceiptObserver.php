@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Observers;
+namespace Laraplate\ERP\Observers;
 
-use Modules\ERP\Models\GoodsReceipt;
-use Modules\ERP\Services\Inventory\GoodsReceiptInventoryService;
+use Laraplate\ERP\Models\GoodsReceipt;
+use Laraplate\ERP\Services\Inventory\GoodsReceiptInventoryService;
 
 final readonly class GoodsReceiptObserver
 {

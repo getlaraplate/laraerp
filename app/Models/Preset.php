@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Preset as CorePreset;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Models\Pivot\Presettable;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Preset as CorePreset;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Models\Pivot\Presettable;
 use Override;
 
 /**

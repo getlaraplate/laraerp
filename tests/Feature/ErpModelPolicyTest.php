@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Casts\TaxKind;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Policies\ERPModelPolicy;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Casts\TaxKind;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Policies\ERPModelPolicy;
 
 uses(RefreshDatabase::class);
 
@@ -30,8 +30,8 @@ function policyInvoice(): Invoice
 
     return Invoice::query()->create([
         'company_id' => $company->id,
-        'direction' => Modules\ERP\Casts\InvoiceDirection::Sale,
-        'invoice_type' => Modules\ERP\Casts\InvoiceType::Invoice->value,
+        'direction' => Laraplate\ERP\Casts\InvoiceDirection::Sale,
+        'invoice_type' => Laraplate\ERP\Casts\InvoiceType::Invoice->value,
         'currency' => 'EUR',
     ]);
 }

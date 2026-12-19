@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Payment;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Payment;
 
 it('defines bank statement and matched payment relationships', function (): void {
     $line = new BankStatementLine;

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Contracts;
+namespace Laraplate\ERP\Import\Contracts;
 
-use Modules\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
+use Laraplate\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
 
 interface BulkImporterInterface extends CoreBulkImporterInterface {}

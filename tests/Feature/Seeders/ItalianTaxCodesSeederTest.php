@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Seeding\SeedGraphBuilder;
-use Modules\Core\Seeding\SeedNode;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Database\Seeders\ItalianTaxCodesSeeder;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\TaxCode;
+use Laraplate\Core\Seeding\SeedGraphBuilder;
+use Laraplate\Core\Seeding\SeedNode;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Database\Seeders\ItalianTaxCodesSeeder;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\TaxCode;
 
 uses(RefreshDatabase::class);
 

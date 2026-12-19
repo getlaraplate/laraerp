@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Services;
+namespace Laraplate\ERP\Import\Services;
 
-use Modules\Core\Import\Enums\ExternalRecordState;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\ERP\Import\Data\ExternalExpenseAllocationInput;
-use Modules\ERP\Import\Enums\ImportMutation;
-use Modules\ERP\Import\Exceptions\ExternalIdentityConflict;
-use Modules\ERP\Import\Exceptions\PostedImportConflict;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Models\PartnerPool;
-use Modules\ERP\Services\Cash\PartnerPoolSettlementService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Import\Enums\ExternalRecordState;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\ERP\Import\Data\ExternalExpenseAllocationInput;
+use Laraplate\ERP\Import\Enums\ImportMutation;
+use Laraplate\ERP\Import\Exceptions\ExternalIdentityConflict;
+use Laraplate\ERP\Import\Exceptions\PostedImportConflict;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Models\PartnerPool;
+use Laraplate\ERP\Services\Cash\PartnerPoolSettlementService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\ErpConnectionContext;
 
 final readonly class ExternalExpenseAllocationService
 {

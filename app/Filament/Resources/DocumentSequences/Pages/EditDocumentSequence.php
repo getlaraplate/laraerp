@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DocumentSequences\Pages;
+namespace Laraplate\ERP\Filament\Resources\DocumentSequences\Pages;
 
 use Filament\Resources\Pages\EditRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\DocumentSequences\Actions\DocumentSequenceActions;
-use Modules\ERP\Filament\Resources\DocumentSequences\DocumentSequenceResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Actions\DocumentSequenceActions;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\DocumentSequenceResource;
 use Override;
 
 final class EditDocumentSequence extends EditRecord

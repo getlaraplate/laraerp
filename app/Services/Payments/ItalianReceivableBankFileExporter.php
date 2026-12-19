@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
 use DOMDocument;
 use DOMElement;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\PartyBankAccount;
-use Modules\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\PartyBankAccount;
+use Laraplate\ERP\Models\PaymentScheduleLine;
 
 final class ItalianReceivableBankFileExporter
 {

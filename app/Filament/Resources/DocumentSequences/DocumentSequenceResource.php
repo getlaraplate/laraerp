@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DocumentSequences;
+namespace Laraplate\ERP\Filament\Resources\DocumentSequences;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\DocumentSequences\Pages\CreateDocumentSequence;
-use Modules\ERP\Filament\Resources\DocumentSequences\Pages\EditDocumentSequence;
-use Modules\ERP\Filament\Resources\DocumentSequences\Pages\ListDocumentSequences;
-use Modules\ERP\Filament\Resources\DocumentSequences\Schemas\DocumentSequenceForm;
-use Modules\ERP\Filament\Resources\DocumentSequences\Tables\DocumentSequencesTable;
-use Modules\ERP\Models\DocumentSequence;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Pages\CreateDocumentSequence;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Pages\EditDocumentSequence;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Pages\ListDocumentSequences;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Schemas\DocumentSequenceForm;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Tables\DocumentSequencesTable;
+use Laraplate\ERP\Models\DocumentSequence;
 use Override;
 use UnitEnum;
 

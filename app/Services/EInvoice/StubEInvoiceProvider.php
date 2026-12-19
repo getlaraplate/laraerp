@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\EInvoice;
+namespace Laraplate\ERP\Services\EInvoice;
 
-use Modules\ERP\Contracts\EInvoiceProvider;
-use Modules\ERP\Data\EInvoice\EInvoicePayload;
-use Modules\ERP\Data\EInvoice\EInvoiceRemoteStatus;
-use Modules\ERP\Data\EInvoice\EInvoiceSubmissionResult;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Contracts\EInvoiceProvider;
+use Laraplate\ERP\Data\EInvoice\EInvoicePayload;
+use Laraplate\ERP\Data\EInvoice\EInvoiceRemoteStatus;
+use Laraplate\ERP\Data\EInvoice\EInvoiceSubmissionResult;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
 use Override;
 
 final readonly class StubEInvoiceProvider implements EInvoiceProvider

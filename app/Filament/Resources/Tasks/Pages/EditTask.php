@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Tasks\Pages;
+namespace Laraplate\ERP\Filament\Resources\Tasks\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\Tasks\TaskResource;
-use Modules\ERP\Models\Task;
-use Modules\ERP\Services\Calendar\TaskIcsExporter;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\Tasks\TaskResource;
+use Laraplate\ERP\Models\Task;
+use Laraplate\ERP\Services\Calendar\TaskIcsExporter;
 use Override;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 

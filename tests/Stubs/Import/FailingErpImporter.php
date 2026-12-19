@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs\Import;
+namespace Laraplate\ERP\Tests\Stubs\Import;
 
-use Modules\ERP\Import\Contracts\BulkImporterInterface;
+use Laraplate\ERP\Import\Contracts\BulkImporterInterface;
 use RuntimeException;
 use Symfony\Component\Console\Output\OutputInterface;
 

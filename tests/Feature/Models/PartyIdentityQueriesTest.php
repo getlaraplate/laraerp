@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 
@@ -53,8 +53,8 @@ it('filters parties by an identity attribute through the crud query builder', fu
     partyNamed('Bravo S.n.c.', ['vat_number' => 'IT00000000002']);
 
     $query = Party::query();
-    (new Modules\Core\Services\Crud\QueryBuilder)->applyFilters($query, new Modules\Core\Casts\FiltersGroup([
-        new Modules\Core\Casts\Filter('name', 'Alpha S.r.l.', Modules\Core\Casts\FilterOperator::Equals),
+    (new Laraplate\Core\Services\Crud\QueryBuilder)->applyFilters($query, new Laraplate\Core\Casts\FiltersGroup([
+        new Laraplate\Core\Casts\Filter('name', 'Alpha S.r.l.', Laraplate\Core\Casts\FilterOperator::Equals),
     ]));
 
     expect($query->pluck('id')->all())->toBe([$alpha->getKey()]);
@@ -66,7 +66,7 @@ it('sorts parties by an identity attribute and returns it as a column through th
     $bravo = partyNamed('Bravo S.n.c.');
 
     $model = new Party;
-    $data = (new ReflectionClass(Modules\Core\Casts\ListRequestData::class))->newInstanceWithoutConstructor();
+    $data = (new ReflectionClass(Laraplate\Core\Casts\ListRequestData::class))->newInstanceWithoutConstructor();
 
     foreach ([
         'request' => new Illuminate\Http\Request,
@@ -75,11 +75,11 @@ it('sorts parties by an identity attribute and returns it as a column through th
         'connection' => null,
         'model' => $model,
         'columns' => [
-            new Modules\Core\Casts\Column('erp_parties.id', Modules\Core\Casts\ColumnType::Column),
-            new Modules\Core\Casts\Column('erp_parties.name', Modules\Core\Casts\ColumnType::Column),
+            new Laraplate\Core\Casts\Column('erp_parties.id', Laraplate\Core\Casts\ColumnType::Column),
+            new Laraplate\Core\Casts\Column('erp_parties.name', Laraplate\Core\Casts\ColumnType::Column),
         ],
         'relations' => [],
-        'sort' => [new Modules\Core\Casts\Sort('name', Modules\Core\Casts\SortDirection::Asc)],
+        'sort' => [new Laraplate\Core\Casts\Sort('name', Laraplate\Core\Casts\SortDirection::Asc)],
         'filters' => null,
         'group_by' => [],
         'pagination' => 25,
@@ -95,7 +95,7 @@ it('sorts parties by an identity attribute and returns it as a column through th
     }
 
     $query = Party::query();
-    (new Modules\Core\Services\Crud\QueryBuilder)->prepareQuery($query, $data);
+    (new Laraplate\Core\Services\Crud\QueryBuilder)->prepareQuery($query, $data);
     $rows = $query->get();
 
     expect($rows->pluck('id')->all())->toBe([(int) $alpha->getKey(), (int) $bravo->getKey(), (int) $charlie->getKey()])

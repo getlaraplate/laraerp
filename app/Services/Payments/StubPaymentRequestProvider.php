@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
-use Modules\ERP\Contracts\PaymentRequestProvider;
-use Modules\ERP\Data\Payments\PaymentCheckout;
-use Modules\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Contracts\PaymentRequestProvider;
+use Laraplate\ERP\Data\Payments\PaymentCheckout;
+use Laraplate\ERP\Models\PaymentRequest;
 
 final class StubPaymentRequestProvider implements PaymentRequestProvider
 {

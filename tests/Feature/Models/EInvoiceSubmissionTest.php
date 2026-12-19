@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Models\EInvoiceSubmission;
+use Laraplate\ERP\Models\EInvoiceSubmission;
 
 it('does not create versions for e-invoice submissions', function (): void {
     $method = new ReflectionMethod(EInvoiceSubmission::class, 'shouldVersioning');

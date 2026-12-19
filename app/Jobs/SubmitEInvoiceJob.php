@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Jobs;
+namespace Laraplate\ERP\Jobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
-use Modules\ERP\Models\EInvoiceSubmission;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
-use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Laraplate\ERP\Models\EInvoiceSubmission;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\ERP\Services\EInvoice\EInvoiceSubmissionService;
 use Throwable;
 
 /**

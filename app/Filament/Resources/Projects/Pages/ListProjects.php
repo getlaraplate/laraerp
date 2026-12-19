@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Projects\Pages;
+namespace Laraplate\ERP\Filament\Resources\Projects\Pages;
 
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\Projects\ProjectResource;
+use Laraplate\ERP\Filament\Resources\Projects\ProjectResource;
 use Override;
 
 final class ListProjects extends ListRecords

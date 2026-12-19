@@ -34,9 +34,9 @@
   },
   "autoload": {
     "psr-4": {
-      "Modules\\ERP\\": "app/",
-      "Modules\\ERP\\Database\\Factories\\": "database/factories/",
-      "Modules\\ERP\\Database\\Seeders\\": "database/seeders/"
+      "Laraplate\\ERP\\": "app/",
+      "Laraplate\\ERP\\Database\\Factories\\": "database/factories/",
+      "Laraplate\\ERP\\Database\\Seeders\\": "database/seeders/"
     },
     "files": [
       "app/Helpers/helpers.php"
@@ -44,10 +44,10 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Modules\\ERP\\Tests\\Unit\\": "tests/Unit",
-      "Modules\\ERP\\Tests\\Feature\\": "tests/Feature",
-      "Modules\\ERP\\Tests\\Support\\": "tests/Support/",
-      "Modules\\ERP\\Tests\\Stubs\\": "tests/Stubs/"
+      "Laraplate\\ERP\\Tests\\Unit\\": "tests/Unit",
+      "Laraplate\\ERP\\Tests\\Feature\\": "tests/Feature",
+      "Laraplate\\ERP\\Tests\\Support\\": "tests/Support/",
+      "Laraplate\\ERP\\Tests\\Stubs\\": "tests/Stubs/"
     },
     "classmap": [
       "tests/TestCase.php"

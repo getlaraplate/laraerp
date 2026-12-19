@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Inventory;
+namespace Laraplate\ERP\Services\Inventory;
 
 use Brick\Math\Exception\MathException;
 use Carbon\CarbonInterface;
@@ -12,13 +12,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Exceptions\InsufficientStockException;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockReservation;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Exceptions\InsufficientStockException;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockReservation;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Support\Decimal;
 
 /**
  * The single contract for item availability: `available = on hand - live reservations`.

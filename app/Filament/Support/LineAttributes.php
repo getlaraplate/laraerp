@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Support;
+namespace Laraplate\ERP\Filament\Support;
 
 use Illuminate\Support\Arr;
 

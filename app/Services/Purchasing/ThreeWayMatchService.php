@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Purchasing;
+namespace Laraplate\ERP\Services\Purchasing;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\MatchStatus;
-use Modules\ERP\Models\GoodsReceiptLine;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Casts\MatchStatus;
+use Laraplate\ERP\Models\GoodsReceiptLine;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 
 /**
  * Validates purchase invoice lines against PO and GR lines using configurable tolerances.

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\FiscalPeriods\Pages;
+namespace Laraplate\ERP\Filament\Resources\FiscalPeriods\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Actions\FiscalPeriodActions;
-use Modules\ERP\Filament\Resources\FiscalPeriods\FiscalPeriodResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Actions\FiscalPeriodActions;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\FiscalPeriodResource;
 use Override;
 
 final class EditFiscalPeriod extends EditRecord

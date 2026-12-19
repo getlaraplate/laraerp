@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Overrides\Model;
-use Modules\CRM\Enums\CRMTables;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Concerns\ProxiesCounterpartyBankAccount;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Concerns\ProxiesCounterpartyBankAccount;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

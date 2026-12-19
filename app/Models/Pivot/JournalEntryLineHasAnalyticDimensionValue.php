@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models\Pivot;
+namespace Laraplate\ERP\Models\Pivot;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Overrides\Pivot;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\AnalyticDimensionValue;
-use Modules\ERP\Models\JournalEntryLine;
+use Laraplate\Core\Overrides\Pivot;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\AnalyticDimensionValue;
+use Laraplate\ERP\Models\JournalEntryLine;
 use Override;
 
 /**

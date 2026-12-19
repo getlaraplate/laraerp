@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Data\EInvoice;
+namespace Laraplate\ERP\Data\EInvoice;
 
 /**
  * Neutral document payload produced before sending to a national / provider gateway.

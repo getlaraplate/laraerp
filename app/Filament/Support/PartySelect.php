@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Support;
+namespace Laraplate\ERP\Filament\Support;
 
 use Closure;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\ERP\Models\Party;
+use Laraplate\ERP\Models\Party;
 
 /**
  * A party picker that does not depend on the party table having a `name` column: the legal identity

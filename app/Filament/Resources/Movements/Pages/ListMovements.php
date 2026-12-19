@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Movements\Pages;
+namespace Laraplate\ERP\Filament\Resources\Movements\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\Movements\MovementResource;
+use Laraplate\ERP\Filament\Resources\Movements\MovementResource;
 use Override;
 
 final class ListMovements extends ListRecords

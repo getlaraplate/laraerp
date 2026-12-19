@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Seeders;
+namespace Laraplate\ERP\Database\Seeders;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Modules\Core\Models\Translations\TaxonomyTranslation;
-use Modules\Core\Overrides\Seeder;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\PurchaseOrderStatus;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Activity;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Entity;
-use Modules\ERP\Models\GoodsReceipt;
-use Modules\ERP\Models\GoodsReceiptLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Pivot\Presettable;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\Core\Models\Translations\TaxonomyTranslation;
+use Laraplate\Core\Overrides\Seeder;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\PurchaseOrderStatus;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Activity;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\GoodsReceipt;
+use Laraplate\ERP\Models\GoodsReceiptLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Pivot\Presettable;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Dev fixture: one demo company carrying both commercial flows end to end (the CRM pipeline fixtures

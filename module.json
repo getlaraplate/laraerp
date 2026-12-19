@@ -10,7 +10,7 @@
     ],
     "priority": 20,
     "providers": [
-        "Modules\\ERP\\Providers\\ERPServiceProvider"
+        "Laraplate\\ERP\\Providers\\ERPServiceProvider"
     ],
     "files": [],
     "requires": [
