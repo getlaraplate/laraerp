@@ -45,35 +45,7 @@ The module's boundaries, invariants, supported service-container replacements, o
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-In a full Laraplate application you depend on **Core** first, then **CRM** (the ERP requires it: the legal identity of every party lives on the CRM counterparty), then add **ERP**. Add the repositories to your `composer.json` file (adjust URLs if you use forks or private registries):
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laraerp.git"
-    }
-]
-```
-
-```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/laraerp
-```
-
-Then install and activate the modules:
-
-```bash
-php artisan module:install Core
-php artisan module:install ERP
-```
-
-Ensure `modules_statuses.json` lists `ERP` as enabled when you want the module loaded.
+The module is installed with Core's `php artisan laraplate:install` (coming in this phase of the package work) and, in the development host, as a submodule under `Modules/`.
 
 ## Configuration
 
