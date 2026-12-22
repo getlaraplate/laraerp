@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Laraplate\Core\Tests\Stubs\Database\StoredClassNamesFixture;
 
-uses(RefreshDatabase::class);
+uses(RefreshDatabase::class)->group('engines');
 
 /*
  * ERP's data migration rewrites the Laraplate class names stored in the reference of the journal entries and in the
