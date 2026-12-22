@@ -30,7 +30,7 @@ The canonical status is `Modules/ERP/docs/STATUS.md`. Approved mandatory ERP wor
 
 ## Architecture and Extension Points
 
-ERP is optional and depends on Core, never on other optional vertical modules. Business mutations remain in transactional services. Supported replaceable bindings are `ChartOfAccountsProvider`, `CurrencyConverter`, `EInvoiceProvider`, and Core `OutboxPublisher`. No container-tagged ERP plugin hooks currently exist. See `Modules/ERP/docs/VISION.md` for invariants, module boundaries, stable outbox event names, deferred API governance, and the implementation checklist.
+ERP is optional and depends on Core and CRM, which holds the legal identity of every party; it depends on no other optional vertical module. Business mutations remain in transactional services. Supported replaceable bindings are `ChartOfAccountsProvider`, `CurrencyConverter`, `EInvoiceProvider`, and Core `OutboxPublisher`. No container-tagged ERP plugin hooks currently exist. See `Modules/ERP/docs/VISION.md` for invariants, module boundaries, stable outbox event names, deferred API governance, and the implementation checklist.
 
 ## Installation
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-ERP is an optional Laraplate domain module for accounting, tax, sales, purchasing, inventory, banking, returns, e-invoicing, and operational reporting. Core supplies shared framework capabilities; ERP must not require MES, AI, CMS, or another optional vertical module.
+ERP is an optional Laraplate domain module for accounting, tax, sales, purchasing, inventory, banking, returns, e-invoicing, and operational reporting. Core supplies shared framework capabilities and CRM the legal identity of every party, so ERP requires both; it must not require MES, AI, CMS, or another optional vertical module.
 
 The reconciled implementation baseline is maintained in [`STATUS.md`](STATUS.md). At Point 0, approved mandatory ERP work that does not require external `/api/v1` exposure is complete; external-source importers are tracked separately.
 
