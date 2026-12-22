@@ -31,7 +31,7 @@
 
 ## Description
 
-The **ERP** module provides Laraplate’s **accounting and operations** domain: multi-company, chart of accounts, journal entries, fiscal calendar, tax codes, commercial scaffolding (customers, quotations, projects), and related Filament admin resources. The module is **optional** and can be enabled or disabled via `modules_statuses.json` like other Laraplate modules.
+The **ERP** module provides Laraplate’s **accounting and operations** domain: multi-company, chart of accounts, journal entries, fiscal calendar, tax codes, commercial scaffolding (customers, quotations, projects), and related Filament admin resources. The module is **optional** and can be enabled or disabled like other Laraplate modules, with `php artisan module:enable ERP`, `php artisan module:disable ERP` or the backoffice. Once the `modules` table exists it holds the status, and `modules_statuses.json` is read only when the table cannot be.
 
 The package evolves with product requirements; treat public APIs as unstable until a stable release is declared.
 
@@ -51,7 +51,7 @@ The module is the Composer package `getlaraplate/laraerp`. It requires `getlarap
 php artisan laraplate:install --modules=erp
 ```
 
-The command runs `composer require getlaraplate/laraerp` after a yes (without interaction, naming the module is the consent), enables the module and the modules it requires in `modules_statuses.json`, and runs the migrations after a yes or under `--migrate`. When you require the package yourself, `php artisan laraplate:install` preselects it in its module prompt; without interaction, name it in `--modules`. The ERP requires the CRM because the legal identity of every party lives on the CRM counterparty, so the command enables CRM and Core with it. The module is loaded only while `modules_statuses.json`, or the `modules` table once it exists, lists `ERP` as enabled.
+The command runs `composer require getlaraplate/laraerp` after a yes (without interaction, naming the module is the consent), enables the module and the modules it requires in `modules_statuses.json` and, once it exists, in the `modules` table, and runs the migrations after a yes or under `--migrate`. When you require the package yourself, `php artisan laraplate:install` preselects it in its module prompt; without interaction, name it in `--modules`. The ERP requires the CRM because the legal identity of every party lives on the CRM counterparty, so the command enables CRM and Core with it. The module is loaded only while `modules_statuses.json`, or the `modules` table once it exists, lists `ERP` as enabled.
 
 Before the first `composer require`, read Core's installation guide, `docs/INSTALLING_LARAPLATE.md` in `getlaraplate/laracore`: the two Composer plugins to allow or deny, the global helper functions, and the configuration the command leaves to the application.
 
