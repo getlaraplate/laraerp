@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\GoodsReceipt;
-use Modules\ERP\Models\GoodsReceiptLine;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Inventory\DeliveryNoteInventoryService;
-use Modules\ERP\Services\Inventory\GoodsReceiptInventoryService;
-use Modules\ERP\Services\Inventory\StockMovementService;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\GoodsReceipt;
+use Laraplate\ERP\Models\GoodsReceiptLine;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Inventory\DeliveryNoteInventoryService;
+use Laraplate\ERP\Services\Inventory\GoodsReceiptInventoryService;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
 
 uses(RefreshDatabase::class);
 

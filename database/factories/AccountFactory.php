@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
 
 /**
  * @extends Factory<Account>

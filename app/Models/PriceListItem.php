@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Contracts\IValidatableModel;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Concerns\HasValidity;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Contracts\IValidatableModel;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Concerns\HasValidity;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

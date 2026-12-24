@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Models\PaymentAllocation;
-use Modules\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Models\PaymentAllocation;
+use Laraplate\ERP\Models\PaymentScheduleLine;
 
 it('defines payment and schedule line relationships', function (): void {
     $allocation = new PaymentAllocation;

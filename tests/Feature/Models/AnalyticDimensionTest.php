@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\AnalyticDimension;
-use Modules\ERP\Models\AnalyticDimensionValue;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\JournalEntry;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\AnalyticDimension;
+use Laraplate\ERP\Models\AnalyticDimensionValue;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\JournalEntry;
 
 uses(RefreshDatabase::class);
 

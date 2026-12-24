@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Contracts\RestrictsCrudWrites;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\JournalEntryLine;
-use Modules\ERP\Models\StockCostLayer;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Models\StockReservation;
-use Modules\ERP\Models\VatRegisterEntry;
+use Laraplate\Core\Contracts\RestrictsCrudWrites;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\JournalEntryLine;
+use Laraplate\ERP\Models\StockCostLayer;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Models\StockReservation;
+use Laraplate\ERP\Models\VatRegisterEntry;
 use Symfony\Component\HttpFoundation\Response;
 
 uses(RefreshDatabase::class);

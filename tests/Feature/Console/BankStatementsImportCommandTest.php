@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\Company;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\Company;
 
 uses(RefreshDatabase::class);
 

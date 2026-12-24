@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Database\Factories\PurchaseOrderLineFactory;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Database\Factories\PurchaseOrderLineFactory;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 
 /**

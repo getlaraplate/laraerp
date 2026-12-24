@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\VatRegisterType;
-use Modules\ERP\Casts\VatSettlementStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\VatRegisterEntry;
-use Modules\ERP\Models\VatSettlement;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Casts\VatRegisterType;
+use Laraplate\ERP\Casts\VatSettlementStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\VatRegisterEntry;
+use Laraplate\ERP\Models\VatSettlement;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\Decimal;
 
 final class VatSettlementService
 {

@@ -3,18 +3,18 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Exceptions\JournalAlreadyReversedException;
-use Modules\ERP\Exceptions\PostedJournalImmutableException;
-use Modules\ERP\Exceptions\PostingToClosedFiscalPeriodException;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
-use Modules\ERP\Services\Accounting\JournalPostingService;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Exceptions\JournalAlreadyReversedException;
+use Laraplate\ERP\Exceptions\PostedJournalImmutableException;
+use Laraplate\ERP\Exceptions\PostingToClosedFiscalPeriodException;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Services\Accounting\JournalPostingService;
 
 uses(RefreshDatabase::class);
 

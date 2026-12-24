@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Exceptions\UnsupportedCurrencyConversionException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Currency\NoopCurrencyConverter;
+use Laraplate\ERP\Exceptions\UnsupportedCurrencyConversionException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Currency\NoopCurrencyConverter;
 
 it('returns identity rate and amount when source and target currency match', function (): void {
     $converter = new NoopCurrencyConverter();

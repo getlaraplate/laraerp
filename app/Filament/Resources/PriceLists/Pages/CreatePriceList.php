@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PriceLists\Pages;
+namespace Laraplate\ERP\Filament\Resources\PriceLists\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\PriceLists\PriceListResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\PriceLists\PriceListResource;
 use Override;
 
 final class CreatePriceList extends CreateRecord

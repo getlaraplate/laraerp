@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Tests\Support\HttpContext;
+use Laraplate\ERP\Filament\Resources\Companies\Pages\EditCompany;
+use Laraplate\ERP\Filament\Resources\Parties\Pages\ListParties;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
 use Livewire\Livewire;
-use Modules\Core\Models\Role;
-use Modules\Core\Tests\Support\HttpContext;
-use Modules\ERP\Filament\Resources\Companies\Pages\EditCompany;
-use Modules\ERP\Filament\Resources\Parties\Pages\ListParties;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 

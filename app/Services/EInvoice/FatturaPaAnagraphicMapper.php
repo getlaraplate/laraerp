@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\EInvoice;
+namespace Laraplate\ERP\Services\EInvoice;
 
-use Modules\ERP\Data\EInvoice\EInvoicePayload;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\Party;
+use Laraplate\ERP\Data\EInvoice\EInvoicePayload;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\Party;
 
 final readonly class FatturaPaAnagraphicMapper
 {

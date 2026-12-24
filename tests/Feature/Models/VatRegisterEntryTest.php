@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Models\VatRegisterEntry;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Models\VatRegisterEntry;
 
 it('defines invoice fiscal year and tax code relationships', function (): void {
     $entry = new VatRegisterEntry;

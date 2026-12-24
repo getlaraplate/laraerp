@@ -6,9 +6,9 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Modules\Core\Helpers\MigrateUtils;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Helpers\ERPMigrateUtils;
+use Laraplate\Core\Helpers\MigrateUtils;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Helpers\ERPMigrateUtils;
 
 return new class extends Migration
 {

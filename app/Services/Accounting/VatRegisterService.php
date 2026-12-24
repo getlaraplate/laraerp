@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\QueryException;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\VatRegisterType;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\VatProtocolSequence;
-use Modules\ERP\Models\VatRegisterEntry;
-use Modules\ERP\Services\Taxation\TaxLineCalculator;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\VatRegisterType;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\VatProtocolSequence;
+use Laraplate\ERP\Models\VatRegisterEntry;
+use Laraplate\ERP\Services\Taxation\TaxLineCalculator;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\Decimal;
 use RuntimeException;
 
 final class VatRegisterService

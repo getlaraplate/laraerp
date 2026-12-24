@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Banking\BankStatementImportService;
-use Modules\ERP\Services\Banking\Camt053Parser;
-use Modules\ERP\Services\Banking\Mt940Parser;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Banking\BankStatementImportService;
+use Laraplate\ERP\Services\Banking\Camt053Parser;
+use Laraplate\ERP\Services\Banking\Mt940Parser;
 
 uses(RefreshDatabase::class);
 

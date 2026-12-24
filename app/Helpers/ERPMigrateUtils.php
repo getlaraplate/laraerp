@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Helpers;
+namespace Laraplate\ERP\Helpers;
 
 use Illuminate\Database\Connection;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Schema\Blueprint;
 use InvalidArgumentException;
-use Modules\Core\Support\Db2Drivers;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Support\Db2Drivers;
+use Laraplate\ERP\Enums\ERPTables;
 
 /**
  * Schema helpers specific to the Business / ERP domain.
  *
- * Sibling to {@see \Modules\Core\Helpers\MigrateUtils}; lives in the Business
+ * Sibling to {@see \Laraplate\Core\Helpers\MigrateUtils}; lives in the Business
  * module so the Core stays unaware of accounting/multi-currency primitives.
  */
 final class ERPMigrateUtils

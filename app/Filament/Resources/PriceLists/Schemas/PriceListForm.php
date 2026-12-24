@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PriceLists\Schemas;
+namespace Laraplate\ERP\Filament\Resources\PriceLists\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
+use Laraplate\Core\Filament\Utils\HasForm;
 
 final class PriceListForm
 {

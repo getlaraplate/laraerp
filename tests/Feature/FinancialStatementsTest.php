@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Filament\Pages\BalanceSheetPage;
-use Modules\ERP\Filament\Pages\IncomeStatementPage;
-use Modules\ERP\Filament\Pages\TrialBalancePage;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\JournalEntryLine;
-use Modules\ERP\Services\Reporting\BalanceSheetService;
-use Modules\ERP\Services\Reporting\FinancialReportCsvExporter;
-use Modules\ERP\Services\Reporting\IncomeStatementService;
-use Modules\ERP\Services\Reporting\TrialBalanceService;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Filament\Pages\BalanceSheetPage;
+use Laraplate\ERP\Filament\Pages\IncomeStatementPage;
+use Laraplate\ERP\Filament\Pages\TrialBalancePage;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\JournalEntryLine;
+use Laraplate\ERP\Services\Reporting\BalanceSheetService;
+use Laraplate\ERP\Services\Reporting\FinancialReportCsvExporter;
+use Laraplate\ERP\Services\Reporting\IncomeStatementService;
+use Laraplate\ERP\Services\Reporting\TrialBalanceService;
 
 uses(RefreshDatabase::class);
 

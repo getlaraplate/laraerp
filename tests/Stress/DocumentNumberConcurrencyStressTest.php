@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Tests\Support\DocumentNumberConcurrencyHarness;
+use Laraplate\ERP\Tests\Support\DocumentNumberConcurrencyHarness;
 
 require_once dirname(__DIR__) . '/Support/DocumentNumberConcurrencyHarness.php';
 

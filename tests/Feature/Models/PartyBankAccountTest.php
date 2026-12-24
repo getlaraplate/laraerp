@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Modules\CRM\Models\Counterparty;
-use Modules\CRM\Models\CounterpartyBankAccount;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PartyBankAccount;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\CRM\Models\CounterpartyBankAccount;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PartyBankAccount;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 

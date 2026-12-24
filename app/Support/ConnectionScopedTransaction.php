@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Support;
+namespace Laraplate\ERP\Support;
 
 use Closure;
 use Illuminate\Database\ConnectionInterface;

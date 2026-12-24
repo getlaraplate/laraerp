@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\FiscalPeriods\Actions;
+namespace Laraplate\ERP\Filament\Resources\FiscalPeriods\Actions;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Services\Accounting\FiscalPeriodCloser;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Services\Accounting\FiscalPeriodCloser;
 
 final class FiscalPeriodActions
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
-use Modules\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\DocumentSequence;
 
 /**
  * Renders a sequence counter using optional {@see DocumentSequence::$format_pattern} tokens.

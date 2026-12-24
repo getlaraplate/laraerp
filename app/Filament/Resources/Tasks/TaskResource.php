@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Tasks;
+namespace Laraplate\ERP\Filament\Resources\Tasks;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Tasks\Pages\CreateTask;
-use Modules\ERP\Filament\Resources\Tasks\Pages\EditTask;
-use Modules\ERP\Filament\Resources\Tasks\Pages\ListTasks;
-use Modules\ERP\Filament\Resources\Tasks\Schemas\TaskForm;
-use Modules\ERP\Filament\Resources\Tasks\Tables\TasksTable;
-use Modules\ERP\Models\Task;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Tasks\Pages\CreateTask;
+use Laraplate\ERP\Filament\Resources\Tasks\Pages\EditTask;
+use Laraplate\ERP\Filament\Resources\Tasks\Pages\ListTasks;
+use Laraplate\ERP\Filament\Resources\Tasks\Schemas\TaskForm;
+use Laraplate\ERP\Filament\Resources\Tasks\Tables\TasksTable;
+use Laraplate\ERP\Models\Task;
 use Override;
 use UnitEnum;
 

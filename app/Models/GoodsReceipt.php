@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Observers\GoodsReceiptObserver;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Observers\GoodsReceiptObserver;
 use Override;
 
 /**

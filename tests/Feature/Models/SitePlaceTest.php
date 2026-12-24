@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Place;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Site;
+use Laraplate\Core\Models\Place;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Site;
 
 uses(RefreshDatabase::class);
 

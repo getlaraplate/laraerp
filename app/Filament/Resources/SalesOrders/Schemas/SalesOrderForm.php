@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SalesOrders\Schemas;
+namespace Laraplate\ERP\Filament\Resources\SalesOrders\Schemas;
 
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -13,18 +13,18 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Project;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Services\Pricing\PriceResolverService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Project;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Services\Pricing\PriceResolverService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ErpConnectionContext;
 
 final class SalesOrderForm
 {

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IValidatableModel;
-use Modules\Core\Models\Concerns\HasValidity;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Contracts\IValidatableModel;
+use Laraplate\Core\Models\Concerns\HasValidity;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

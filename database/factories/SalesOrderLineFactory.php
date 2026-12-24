@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
 
 /**
  * @extends Factory<SalesOrderLine>

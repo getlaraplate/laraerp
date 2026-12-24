@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRequests\Pages;
+namespace Laraplate\ERP\Filament\Resources\PaymentRequests\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\PaymentRequestStatus;
-use Modules\ERP\Filament\Resources\PaymentRequests\PaymentRequestResource;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Services\Payments\PaymentRequestService;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\PaymentRequestStatus;
+use Laraplate\ERP\Filament\Resources\PaymentRequests\PaymentRequestResource;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Services\Payments\PaymentRequestService;
 use Override;
 
 final class EditPaymentRequest extends EditRecord

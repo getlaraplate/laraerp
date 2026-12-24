@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CRM\Enums\CRMTables;
-use Modules\ERP\Casts\EInvoiceSubmissionStatus;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\EInvoiceSubmission;
-use Modules\ERP\Models\Invoice;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\ERP\Casts\EInvoiceSubmissionStatus;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\EInvoiceSubmission;
+use Laraplate\ERP\Models\Invoice;
 
 uses(RefreshDatabase::class);
 

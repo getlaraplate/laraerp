@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Models\Activity;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\PriceList;
-use Modules\ERP\Models\PriceListItem;
+use Laraplate\ERP\Models\Activity;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\PriceList;
+use Laraplate\ERP\Models\PriceListItem;
 
 it('defines item, taxonomy and price list relationships', function (): void {
     $item = new PriceListItem;

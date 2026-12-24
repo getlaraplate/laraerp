@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries\Schemas;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Illuminate\Database\Query\Builder;
-use Modules\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalPeriod;
 
 final class JournalEntryHeaderFields
 {

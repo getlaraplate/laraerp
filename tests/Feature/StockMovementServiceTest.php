@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\StockCostLayer;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Inventory\StockMovementService;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\StockCostLayer;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
 
 uses(RefreshDatabase::class);
 

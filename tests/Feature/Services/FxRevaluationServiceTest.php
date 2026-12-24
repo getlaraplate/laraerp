@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Contracts\CurrencyConverter;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\ExchangeRate;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PaymentScheduleLine;
-use Modules\ERP\Services\Currency\DatabaseCurrencyConverter;
-use Modules\ERP\Services\Currency\FxRevaluationService;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Contracts\CurrencyConverter;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\ExchangeRate;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Services\Currency\DatabaseCurrencyConverter;
+use Laraplate\ERP\Services\Currency\FxRevaluationService;
 
 uses(RefreshDatabase::class);
 

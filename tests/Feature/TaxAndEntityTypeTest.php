@@ -3,17 +3,17 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\TaxKind;
-use Modules\ERP\Exceptions\TaxCodeImmutableAttributeException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Services\Taxation\TaxCodeSupersessionService;
-use Modules\ERP\Services\Taxation\TaxLineCalculator;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\TaxKind;
+use Laraplate\ERP\Exceptions\TaxCodeImmutableAttributeException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Services\Taxation\TaxCodeSupersessionService;
+use Laraplate\ERP\Services\Taxation\TaxLineCalculator;
 
 uses(RefreshDatabase::class);
 

@@ -45,5 +45,5 @@ function pathToErpFilamentClass(string $file_path): string
     $relative_path = str_replace(base_path('Modules/ERP/app/'), '', $file_path);
     $relative_path = str_replace(['/', '.php'], ['\\', ''], $relative_path);
 
-    return 'Modules\\ERP\\' . $relative_path;
+    return 'Laraplate\\ERP\\' . $relative_path;
 }

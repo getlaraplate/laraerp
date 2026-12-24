@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
-use Modules\ERP\Helpers\ERPMigrateUtils;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\ERP\Helpers\ERPMigrateUtils;
 
 /**
  * @return list<string>

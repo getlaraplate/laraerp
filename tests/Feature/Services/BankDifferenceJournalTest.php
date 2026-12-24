@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\BankStatementLineStatus;
-use Modules\ERP\Casts\PaymentDirection;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Services\Banking\BankReconciliationService;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\BankStatementLineStatus;
+use Laraplate\ERP\Casts\PaymentDirection;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Services\Banking\BankReconciliationService;
 
 uses(RefreshDatabase::class);
 

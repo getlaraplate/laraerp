@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Listeners;
+namespace Laraplate\ERP\Listeners;
 
 use Illuminate\Support\Facades\Log;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Events\SalesOrderCancelled;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Services\SalesOrders\SalesOrderEvasionService;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Events\SalesOrderCancelled;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Services\SalesOrders\SalesOrderEvasionService;
 use Throwable;
 
 /**

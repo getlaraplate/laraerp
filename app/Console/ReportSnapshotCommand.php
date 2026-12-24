@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Services\Reporting\BalanceSheetService;
-use Modules\ERP\Services\Reporting\FinancialReportCsvExporter;
-use Modules\ERP\Services\Reporting\IncomeStatementService;
-use Modules\ERP\Services\Reporting\ReportSnapshotService;
-use Modules\ERP\Services\Reporting\TrialBalanceService;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Services\Reporting\BalanceSheetService;
+use Laraplate\ERP\Services\Reporting\FinancialReportCsvExporter;
+use Laraplate\ERP\Services\Reporting\IncomeStatementService;
+use Laraplate\ERP\Services\Reporting\ReportSnapshotService;
+use Laraplate\ERP\Services\Reporting\TrialBalanceService;
 use Override;
 use Symfony\Component\Console\Command\Command as BaseCommand;
 
@@ -26,7 +26,7 @@ final class ReportSnapshotCommand extends Command
         {--dry-run : Generate report but do not archive}';
 
     #[Override]
-    protected $description = 'Archive immutable ERP report snapshots with CSV and PDF content <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Archive immutable ERP report snapshots with CSV and PDF content <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(
         private readonly TrialBalanceService $trial_balance_service,

@@ -5,17 +5,17 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\VatRegisterType;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Models\VatProtocolSequence;
-use Modules\ERP\Models\VatRegisterEntry;
-use Modules\ERP\Services\Accounting\VatRegisterService;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\VatRegisterType;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Models\VatProtocolSequence;
+use Laraplate\ERP\Models\VatRegisterEntry;
+use Laraplate\ERP\Services\Accounting\VatRegisterService;
 
 uses(RefreshDatabase::class);
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Support;
+namespace Laraplate\ERP\Filament\Support;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\ERP\Models\Item;
+use Laraplate\ERP\Models\Item;
 
 /**
  * Server-searched, bounded options for items selects: nothing is preloaded, the picker asks for a page

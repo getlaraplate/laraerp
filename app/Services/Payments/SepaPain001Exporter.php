@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
 use DOMDocument;
 use DOMElement;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\PaymentRunLineStatus;
-use Modules\ERP\Casts\PaymentRunStatus;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\PaymentRun;
-use Modules\ERP\Models\PaymentRunLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\PaymentRunLineStatus;
+use Laraplate\ERP\Casts\PaymentRunStatus;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\PaymentRun;
+use Laraplate\ERP\Models\PaymentRunLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final class SepaPain001Exporter
 {

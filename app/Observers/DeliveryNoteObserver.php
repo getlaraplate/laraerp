@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Observers;
+namespace Laraplate\ERP\Observers;
 
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Services\Inventory\DeliveryNoteInventoryService;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Services\Inventory\DeliveryNoteInventoryService;
 
 final readonly class DeliveryNoteObserver
 {

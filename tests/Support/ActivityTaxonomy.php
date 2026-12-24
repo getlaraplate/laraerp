@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Support;
+namespace Laraplate\ERP\Tests\Support;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
-use Modules\Core\Models\Translations\TaxonomyTranslation;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Models\Activity;
-use Modules\ERP\Models\Entity;
-use Modules\ERP\Models\Pivot\Presettable;
+use Laraplate\Core\Models\Translations\TaxonomyTranslation;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Models\Activity;
+use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\Pivot\Presettable;
 
 /**
  * Builds a minimal activity taxonomy row for ERP feature tests.

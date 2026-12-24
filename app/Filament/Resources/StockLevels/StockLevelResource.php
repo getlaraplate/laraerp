@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\StockLevels;
+namespace Laraplate\ERP\Filament\Resources\StockLevels;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\StockLevels\Pages\CreateStockLevel;
-use Modules\ERP\Filament\Resources\StockLevels\Pages\EditStockLevel;
-use Modules\ERP\Filament\Resources\StockLevels\Pages\ListStockLevels;
-use Modules\ERP\Filament\Resources\StockLevels\Schemas\StockLevelForm;
-use Modules\ERP\Filament\Resources\StockLevels\Tables\StockLevelsTable;
-use Modules\ERP\Models\StockLevel;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\StockLevels\Pages\CreateStockLevel;
+use Laraplate\ERP\Filament\Resources\StockLevels\Pages\EditStockLevel;
+use Laraplate\ERP\Filament\Resources\StockLevels\Pages\ListStockLevels;
+use Laraplate\ERP\Filament\Resources\StockLevels\Schemas\StockLevelForm;
+use Laraplate\ERP\Filament\Resources\StockLevels\Tables\StockLevelsTable;
+use Laraplate\ERP\Models\StockLevel;
 use Override;
 use UnitEnum;
 

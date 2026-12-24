@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Banking;
+namespace Laraplate\ERP\Services\Banking;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 use Throwable;
 
 final readonly class BankStatementBatchImportService

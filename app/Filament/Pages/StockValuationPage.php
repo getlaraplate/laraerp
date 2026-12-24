@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Pages;
+namespace Laraplate\ERP\Filament\Pages;
 
 use BackedEnum;
 use Filament\Forms\Components\Select;
@@ -10,11 +10,11 @@ use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasPageForm;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Reporting\OperationalReportCsvExporter;
-use Modules\ERP\Services\Reporting\StockValuationService;
+use Laraplate\Core\Filament\Utils\HasPageForm;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Reporting\OperationalReportCsvExporter;
+use Laraplate\ERP\Services\Reporting\StockValuationService;
 use Override;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\GoodsReceipts;
+namespace Laraplate\ERP\Filament\Resources\GoodsReceipts;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\GoodsReceipts\Pages\CreateGoodsReceipt;
-use Modules\ERP\Filament\Resources\GoodsReceipts\Pages\EditGoodsReceipt;
-use Modules\ERP\Filament\Resources\GoodsReceipts\Pages\ListGoodsReceipts;
-use Modules\ERP\Filament\Resources\GoodsReceipts\Schemas\GoodsReceiptForm;
-use Modules\ERP\Filament\Resources\GoodsReceipts\Tables\GoodsReceiptsTable;
-use Modules\ERP\Models\GoodsReceipt;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\GoodsReceipts\Pages\CreateGoodsReceipt;
+use Laraplate\ERP\Filament\Resources\GoodsReceipts\Pages\EditGoodsReceipt;
+use Laraplate\ERP\Filament\Resources\GoodsReceipts\Pages\ListGoodsReceipts;
+use Laraplate\ERP\Filament\Resources\GoodsReceipts\Schemas\GoodsReceiptForm;
+use Laraplate\ERP\Filament\Resources\GoodsReceipts\Tables\GoodsReceiptsTable;
+use Laraplate\ERP\Models\GoodsReceipt;
 use Override;
 use UnitEnum;
 

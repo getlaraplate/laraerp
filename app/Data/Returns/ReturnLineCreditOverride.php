@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Data\Returns;
+namespace Laraplate\ERP\Data\Returns;
 
 final readonly class ReturnLineCreditOverride
 {

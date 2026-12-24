@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\VatSettlementStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\VatSettlement;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Casts\VatSettlementStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\VatSettlement;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Throwable;
 
 final readonly class VatSettlementBatchService

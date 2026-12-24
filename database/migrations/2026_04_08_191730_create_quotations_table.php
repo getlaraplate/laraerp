@@ -5,11 +5,11 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\Core\Helpers\MigrateUtils;
-use Modules\CRM\Enums\CRMTables;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Helpers\ERPMigrateUtils;
+use Laraplate\Core\Helpers\MigrateUtils;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Helpers\ERPMigrateUtils;
 
 return new class extends Migration
 {

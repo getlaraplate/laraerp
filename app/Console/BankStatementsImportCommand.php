@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
 use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
 use JsonException;
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Services\Banking\BankStatementBatchImportService;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Services\Banking\BankStatementBatchImportService;
 use Override;
 use SplFileInfo;
 use Symfony\Component\Console\Command\Command as BaseCommand;
@@ -27,7 +27,7 @@ final class BankStatementsImportCommand extends Command
         {--output=table : Output format: table or json}';
 
     #[Override]
-    protected $description = 'Import bank statement files in controlled idempotent batches <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Import bank statement files in controlled idempotent batches <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(private readonly BankStatementBatchImportService $batch_import)
     {

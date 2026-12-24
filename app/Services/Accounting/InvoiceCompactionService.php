@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Compacts or expands invoice lines based on their delivery note line pivot linkage.

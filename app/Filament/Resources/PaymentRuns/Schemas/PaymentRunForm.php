@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRuns\Schemas;
+namespace Laraplate\ERP\Filament\Resources\PaymentRuns\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
@@ -10,13 +10,13 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\PaymentScheduleLine;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\PaymentScheduleLine;
 
 final class PaymentRunForm
 {

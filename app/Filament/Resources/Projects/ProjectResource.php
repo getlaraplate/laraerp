@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Projects;
+namespace Laraplate\ERP\Filament\Resources\Projects;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -12,13 +12,13 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Projects\Pages\CreateProject;
-use Modules\ERP\Filament\Resources\Projects\Pages\EditProject;
-use Modules\ERP\Filament\Resources\Projects\Pages\ListProjects;
-use Modules\ERP\Filament\Resources\Projects\Schemas\ProjectForm;
-use Modules\ERP\Filament\Resources\Projects\Tables\ProjectsTable;
-use Modules\ERP\Models\Project;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Projects\Pages\CreateProject;
+use Laraplate\ERP\Filament\Resources\Projects\Pages\EditProject;
+use Laraplate\ERP\Filament\Resources\Projects\Pages\ListProjects;
+use Laraplate\ERP\Filament\Resources\Projects\Schemas\ProjectForm;
+use Laraplate\ERP\Filament\Resources\Projects\Tables\ProjectsTable;
+use Laraplate\ERP\Models\Project;
 use Override;
 use UnitEnum;
 

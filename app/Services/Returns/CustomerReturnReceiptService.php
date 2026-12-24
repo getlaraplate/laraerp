@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Returns;
+namespace Laraplate\ERP\Services\Returns;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Models\ReturnOrderLine;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Models\ReturnOrderLine;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class CustomerReturnReceiptService
 {

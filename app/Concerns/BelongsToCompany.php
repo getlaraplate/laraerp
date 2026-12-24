@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Concerns;
+namespace Laraplate\ERP\Concerns;
 
-use function Modules\ERP\Helpers\current_company_id;
+use function Laraplate\ERP\Helpers\current_company_id;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
 
 /**
  * Marks a model as company-scoped (multi-tenant).

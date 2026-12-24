@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankStatements;
+namespace Laraplate\ERP\Filament\Resources\BankStatements;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\BankStatements\Pages\CreateBankStatement;
-use Modules\ERP\Filament\Resources\BankStatements\Pages\EditBankStatement;
-use Modules\ERP\Filament\Resources\BankStatements\Pages\ListBankStatements;
-use Modules\ERP\Filament\Resources\BankStatements\Schemas\BankStatementForm;
-use Modules\ERP\Filament\Resources\BankStatements\Tables\BankStatementsTable;
-use Modules\ERP\Models\BankStatement;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\BankStatements\Pages\CreateBankStatement;
+use Laraplate\ERP\Filament\Resources\BankStatements\Pages\EditBankStatement;
+use Laraplate\ERP\Filament\Resources\BankStatements\Pages\ListBankStatements;
+use Laraplate\ERP\Filament\Resources\BankStatements\Schemas\BankStatementForm;
+use Laraplate\ERP\Filament\Resources\BankStatements\Tables\BankStatementsTable;
+use Laraplate\ERP\Models\BankStatement;
 use Override;
 use UnitEnum;
 

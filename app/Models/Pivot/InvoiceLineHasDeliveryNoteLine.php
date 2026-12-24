@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models\Pivot;
+namespace Laraplate\ERP\Models\Pivot;
 
-use Modules\Core\Overrides\Pivot;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Overrides\Pivot;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
 /**

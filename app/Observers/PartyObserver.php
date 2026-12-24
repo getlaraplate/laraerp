@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Observers;
+namespace Laraplate\ERP\Observers;
 
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
 
 /**
  * Keeps the customer and supplier aggregate columns of the {@see Counterparty} in line with its

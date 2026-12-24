@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Projects\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Projects\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -10,10 +10,10 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\ProjectStatus;
-use Modules\ERP\Filament\Support\PartySelect;
-use Modules\ERP\Models\Quotation;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\ProjectStatus;
+use Laraplate\ERP\Filament\Support\PartySelect;
+use Laraplate\ERP\Models\Quotation;
 
 final class ProjectForm
 {

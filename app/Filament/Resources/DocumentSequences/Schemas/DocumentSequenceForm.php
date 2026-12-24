@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DocumentSequences\Schemas;
+namespace Laraplate\ERP\Filament\Resources\DocumentSequences\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\DocumentType;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\DocumentType;
 
 final class DocumentSequenceForm
 {

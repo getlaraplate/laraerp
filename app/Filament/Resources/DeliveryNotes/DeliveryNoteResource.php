@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DeliveryNotes;
+namespace Laraplate\ERP\Filament\Resources\DeliveryNotes;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\DeliveryNotes\Pages\CreateDeliveryNote;
-use Modules\ERP\Filament\Resources\DeliveryNotes\Pages\EditDeliveryNote;
-use Modules\ERP\Filament\Resources\DeliveryNotes\Pages\ListDeliveryNotes;
-use Modules\ERP\Filament\Resources\DeliveryNotes\Schemas\DeliveryNoteForm;
-use Modules\ERP\Filament\Resources\DeliveryNotes\Tables\DeliveryNotesTable;
-use Modules\ERP\Models\DeliveryNote;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\DeliveryNotes\Pages\CreateDeliveryNote;
+use Laraplate\ERP\Filament\Resources\DeliveryNotes\Pages\EditDeliveryNote;
+use Laraplate\ERP\Filament\Resources\DeliveryNotes\Pages\ListDeliveryNotes;
+use Laraplate\ERP\Filament\Resources\DeliveryNotes\Schemas\DeliveryNoteForm;
+use Laraplate\ERP\Filament\Resources\DeliveryNotes\Tables\DeliveryNotesTable;
+use Laraplate\ERP\Models\DeliveryNote;
 use Override;
 use UnitEnum;
 

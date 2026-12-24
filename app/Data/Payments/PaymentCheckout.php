@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Data\Payments;
+namespace Laraplate\ERP\Data\Payments;
 
 final readonly class PaymentCheckout
 {

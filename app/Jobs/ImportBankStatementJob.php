@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Jobs;
+namespace Laraplate\ERP\Jobs;
 
 use Filament\Notifications\Notification;
 use Illuminate\Bus\Queueable;
@@ -11,12 +11,12 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Storage;
-use Modules\Core\Models\User;
-use Modules\ERP\Exceptions\BankStatementAlreadyImportedException;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
-use Modules\ERP\Services\Banking\BankStatementCsvImporter;
-use Modules\ERP\Services\Banking\BankStatementImportService;
+use Laraplate\Core\Models\User;
+use Laraplate\ERP\Exceptions\BankStatementAlreadyImportedException;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\ERP\Services\Banking\BankStatementCsvImporter;
+use Laraplate\ERP\Services\Banking\BankStatementImportService;
 use Throwable;
 
 /**

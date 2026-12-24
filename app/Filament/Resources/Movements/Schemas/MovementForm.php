@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Movements\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Movements\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
@@ -11,10 +11,10 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Models\Account;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Models\Account;
 
 final class MovementForm
 {

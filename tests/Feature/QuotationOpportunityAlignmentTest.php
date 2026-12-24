@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\CRM\Casts\OpportunityStatus;
-use Modules\CRM\Models\Counterparty;
-use Modules\CRM\Models\Opportunity;
-use Modules\CRM\Tests\Support\OpportunityStageTaxonomy;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\SalesOrder;
+use Laraplate\CRM\Casts\OpportunityStatus;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\CRM\Models\Opportunity;
+use Laraplate\CRM\Tests\Support\OpportunityStageTaxonomy;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\SalesOrder;
 
 uses(RefreshDatabase::class);
 

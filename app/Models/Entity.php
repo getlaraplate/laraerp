@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
-use Modules\Core\Models\Entity as CoreEntity;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Models\Pivot\Presettable;
+use Laraplate\Core\Models\Entity as CoreEntity;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Models\Pivot\Presettable;
 use Override;
 
 final class Entity extends CoreEntity

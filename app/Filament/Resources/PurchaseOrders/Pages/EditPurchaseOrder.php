@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PurchaseOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -10,10 +10,10 @@ use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\PurchaseOrders\PurchaseOrderResource;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\PurchaseOrderResource;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
 use Override;
 
 final class EditPurchaseOrder extends EditRecord

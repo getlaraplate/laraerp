@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IDynamicEntityTypable;
-use Modules\Core\Models\Taxonomy;
-use Modules\ERP\Casts\EntityType;
-use Modules\ERP\Models\Pivot\Presettable;
+use Laraplate\Core\Contracts\IDynamicEntityTypable;
+use Laraplate\Core\Models\Taxonomy;
+use Laraplate\ERP\Casts\EntityType;
+use Laraplate\ERP\Models\Pivot\Presettable;
 use Override;
 
 final class Activity extends Taxonomy

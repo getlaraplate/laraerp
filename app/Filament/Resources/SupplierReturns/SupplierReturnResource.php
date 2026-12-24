@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SupplierReturns;
+namespace Laraplate\ERP\Filament\Resources\SupplierReturns;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\SupplierReturns\Pages\CreateSupplierReturn;
-use Modules\ERP\Filament\Resources\SupplierReturns\Pages\EditSupplierReturn;
-use Modules\ERP\Filament\Resources\SupplierReturns\Pages\ListSupplierReturns;
-use Modules\ERP\Filament\Resources\SupplierReturns\Schemas\SupplierReturnForm;
-use Modules\ERP\Filament\Resources\SupplierReturns\Tables\SupplierReturnsTable;
-use Modules\ERP\Models\SupplierReturn;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\Pages\CreateSupplierReturn;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\Pages\EditSupplierReturn;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\Pages\ListSupplierReturns;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\Schemas\SupplierReturnForm;
+use Laraplate\ERP\Filament\Resources\SupplierReturns\Tables\SupplierReturnsTable;
+use Laraplate\ERP\Models\SupplierReturn;
 use Override;
 use UnitEnum;
 

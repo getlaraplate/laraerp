@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Data;
+namespace Laraplate\ERP\Import\Data;
 
 use Brick\Math\Exception\NumberFormatException;
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
-use Modules\Core\Import\ValueObjects\ExternalRecordIdentity;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Support\Decimal;
+use Laraplate\Core\Import\ValueObjects\ExternalRecordIdentity;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Support\Decimal;
 
 final readonly class ExternalCashMovementInput
 {

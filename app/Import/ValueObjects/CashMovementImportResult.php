@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\ValueObjects;
+namespace Laraplate\ERP\Import\ValueObjects;
 
-use Modules\ERP\Import\Enums\ImportMutation;
+use Laraplate\ERP\Import\Enums\ImportMutation;
 
 final readonly class CashMovementImportResult
 {

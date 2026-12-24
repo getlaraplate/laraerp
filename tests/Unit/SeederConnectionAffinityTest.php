@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Database\Seeders\DevERPDatabaseSeeder;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Database\Seeders\ItalianTaxCodesSeeder;
+use Laraplate\ERP\Database\Seeders\DevERPDatabaseSeeder;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Database\Seeders\ItalianTaxCodesSeeder;
 
 it('derives ERP seeder schema checks and transactions from model owners', function (): void {
     $erp_source = file_get_contents((new ReflectionClass(ERPDatabaseSeeder::class))->getFileName());

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Enums;
+namespace Laraplate\ERP\Enums;
 
 /**
  * Lifecycle of a stock reservation. `Soft` and `Hard` are the live states that hold quantity

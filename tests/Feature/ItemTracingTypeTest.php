@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\TracingType;
-use Modules\ERP\Models\Item;
+use Laraplate\ERP\Casts\TracingType;
+use Laraplate\ERP\Models\Item;
 
 uses(RefreshDatabase::class);
 

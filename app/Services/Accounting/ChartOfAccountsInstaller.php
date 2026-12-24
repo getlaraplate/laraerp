@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use InvalidArgumentException;
-use Modules\ERP\Contracts\ChartOfAccountsProvider;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Contracts\ChartOfAccountsProvider;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Idempotent loader that materialises a {@see ChartOfAccountsProvider} definition set
@@ -69,12 +69,12 @@ final readonly class ChartOfAccountsInstaller
     }
 
     /**
-     * @param  list<array{code: string, name: string, kind: \Modules\ERP\Casts\AccountKind, parent_code: string|null, meta?: array<string, mixed>}>  $definitions
-     * @return list<array{code: string, name: string, kind: \Modules\ERP\Casts\AccountKind, parent_code: string|null, meta?: array<string, mixed>}>
+     * @param  list<array{code: string, name: string, kind: \Laraplate\ERP\Casts\AccountKind, parent_code: string|null, meta?: array<string, mixed>}>  $definitions
+     * @return list<array{code: string, name: string, kind: \Laraplate\ERP\Casts\AccountKind, parent_code: string|null, meta?: array<string, mixed>}>
      */
     private function topologicallySortedDefinitions(array $definitions): array
     {
-        /** @var array<string, array{code: string, name: string, kind: \Modules\ERP\Casts\AccountKind, parent_code: string|null, meta?: array<string, mixed>}> $by_code */
+        /** @var array<string, array{code: string, name: string, kind: \Laraplate\ERP\Casts\AccountKind, parent_code: string|null, meta?: array<string, mixed>}> $by_code */
         $by_code = [];
 
         foreach ($definitions as $row) {

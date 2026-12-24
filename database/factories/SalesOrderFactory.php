@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
 
 /**
  * `reference` stays null: `DocumentNumberAllocator` owns it, and a factory that filled it in

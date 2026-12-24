@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,18 +11,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Query\Builder as QueryBuilder;
-use Modules\Core\Contracts\IActivatableModel;
-use Modules\Core\Contracts\IMountsRelatedAttributes;
-use Modules\Core\Models\Concerns\HasActivation;
-use Modules\Core\Overrides\Model;
-use Modules\CRM\Enums\CRMTables;
-use Modules\CRM\Models\Contact;
-use Modules\CRM\Models\Pivot\Contactable;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Concerns\ProxiesCounterparty;
-use Modules\ERP\Database\Factories\PartyFactory;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Observers\PartyObserver;
+use Laraplate\Core\Contracts\IActivatableModel;
+use Laraplate\Core\Contracts\IMountsRelatedAttributes;
+use Laraplate\Core\Models\Concerns\HasActivation;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\CRM\Models\Contact;
+use Laraplate\CRM\Models\Pivot\Contactable;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Concerns\ProxiesCounterparty;
+use Laraplate\ERP\Database\Factories\PartyFactory;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Observers\PartyObserver;
 use Override;
 
 /**

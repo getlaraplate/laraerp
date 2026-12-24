@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs\Import;
+namespace Laraplate\ERP\Tests\Stubs\Import;
 
 use Illuminate\Database\Eloquent\Model;
 

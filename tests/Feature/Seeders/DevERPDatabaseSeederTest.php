@@ -10,17 +10,17 @@ declare(strict_types=1);
  */
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Database\Seeders\DevERPDatabaseSeeder;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\GoodsReceipt;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\ERP\Database\Seeders\DevERPDatabaseSeeder;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\GoodsReceipt;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\Warehouse;
 
 uses(RefreshDatabase::class);
 
@@ -95,7 +95,7 @@ it('uses stable identifiers a test or a screen can anchor on', function (): void
 it('keeps seeding the taxonomies it seeded before', function (): void {
     seedErpDev($this);
 
-    expect(Modules\ERP\Models\Activity::query()->count())->toBeGreaterThan(0);
+    expect(Laraplate\ERP\Models\Activity::query()->count())->toBeGreaterThan(0);
 });
 
 it('gives the demo parties a counterparty each and does not duplicate them on a second run', function (): void {
@@ -109,5 +109,5 @@ it('gives the demo parties a counterparty each and does not duplicate them on a 
     expect($customer)->toHaveCount(1)
         ->and($customer->first()->counterparty->name)->toBe('Cliente Demo S.p.A.')
         ->and($customer->first()->counterparty->fresh()->is_customer)->toBeTrue()
-        ->and(Modules\CRM\Models\Counterparty::query()->whereIn('tax_id', ['01234567890', '09876543210'])->count())->toBe(2);
+        ->and(Laraplate\CRM\Models\Counterparty::query()->whereIn('tax_id', ['01234567890', '09876543210'])->count())->toBe(2);
 });

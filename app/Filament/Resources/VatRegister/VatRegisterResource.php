@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\VatRegister;
+namespace Laraplate\ERP\Filament\Resources\VatRegister;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,10 +10,10 @@ use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\VatRegister\Pages\ListVatRegisterEntries;
-use Modules\ERP\Filament\Resources\VatRegister\Tables\VatRegisterTable;
-use Modules\ERP\Models\VatRegisterEntry;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\VatRegister\Pages\ListVatRegisterEntries;
+use Laraplate\ERP\Filament\Resources\VatRegister\Tables\VatRegisterTable;
+use Laraplate\ERP\Models\VatRegisterEntry;
 use Override;
 use UnitEnum;
 

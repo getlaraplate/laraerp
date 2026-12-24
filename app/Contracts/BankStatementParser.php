@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Contracts;
+namespace Laraplate\ERP\Contracts;
 
-use Modules\ERP\Services\Banking\BankStatementLineData;
+use Laraplate\ERP\Services\Banking\BankStatementLineData;
 
 interface BankStatementParser
 {

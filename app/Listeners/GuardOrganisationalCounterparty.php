@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Listeners;
+namespace Laraplate\ERP\Listeners;
 
 use Illuminate\Validation\ValidationException;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
 
 /**
  * An organisational counterparty (no VAT number, no tax id, it only groups legal entities) never has a party.

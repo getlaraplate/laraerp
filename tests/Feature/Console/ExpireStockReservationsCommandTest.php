@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use function Modules\ERP\Helpers\with_company;
+use function Laraplate\ERP\Helpers\with_company;
 
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Models\StockReservation;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Models\StockReservation;
 use Symfony\Component\Console\Command\Command;
 
 uses(RefreshDatabase::class);

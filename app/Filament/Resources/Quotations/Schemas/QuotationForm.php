@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Quotations\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Quotations\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
@@ -13,11 +13,11 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Query\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\BillingMode;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Filament\Support\PartySelect;
-use Modules\ERP\Models\PriceListItem;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\BillingMode;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Filament\Support\PartySelect;
+use Laraplate\ERP\Models\PriceListItem;
 
 final class QuotationForm
 {

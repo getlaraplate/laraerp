@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\ERP\Casts\PaymentRunStatus;
-use Modules\ERP\Filament\Resources\PaymentRuns\Actions\PaymentRunActions;
-use Modules\ERP\Filament\Resources\PaymentRuns\PaymentRunResource;
-use Modules\ERP\Models\PaymentRun;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\ERP\Casts\PaymentRunStatus;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Actions\PaymentRunActions;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\PaymentRunResource;
+use Laraplate\ERP\Models\PaymentRun;
 
 uses(RefreshDatabase::class);
 

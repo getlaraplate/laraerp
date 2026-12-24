@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Support;
+namespace Laraplate\ERP\Filament\Support;
 
 use Illuminate\Database\Eloquent\Builder;
 use InvalidArgumentException;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Models\SalesOrderLine;
 
 /**
  * Server-searched, bounded options for order line selects. Lines have no company column of their own,

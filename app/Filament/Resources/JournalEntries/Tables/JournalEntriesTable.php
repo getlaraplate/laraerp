@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries\Tables;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries\Tables;
 
 use Filament\Actions\Action;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
-use Modules\ERP\Models\JournalEntry;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
+use Laraplate\ERP\Models\JournalEntry;
 
 final class JournalEntriesTable
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Casts;
+namespace Laraplate\ERP\Casts;
 
 /**
  * Synthetic cash direction for Tricount-style adapters mapped to journal lines.

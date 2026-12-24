@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\VatRegisterType;
-use Modules\ERP\Casts\VatSettlementStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Models\VatRegisterEntry;
-use Modules\ERP\Models\VatSettlement;
-use Modules\ERP\Services\Accounting\VatRegisterService;
-use Modules\ERP\Services\Accounting\VatSettlementService;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\VatRegisterType;
+use Laraplate\ERP\Casts\VatSettlementStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Models\VatRegisterEntry;
+use Laraplate\ERP\Models\VatSettlement;
+use Laraplate\ERP\Services\Accounting\VatRegisterService;
+use Laraplate\ERP\Services\Accounting\VatSettlementService;
 
 uses(RefreshDatabase::class);
 

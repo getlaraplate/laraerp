@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PriceLists;
+namespace Laraplate\ERP\Filament\Resources\PriceLists;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\PriceLists\Pages\CreatePriceList;
-use Modules\ERP\Filament\Resources\PriceLists\Pages\EditPriceList;
-use Modules\ERP\Filament\Resources\PriceLists\Pages\ListPriceLists;
-use Modules\ERP\Filament\Resources\PriceLists\Schemas\PriceListForm;
-use Modules\ERP\Filament\Resources\PriceLists\Tables\PriceListsTable;
-use Modules\ERP\Models\PriceList;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\PriceLists\Pages\CreatePriceList;
+use Laraplate\ERP\Filament\Resources\PriceLists\Pages\EditPriceList;
+use Laraplate\ERP\Filament\Resources\PriceLists\Pages\ListPriceLists;
+use Laraplate\ERP\Filament\Resources\PriceLists\Schemas\PriceListForm;
+use Laraplate\ERP\Filament\Resources\PriceLists\Tables\PriceListsTable;
+use Laraplate\ERP\Models\PriceList;
 use Override;
 use UnitEnum;
 

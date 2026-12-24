@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\TaxCodes\Schemas;
+namespace Laraplate\ERP\Filament\Resources\TaxCodes\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\KeyValue;
@@ -10,8 +10,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\TaxKind;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\TaxKind;
 
 final class TaxCodeForm
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Casts;
+namespace Laraplate\ERP\Casts;
 
 /**
- * Fiscal classification for rows in {@see \Modules\ERP\Models\TaxCode}.
+ * Fiscal classification for rows in {@see \Laraplate\ERP\Models\TaxCode}.
  */
 enum TaxKind: string
 {

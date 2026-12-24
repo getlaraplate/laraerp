@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PartnerPools;
+namespace Laraplate\ERP\Filament\Resources\PartnerPools;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\PartnerPools\Pages\CreatePartnerPool;
-use Modules\ERP\Filament\Resources\PartnerPools\Pages\EditPartnerPool;
-use Modules\ERP\Filament\Resources\PartnerPools\Pages\ListPartnerPools;
-use Modules\ERP\Filament\Resources\PartnerPools\Schemas\PartnerPoolForm;
-use Modules\ERP\Filament\Resources\PartnerPools\Tables\PartnerPoolsTable;
-use Modules\ERP\Models\PartnerPool;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\PartnerPools\Pages\CreatePartnerPool;
+use Laraplate\ERP\Filament\Resources\PartnerPools\Pages\EditPartnerPool;
+use Laraplate\ERP\Filament\Resources\PartnerPools\Pages\ListPartnerPools;
+use Laraplate\ERP\Filament\Resources\PartnerPools\Schemas\PartnerPoolForm;
+use Laraplate\ERP\Filament\Resources\PartnerPools\Tables\PartnerPoolsTable;
+use Laraplate\ERP\Models\PartnerPool;
 use Override;
 use UnitEnum;
 

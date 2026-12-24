@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SalesOrders;
+namespace Laraplate\ERP\Filament\Resources\SalesOrders;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,13 +13,13 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\SalesOrders\Pages\CreateSalesOrder;
-use Modules\ERP\Filament\Resources\SalesOrders\Pages\EditSalesOrder;
-use Modules\ERP\Filament\Resources\SalesOrders\Pages\ListSalesOrders;
-use Modules\ERP\Filament\Resources\SalesOrders\Schemas\SalesOrderForm;
-use Modules\ERP\Filament\Resources\SalesOrders\Tables\SalesOrdersTable;
-use Modules\ERP\Models\SalesOrder;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Pages\CreateSalesOrder;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Pages\EditSalesOrder;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Pages\ListSalesOrders;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Schemas\SalesOrderForm;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Tables\SalesOrdersTable;
+use Laraplate\ERP\Models\SalesOrder;
 use Override;
 use UnitEnum;
 

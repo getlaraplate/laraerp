@@ -2,32 +2,32 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Authorization;
+namespace Laraplate\ERP\Authorization;
 
-use Modules\Core\Authorization\Contracts\DeclaresPermissions;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Models\PaymentRun;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SupplierReturn;
-use Modules\ERP\Models\Task;
-use Modules\ERP\Models\TaxCode;
+use Laraplate\Core\Authorization\Contracts\DeclaresPermissions;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Models\PaymentRun;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SupplierReturn;
+use Laraplate\ERP\Models\Task;
+use Laraplate\ERP\Models\TaxCode;
 use Override;
 
 /**
  * ERP domain permissions.
  *
- * Most of these back a domain action in {@see \Modules\ERP\Services\DomainActions\ErpDomainActionRegistrar};
- * the rest gate a Filament action only ({@see \Modules\ERP\Policies\ERPModelPolicy}
+ * Most of these back a domain action in {@see \Laraplate\ERP\Services\DomainActions\ErpDomainActionRegistrar};
+ * the rest gate a Filament action only ({@see \Laraplate\ERP\Policies\ERPModelPolicy}
  * checks them either way), which is why the declaration is a list of its own
  * rather than something derived from the action registry.
  *
@@ -36,7 +36,7 @@ use Override;
  * quotation and a sales order move through their own status enum, and a journal
  * entry is posted as a consequence of posting the invoice that produced it,
  * never on its own. Declaring the pair on those models seeded a permission no
- * code could ever consult — {@see \Modules\Core\Services\Crud\DomainActionDispatcher}
+ * code could ever consult — {@see \Laraplate\Core\Services\Crud\DomainActionDispatcher}
  * resolves the handler before authorizing, so an unregistered action is a 404
  * and the permission is never reached.
  */

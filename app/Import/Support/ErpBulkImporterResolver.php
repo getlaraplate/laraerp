@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Support;
+namespace Laraplate\ERP\Import\Support;
 
 use Illuminate\Contracts\Container\Container;
-use Modules\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
-use Modules\Core\Import\Contracts\BulkImporterResolverInterface;
-use Modules\Core\Import\Support\ContainerBulkImporterResolver;
-use Modules\ERP\Import\Contracts\BulkImporterInterface;
+use Laraplate\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
+use Laraplate\Core\Import\Contracts\BulkImporterResolverInterface;
+use Laraplate\Core\Import\Support\ContainerBulkImporterResolver;
+use Laraplate\ERP\Import\Contracts\BulkImporterInterface;
 
 final readonly class ErpBulkImporterResolver implements BulkImporterResolverInterface
 {

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Permission;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\Core\Models\Permission;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
 
 uses(RefreshDatabase::class);
 

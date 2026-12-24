@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Services\OutboxRecorder;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Models\TaxCode;
-use Modules\ERP\Services\Company\ErpCompanySettings;
-use Modules\ERP\Services\Payments\PaymentScheduleGeneratorService;
-use Modules\ERP\Services\Purchasing\ThreeWayMatchService;
-use Modules\ERP\Services\SalesOrders\SalesOrderEvasionService;
-use Modules\ERP\Services\Taxation\TaxLineCalculator;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\Decimal;
+use Laraplate\Core\Services\OutboxRecorder;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Models\TaxCode;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\ERP\Services\Payments\PaymentScheduleGeneratorService;
+use Laraplate\ERP\Services\Purchasing\ThreeWayMatchService;
+use Laraplate\ERP\Services\SalesOrders\SalesOrderEvasionService;
+use Laraplate\ERP\Services\Taxation\TaxLineCalculator;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\Decimal;
 
 final readonly class InvoicePostingService
 {
@@ -369,7 +369,7 @@ final readonly class InvoicePostingService
         }
 
         foreach ($quantities_by_order as $order_id => $line_quantities) {
-            $sales_order = $models->query(\Modules\ERP\Models\SalesOrder::class)->whereKey($order_id)->lockForUpdate()->first();
+            $sales_order = $models->query(\Laraplate\ERP\Models\SalesOrder::class)->whereKey($order_id)->lockForUpdate()->first();
 
             if ($sales_order === null) {
                 continue;

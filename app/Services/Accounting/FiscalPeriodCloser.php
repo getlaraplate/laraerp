@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
-use Modules\ERP\Exceptions\FiscalPeriodAlreadyClosedException;
-use Modules\ERP\Exceptions\FiscalYearAlreadyClosedException;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Exceptions\FiscalPeriodAlreadyClosedException;
+use Laraplate\ERP\Exceptions\FiscalYearAlreadyClosedException;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 /**
  * Closes fiscal periods and whole fiscal years (administrative lock).

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Exceptions;
+namespace Laraplate\ERP\Exceptions;
 
 use RuntimeException;
 
 /**
  * Raised when a cross-currency conversion is requested but no real
- * {@see \Modules\ERP\Contracts\CurrencyConverter} provider is bound.
+ * {@see \Laraplate\ERP\Contracts\CurrencyConverter} provider is bound.
  *
  * The default no-op converter only supports identity (same currency) conversions.
  */
@@ -21,7 +21,7 @@ final class UnsupportedCurrencyConversionException extends RuntimeException
             . 'Bind a real implementation of %s in the service container before requesting non-identity conversions.',
             $from,
             $to,
-            \Modules\ERP\Contracts\CurrencyConverter::class,
+            \Laraplate\ERP\Contracts\CurrencyConverter::class,
         ));
     }
 }

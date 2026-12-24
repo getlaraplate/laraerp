@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PurchaseOrders;
+namespace Laraplate\ERP\Filament\Resources\PurchaseOrders;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\PurchaseOrders\Pages\CreatePurchaseOrder;
-use Modules\ERP\Filament\Resources\PurchaseOrders\Pages\EditPurchaseOrder;
-use Modules\ERP\Filament\Resources\PurchaseOrders\Pages\ListPurchaseOrders;
-use Modules\ERP\Filament\Resources\PurchaseOrders\Schemas\PurchaseOrderForm;
-use Modules\ERP\Filament\Resources\PurchaseOrders\Tables\PurchaseOrdersTable;
-use Modules\ERP\Models\PurchaseOrder;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages\CreatePurchaseOrder;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages\EditPurchaseOrder;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\Pages\ListPurchaseOrders;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\Schemas\PurchaseOrderForm;
+use Laraplate\ERP\Filament\Resources\PurchaseOrders\Tables\PurchaseOrdersTable;
+use Laraplate\ERP\Models\PurchaseOrder;
 use Override;
 use UnitEnum;
 

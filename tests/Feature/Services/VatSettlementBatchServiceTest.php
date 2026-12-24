@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\VatSettlementStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\VatSettlement;
-use Modules\ERP\Services\Accounting\VatSettlementBatchService;
-use Modules\ERP\Services\Accounting\VatSettlementService;
+use Laraplate\ERP\Casts\VatSettlementStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\VatSettlement;
+use Laraplate\ERP\Services\Accounting\VatSettlementBatchService;
+use Laraplate\ERP\Services\Accounting\VatSettlementService;
 
 uses(RefreshDatabase::class);
 

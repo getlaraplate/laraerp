@@ -34,35 +34,7 @@ ERP can be adapted through explicit contracts for chart of accounts, currency co
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-In a full Laraplate application you typically depend on **Core** first, then add **ERP**. Add the repositories to your `composer.json` file (adjust URLs if you use forks or private registries):
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laraerp.git"
-    }
-]
-```
-
-```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/laraerp
-```
-
-Then install and activate the modules:
-
-```bash
-php artisan module:install Core
-php artisan module:install ERP
-```
-
-Ensure `modules_statuses.json` lists `ERP` as enabled when you want the module loaded.
+The module is the Composer package `getlaraplate/laraerp`. It requires `getlaraplate/laracore` and `getlaraplate/laracrm`: the legal identity of every party lives on the CRM counterparty. In a Laravel 13 application that requires Core, `php artisan laraplate:install --modules=erp` requires the package after a yes, enables ERP, CRM and Core in `modules_statuses.json` and runs the migrations. Core's `docs/INSTALLING_LARAPLATE.md` describes the whole installation. In the `laraplate` development host the module is a submodule under `Modules/`.
 
 ## Configuration
 
@@ -116,7 +88,7 @@ The ERP module aligns with the same quality toolchain as **Cms** and **Core**:
 ### Module metadata
 
 -   **Priority:** `999` in `module.json` (load order consistent with other feature modules)
--   **Namespace:** `Modules\ERP\...`
+-   **Namespace:** `Laraplate\ERP\...`
 -   **Composer package:** `getlaraplate/laraerp`
 -   **Web / API routes:** `Modules/ERP/routes/web.php`, `Modules/ERP/routes/api.php`
 

@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Exceptions\FiscalPeriodAlreadyClosedException;
-use Modules\ERP\Exceptions\FiscalYearAlreadyClosedException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Services\Accounting\FiscalPeriodCloser;
+use Laraplate\ERP\Exceptions\FiscalPeriodAlreadyClosedException;
+use Laraplate\ERP\Exceptions\FiscalYearAlreadyClosedException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Services\Accounting\FiscalPeriodCloser;
 
 uses(RefreshDatabase::class);
 

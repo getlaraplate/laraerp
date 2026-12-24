@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\TaxCodes\Pages;
+namespace Laraplate\ERP\Filament\Resources\TaxCodes\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\TaxCodes\TaxCodeResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\TaxCodes\TaxCodeResource;
 use Override;
 
 final class CreateTaxCode extends CreateRecord

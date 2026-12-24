@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Providers;
+namespace Laraplate\ERP\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Modules\ERP\Events\SalesOrderCancelled;
-use Modules\ERP\Events\SalesOrderConfirmed;
-use Modules\ERP\Listeners\MarkSourceOrderSupersededOnAmendmentConfirm;
-use Modules\ERP\Listeners\ReleaseStockForCancelledSalesOrder;
-use Modules\ERP\Listeners\ReserveStockForConfirmedSalesOrder;
-use Modules\ERP\Listeners\RevertSourceOrderOnAmendmentCancel;
+use Laraplate\ERP\Events\SalesOrderCancelled;
+use Laraplate\ERP\Events\SalesOrderConfirmed;
+use Laraplate\ERP\Listeners\MarkSourceOrderSupersededOnAmendmentConfirm;
+use Laraplate\ERP\Listeners\ReleaseStockForCancelledSalesOrder;
+use Laraplate\ERP\Listeners\ReserveStockForConfirmedSalesOrder;
+use Laraplate\ERP\Listeners\RevertSourceOrderOnAmendmentCancel;
 use Override;
 
 class EventServiceProvider extends ServiceProvider

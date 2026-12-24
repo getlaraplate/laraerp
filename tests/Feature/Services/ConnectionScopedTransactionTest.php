@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 beforeEach(function (): void {
     config()->set('database.connections.erp-secondary', [

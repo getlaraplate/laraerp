@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Inventory;
+namespace Laraplate\ERP\Services\Inventory;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\StockMovementDirection;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\StockCostLayer;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\ERP\Casts\StockMovementDirection;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\StockCostLayer;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\ErpConnectionContext;
 
 final class StockMovementService
 {

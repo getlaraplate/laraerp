@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Models\BankAccount;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PartyBankAccount;
-use Modules\ERP\Models\PaymentScheduleLine;
-use Modules\ERP\Services\Payments\ItalianReceivableBankFileExporter;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Models\BankAccount;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PartyBankAccount;
+use Laraplate\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Services\Payments\ItalianReceivableBankFileExporter;
 
 uses(RefreshDatabase::class);
 

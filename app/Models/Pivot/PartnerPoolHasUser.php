@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models\Pivot;
+namespace Laraplate\ERP\Models\Pivot;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\Pivot;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\PartnerPool;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\Pivot;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\PartnerPool;
 use Override;
 
 /**

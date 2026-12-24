@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Observers;
+namespace Laraplate\ERP\Observers;
 
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Services\Accounting\InvoicePostingService;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Services\Accounting\InvoicePostingService;
 
 final readonly class InvoiceObserver
 {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\DeliveryNotes\Tables;
+namespace Laraplate\ERP\Filament\Resources\DeliveryNotes\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
 
 final class DeliveryNotesTable
 {

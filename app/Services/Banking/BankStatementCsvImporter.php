@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Banking;
+namespace Laraplate\ERP\Services\Banking;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\BankStatement;
 use Throwable;
 
 final readonly class BankStatementCsvImporter

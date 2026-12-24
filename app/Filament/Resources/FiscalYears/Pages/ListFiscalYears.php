@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\FiscalYears\Pages;
+namespace Laraplate\ERP\Filament\Resources\FiscalYears\Pages;
 
 use Filament\Resources\Pages\ListRecords;
-use Modules\ERP\Filament\Resources\FiscalYears\FiscalYearResource;
+use Laraplate\ERP\Filament\Resources\FiscalYears\FiscalYearResource;
 use Override;
 
 final class ListFiscalYears extends ListRecords

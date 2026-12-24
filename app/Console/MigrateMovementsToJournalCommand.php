@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Services\Cash\MovementPostingService;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Services\Cash\MovementPostingService;
 use Override;
 use Symfony\Component\Console\Command\Command as BaseCommand;
 use Throwable;
@@ -19,7 +19,7 @@ final class MigrateMovementsToJournalCommand extends Command
         {--dry-run : List pending movements without posting journals}';
 
     #[Override]
-    protected $description = 'Post unlinked ERP cash movements to journal entries idempotently <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Post unlinked ERP cash movements to journal entries idempotently <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(private readonly MovementPostingService $posting_service)
     {

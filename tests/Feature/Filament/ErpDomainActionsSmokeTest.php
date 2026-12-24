@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Filament\Resources\DeliveryNotes\Actions\DeliveryNotePostingActions;
-use Modules\ERP\Filament\Resources\DocumentSequences\Actions\DocumentSequenceActions;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Actions\FiscalPeriodActions;
-use Modules\ERP\Filament\Resources\FiscalYears\Actions\FiscalYearActions;
-use Modules\ERP\Filament\Resources\JournalEntries\Actions\JournalEntryActions;
-use Modules\ERP\Filament\Resources\Quotations\Actions\QuotationActions;
-use Modules\ERP\Filament\Resources\SalesOrders\Actions\SalesOrderAmendmentActions;
+use Laraplate\ERP\Filament\Resources\DeliveryNotes\Actions\DeliveryNotePostingActions;
+use Laraplate\ERP\Filament\Resources\DocumentSequences\Actions\DocumentSequenceActions;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Actions\FiscalPeriodActions;
+use Laraplate\ERP\Filament\Resources\FiscalYears\Actions\FiscalYearActions;
+use Laraplate\ERP\Filament\Resources\JournalEntries\Actions\JournalEntryActions;
+use Laraplate\ERP\Filament\Resources\Quotations\Actions\QuotationActions;
+use Laraplate\ERP\Filament\Resources\SalesOrders\Actions\SalesOrderAmendmentActions;
 
 it('exposes Phase 2A Filament domain action factories', function (): void {
     expect(class_exists(FiscalPeriodActions::class))->toBeTrue()

@@ -13,7 +13,7 @@ Canonical English names for ERP entities in this module. Use these terms in code
 
 ## Taxonomies
 
-The Core table `taxonomies` stores hierarchical catalog data. **Business** discriminates trees with `Modules\ERP\Casts\EntityType` on the related **Entity** record:
+The Core table `taxonomies` stores hierarchical catalog data. **Business** discriminates trees with `Laraplate\ERP\Casts\EntityType` on the related **Entity** record:
 
 
 | EntityType value     | Model (subclass of Taxonomy) | Typical use                                           |

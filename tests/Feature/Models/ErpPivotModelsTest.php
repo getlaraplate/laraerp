@@ -3,20 +3,20 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CRM\Enums\CRMTables;
-use Modules\CRM\Models\Contact;
-use Modules\CRM\Models\Pivot\Contactable;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Pivot\InvoiceLineHasDeliveryNoteLine;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\CRM\Enums\CRMTables;
+use Laraplate\CRM\Models\Contact;
+use Laraplate\CRM\Models\Pivot\Contactable;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Pivot\InvoiceLineHasDeliveryNoteLine;
+use Laraplate\ERP\Models\Warehouse;
 
 uses(RefreshDatabase::class);
 

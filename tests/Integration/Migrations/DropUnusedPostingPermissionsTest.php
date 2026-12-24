@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Authorization\PermissionManifest;
-use Modules\ERP\Authorization\ERPPermissions;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\Invoice;
+use Laraplate\Core\Authorization\PermissionManifest;
+use Laraplate\ERP\Authorization\ERPPermissions;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\Invoice;
 
 /**
  * `post` and `unpost` were once seeded on five models that are never posted. A

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\ERP\Models\Movement;
+use Laraplate\ERP\Models\Movement;
 
 // A driver that returns every column as a string (pdo_odbc on Db2, oci8) must still give integer keys.
 

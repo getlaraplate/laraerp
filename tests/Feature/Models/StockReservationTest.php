@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use function Modules\ERP\Helpers\with_company;
+use function Laraplate\ERP\Helpers\with_company;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Contracts\RestrictsCrudWrites;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\StockReservation;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\Core\Contracts\RestrictsCrudWrites;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\StockReservation;
+use Laraplate\ERP\Models\Warehouse;
 
 uses(RefreshDatabase::class);
 

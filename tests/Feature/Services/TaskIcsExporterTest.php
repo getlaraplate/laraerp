@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Place;
-use Modules\Core\Models\Translations\TaxonomyTranslation;
-use Modules\ERP\Database\Seeders\ERPDatabaseSeeder;
-use Modules\ERP\Models\Activity;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Entity;
-use Modules\ERP\Models\Pivot\Presettable;
-use Modules\ERP\Models\Site;
-use Modules\ERP\Models\Task;
-use Modules\ERP\Services\Calendar\TaskIcsExporter;
+use Laraplate\Core\Models\Place;
+use Laraplate\Core\Models\Translations\TaxonomyTranslation;
+use Laraplate\ERP\Database\Seeders\ERPDatabaseSeeder;
+use Laraplate\ERP\Models\Activity;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\Pivot\Presettable;
+use Laraplate\ERP\Models\Site;
+use Laraplate\ERP\Models\Task;
+use Laraplate\ERP\Services\Calendar\TaskIcsExporter;
 
 uses(RefreshDatabase::class);
 

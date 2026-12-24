@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Invoices\Pages;
+namespace Laraplate\ERP\Filament\Resources\Invoices\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\Invoices\InvoiceResource;
-use Modules\ERP\Filament\Support\LineAttributes;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\Invoices\InvoiceResource;
+use Laraplate\ERP\Filament\Support\LineAttributes;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
 use Override;
 
 final class CreateInvoice extends CreateRecord

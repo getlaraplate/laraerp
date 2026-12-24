@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Reporting\OperationalReportCsvExporter;
-use Modules\ERP\Services\Reporting\StockValuationService;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Reporting\OperationalReportCsvExporter;
+use Laraplate\ERP\Services\Reporting\StockValuationService;
 
 uses(RefreshDatabase::class);
 

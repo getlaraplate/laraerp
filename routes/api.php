@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Modules\Core\Http\Middleware\SelfAuthenticatedApiRoute;
-use Modules\ERP\Http\Controllers\EInvoiceProviderCallbackController;
-use Modules\ERP\Http\Controllers\PaymentRequestProviderCallbackController;
+use Laraplate\Core\Http\Middleware\SelfAuthenticatedApiRoute;
+use Laraplate\ERP\Http\Controllers\EInvoiceProviderCallbackController;
+use Laraplate\ERP\Http\Controllers\PaymentRequestProviderCallbackController;
 
 // The providers send their own secret as the bearer: the controllers check it, not Laraplate's API authentication.
 Route::post('erp/einvoice/{provider}/callbacks', EInvoiceProviderCallbackController::class)

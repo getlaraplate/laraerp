@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Reporting;
+namespace Laraplate\ERP\Services\Reporting;
 
 use DateTimeInterface;
 use Illuminate\Support\Facades\DB;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\JournalEntryLine;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\JournalEntryLine;
 
 /**
  * Generates an income statement (conto economico) for a date range.

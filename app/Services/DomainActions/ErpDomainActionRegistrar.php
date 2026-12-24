@@ -2,49 +2,49 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\DomainActions;
+namespace Laraplate\ERP\Services\DomainActions;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\User;
-use Modules\Core\Services\Crud\DomainActionRegistry;
-use Modules\ERP\Casts\EInvoiceSubmissionStatus;
-use Modules\ERP\Jobs\ImportBankStatementJob;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Models\FiscalPeriod;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Models\PaymentRun;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SupplierReturn;
-use Modules\ERP\Models\Task;
-use Modules\ERP\Services\Accounting\DocumentSequenceResetService;
-use Modules\ERP\Services\Accounting\FiscalPeriodCloser;
-use Modules\ERP\Services\Accounting\JournalPostingService;
-use Modules\ERP\Services\Calendar\TaskIcsExporter;
-use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
-use Modules\ERP\Services\Payments\CbiBonificiExporter;
-use Modules\ERP\Services\Payments\PaymentRequestService;
-use Modules\ERP\Services\Payments\SepaPain001Exporter;
-use Modules\ERP\Services\Quotations\QuotationRevisionService;
-use Modules\ERP\Services\Returns\ReturnOrderService;
-use Modules\ERP\Services\Returns\SupplierReturnService;
-use Modules\ERP\Services\SalesOrders\SalesOrderAmendmentService;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Services\Crud\DomainActionRegistry;
+use Laraplate\ERP\Casts\EInvoiceSubmissionStatus;
+use Laraplate\ERP\Jobs\ImportBankStatementJob;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Models\PaymentRun;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SupplierReturn;
+use Laraplate\ERP\Models\Task;
+use Laraplate\ERP\Services\Accounting\DocumentSequenceResetService;
+use Laraplate\ERP\Services\Accounting\FiscalPeriodCloser;
+use Laraplate\ERP\Services\Accounting\JournalPostingService;
+use Laraplate\ERP\Services\Calendar\TaskIcsExporter;
+use Laraplate\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Laraplate\ERP\Services\Payments\CbiBonificiExporter;
+use Laraplate\ERP\Services\Payments\PaymentRequestService;
+use Laraplate\ERP\Services\Payments\SepaPain001Exporter;
+use Laraplate\ERP\Services\Quotations\QuotationRevisionService;
+use Laraplate\ERP\Services\Returns\ReturnOrderService;
+use Laraplate\ERP\Services\Returns\SupplierReturnService;
+use Laraplate\ERP\Services\SalesOrders\SalesOrderAmendmentService;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Maps ERP domain actions onto the services that already implement them.
  *
  * Handlers stay thin on purpose: business rules, locking and state guards live
- * in the services and in {@see \Modules\ERP\Policies\ERPModelPolicy}, exactly as
+ * in the services and in {@see \Laraplate\ERP\Policies\ERPModelPolicy}, exactly as
  * they do for the Filament actions that drive the same code. A handler that
  * added a rule of its own would create a second truth.
  */

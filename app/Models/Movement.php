@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
 use Override;
 
-// use Modules\ERP\Database\Factories\MovementFactory;
+// use Laraplate\ERP\Database\Factories\MovementFactory;
 
 /**
  * @property int $id

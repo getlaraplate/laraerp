@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Sleep;
-use Modules\CRM\Models\Counterparty;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
+use Laraplate\CRM\Models\Counterparty;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
 
 uses(RefreshDatabase::class);
 

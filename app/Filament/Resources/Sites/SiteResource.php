@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Sites;
+namespace Laraplate\ERP\Filament\Resources\Sites;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Sites\Pages\CreateSite;
-use Modules\ERP\Filament\Resources\Sites\Pages\EditSite;
-use Modules\ERP\Filament\Resources\Sites\Pages\ListSites;
-use Modules\ERP\Filament\Resources\Sites\Schemas\SiteForm;
-use Modules\ERP\Filament\Resources\Sites\Tables\SitesTable;
-use Modules\ERP\Models\Site;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Sites\Pages\CreateSite;
+use Laraplate\ERP\Filament\Resources\Sites\Pages\EditSite;
+use Laraplate\ERP\Filament\Resources\Sites\Pages\ListSites;
+use Laraplate\ERP\Filament\Resources\Sites\Schemas\SiteForm;
+use Laraplate\ERP\Filament\Resources\Sites\Tables\SitesTable;
+use Laraplate\ERP\Models\Site;
 use Override;
 use UnitEnum;
 

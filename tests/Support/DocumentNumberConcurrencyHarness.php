@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Support;
+namespace Laraplate\ERP\Tests\Support;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DocumentSequence;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DocumentSequence;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
 use RuntimeException;
 use Throwable;
 

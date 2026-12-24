@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Providers;
+namespace Laraplate\ERP\Providers;
 
-use Modules\Core\Overrides\RouteServiceProvider as ServiceProvider;
+use Laraplate\Core\Overrides\RouteServiceProvider as ServiceProvider;
 
 final class RouteServiceProvider extends ServiceProvider
 {

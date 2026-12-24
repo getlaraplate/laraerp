@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Rules;
+namespace Laraplate\ERP\Rules;
 
 use Closure;
 use DateTimeInterface;
 use Illuminate\Contracts\Validation\DataAwareRule;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Modules\ERP\Models\TimeEntry;
+use Laraplate\ERP\Models\TimeEntry;
 use Override;
 
 /**

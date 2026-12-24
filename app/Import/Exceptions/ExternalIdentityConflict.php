@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Exceptions;
+namespace Laraplate\ERP\Import\Exceptions;
 
 use Illuminate\Contracts\Debug\ShouldntReport;
 use RuntimeException;

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Cash;
+namespace Laraplate\ERP\Services\Cash;
 
 use Brick\Math\BigDecimal;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Models\MovementAllocation;
-use Modules\ERP\Models\PartnerPool;
-use Modules\ERP\Models\PoolTransaction;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Models\MovementAllocation;
+use Laraplate\ERP\Models\PartnerPool;
+use Laraplate\ERP\Models\PoolTransaction;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Support\Decimal;
 
 final class PartnerPoolSettlementService
 {

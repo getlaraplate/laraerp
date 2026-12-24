@@ -30,39 +30,11 @@ The canonical status is `Modules/ERP/docs/STATUS.md`. Approved mandatory ERP wor
 
 ## Architecture and Extension Points
 
-ERP is optional and depends on Core, never on other optional vertical modules. Business mutations remain in transactional services. Supported replaceable bindings are `ChartOfAccountsProvider`, `CurrencyConverter`, `EInvoiceProvider`, and Core `OutboxPublisher`. No container-tagged ERP plugin hooks currently exist. See `Modules/ERP/docs/VISION.md` for invariants, module boundaries, stable outbox event names, deferred API governance, and the implementation checklist.
+ERP is optional and depends on Core and CRM, which holds the legal identity of every party; it depends on no other optional vertical module. Business mutations remain in transactional services. Supported replaceable bindings are `ChartOfAccountsProvider`, `CurrencyConverter`, `EInvoiceProvider`, and Core `OutboxPublisher`. No container-tagged ERP plugin hooks currently exist. See `Modules/ERP/docs/VISION.md` for invariants, module boundaries, stable outbox event names, deferred API governance, and the implementation checklist.
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-In a full Laraplate application you typically depend on **Core** first, then add **ERP**. Add the repositories to your `composer.json` file (adjust URLs if you use forks or private registries):
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laraerp.git"
-    }
-]
-```
-
-```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/laraerp
-```
-
-Then install and activate the modules:
-
-```bash
-php artisan module:install Core
-php artisan module:install ERP
-```
-
-Ensure `modules_statuses.json` lists `ERP` as enabled when you want the module loaded.
+The module is the Composer package `getlaraplate/laraerp`. It requires `getlaraplate/laracore` and `getlaraplate/laracrm`: the legal identity of every party lives on the CRM counterparty. In a Laravel 13 application that requires Core, `php artisan laraplate:install --modules=erp` requires the package after a yes, enables ERP, CRM and Core in `modules_statuses.json` and runs the migrations. Core's `docs/INSTALLING_LARAPLATE.md` describes the whole installation. In the `laraplate` development host the module is a submodule under `Modules/`.
 
 ## Configuration
 
@@ -116,7 +88,7 @@ The ERP module aligns with the same quality toolchain as **Cms** and **Core**:
 ### Module metadata
 
 -   **Priority:** `999` in `module.json` (load order consistent with other feature modules)
--   **Namespace:** `Modules\ERP\...`
+-   **Namespace:** `Laraplate\ERP\...`
 -   **Composer package:** `getlaraplate/laraerp`
 -   **Web / API routes:** `Modules/ERP/routes/web.php`, `Modules/ERP/routes/api.php`
 
@@ -183,7 +155,7 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 -   `StockReservation` is company-scoped (`BelongsToCompany`), not versioned, and implements `RestrictsCrudWrites` (generic CRUD writes answer `403`): it changes only through `StockReservationService`. `source_type` / `source_id` are plain columns, not a morph relation: ERP never resolves the source document, so a source can live in a module ERP must not import. Current source aliases: `erp.sales_order_line` (ERP) and `mes.production_order_material` (MES, see the MES module doc).
 -   `soft` and `hard` are the live states; `consumed` (already reflected in the on-hand drop) and `released` are terminal and never count. `StockReservation::active()` is the scope for soft + hard by state alone.
 
-**`StockReservationService` contract** (`Modules\ERP\Services\Inventory`, exact decimal strings of scale 4 through `Decimal`, no floats)
+**`StockReservationService` contract** (`Laraplate\ERP\Services\Inventory`, exact decimal strings of scale 4 through `Decimal`, no floats)
 
 -   `available(companyId, itemId): string`: on hand minus live reservations, item-level and company-wide. An expired soft is ignored on read, whether or not the sweep has closed it.
 -   `reserve(companyId, itemId, quantity, mode, sourceType, sourceId, ?warehouseId, ?expiresAt): StockReservation`: `mode` is `soft` or `hard`; `expiresAt` applies only to `soft` (null means it does not lapse), a `hard` row never expires. Throws `InsufficientStockException` when the quantity exceeds availability, `ValidationException` for a non-positive quantity or an item/warehouse of another company, `LockTimeoutException` when the item lock cannot be taken.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentTerms;
+namespace Laraplate\ERP\Filament\Resources\PaymentTerms;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\PaymentTerms\Pages\CreatePaymentTerm;
-use Modules\ERP\Filament\Resources\PaymentTerms\Pages\EditPaymentTerm;
-use Modules\ERP\Filament\Resources\PaymentTerms\Pages\ListPaymentTerms;
-use Modules\ERP\Filament\Resources\PaymentTerms\Schemas\PaymentTermForm;
-use Modules\ERP\Filament\Resources\PaymentTerms\Tables\PaymentTermsTable;
-use Modules\ERP\Models\PaymentTerm;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\PaymentTerms\Pages\CreatePaymentTerm;
+use Laraplate\ERP\Filament\Resources\PaymentTerms\Pages\EditPaymentTerm;
+use Laraplate\ERP\Filament\Resources\PaymentTerms\Pages\ListPaymentTerms;
+use Laraplate\ERP\Filament\Resources\PaymentTerms\Schemas\PaymentTermForm;
+use Laraplate\ERP\Filament\Resources\PaymentTerms\Tables\PaymentTermsTable;
+use Laraplate\ERP\Models\PaymentTerm;
 use Override;
 use UnitEnum;
 

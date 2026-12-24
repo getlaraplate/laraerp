@@ -5,15 +5,15 @@ declare(strict_types=1);
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
-use Modules\Core\Models\Version;
-use Modules\Core\Models\VersionEpoch;
-use Modules\Core\Models\VersionSet;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Accounting\ChartOfAccountsInstaller;
-use Modules\ERP\Tests\Stubs\ArrayChartOfAccountsProviderStub;
-use Modules\ERP\Tests\Stubs\ChartOfAccountsInstallerTestStub;
+use Laraplate\Core\Models\Version;
+use Laraplate\Core\Models\VersionEpoch;
+use Laraplate\Core\Models\VersionSet;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Accounting\ChartOfAccountsInstaller;
+use Laraplate\ERP\Tests\Stubs\ArrayChartOfAccountsProviderStub;
+use Laraplate\ERP\Tests\Stubs\ChartOfAccountsInstallerTestStub;
 
 uses(RefreshDatabase::class);
 

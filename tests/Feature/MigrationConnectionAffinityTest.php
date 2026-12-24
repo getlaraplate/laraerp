@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\DB;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Enums\ERPTables;
 
 /**
  * ERP migrations must build their tables on the connection the migrator is

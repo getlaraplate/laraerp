@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Http\Controllers;
+namespace Laraplate\ERP\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Modules\ERP\Services\EInvoice\EInvoiceSubmissionService;
+use Laraplate\ERP\Services\EInvoice\EInvoiceSubmissionService;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 

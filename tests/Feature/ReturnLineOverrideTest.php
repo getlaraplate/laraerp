@@ -3,21 +3,21 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\FiscalYear;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Models\SupplierReturn;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Returns\ReturnOrderService;
-use Modules\ERP\Services\Returns\SupplierReturnService;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\FiscalYear;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Models\SupplierReturn;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Returns\ReturnOrderService;
+use Laraplate\ERP\Services\Returns\SupplierReturnService;
 
 uses(RefreshDatabase::class);
 

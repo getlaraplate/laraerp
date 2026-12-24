@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Import\Support;
+namespace Laraplate\ERP\Import\Support;
 
-use Modules\Core\Import\Contracts\ImportPluginDiscoveryInterface;
-use Modules\Core\Import\Support\FilesystemImportPluginDiscovery;
-use Modules\ERP\Import\Contracts\BulkImporterInterface;
+use Laraplate\Core\Import\Contracts\ImportPluginDiscoveryInterface;
+use Laraplate\Core\Import\Support\FilesystemImportPluginDiscovery;
+use Laraplate\ERP\Import\Contracts\BulkImporterInterface;
 
 final readonly class SiblingImportersDiscovery implements ImportPluginDiscoveryInterface
 {

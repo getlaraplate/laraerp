@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankStatements\Pages;
+namespace Laraplate\ERP\Filament\Resources\BankStatements\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -11,10 +11,10 @@ use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\BankStatements\BankStatementResource;
-use Modules\ERP\Jobs\ImportBankStatementJob;
-use Modules\ERP\Models\BankStatement;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\BankStatements\BankStatementResource;
+use Laraplate\ERP\Jobs\ImportBankStatementJob;
+use Laraplate\ERP\Models\BankStatement;
 use Override;
 
 final class EditBankStatement extends EditRecord

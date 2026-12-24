@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Enums\VersionStrategy;
-use Modules\Core\Models\Concerns\HasVersions;
-use Modules\Core\Tests\Support\ForcedModelConfiguration;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\FiscalPeriod;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Enums\VersionStrategy;
+use Laraplate\Core\Models\Concerns\HasVersions;
+use Laraplate\Core\Tests\Support\ForcedModelConfiguration;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\FiscalPeriod;
 
 uses(RefreshDatabase::class);
 
@@ -21,7 +21,7 @@ it('forces the DIFF version strategy on ERP models, which Core discovers as a fo
     $erp_diff_models = collect(ForcedModelConfiguration::cases())
         ->filter(fn (array $case): bool => $case['property'] === 'versionStrategy'
             && $case['expected'] === VersionStrategy::DIFF
-            && str_starts_with($case['model'], 'Modules\\ERP\\'));
+            && str_starts_with($case['model'], 'Laraplate\\ERP\\'));
 
     expect($erp_diff_models)->not->toBeEmpty();
 });

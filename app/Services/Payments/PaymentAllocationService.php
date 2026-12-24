@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Models\PaymentAllocation;
-use Modules\ERP\Models\PaymentScheduleLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Models\PaymentAllocation;
+use Laraplate\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final class PaymentAllocationService
 {

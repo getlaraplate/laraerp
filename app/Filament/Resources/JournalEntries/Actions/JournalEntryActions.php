@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\JournalEntries\Actions;
+namespace Laraplate\ERP\Filament\Resources\JournalEntries\Actions;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
-use Modules\ERP\Models\JournalEntry;
-use Modules\ERP\Services\Accounting\JournalPostingService;
+use Laraplate\ERP\Filament\Resources\JournalEntries\JournalEntryResource;
+use Laraplate\ERP\Models\JournalEntry;
+use Laraplate\ERP\Services\Accounting\JournalPostingService;
 
 final class JournalEntryActions
 {

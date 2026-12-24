@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Console;
+namespace Laraplate\ERP\Console;
 
 use JsonException;
-use Modules\Core\Overrides\Command;
-use Modules\ERP\Services\Diagnostics\ErpHealthCheckService;
+use Laraplate\Core\Overrides\Command;
+use Laraplate\ERP\Services\Diagnostics\ErpHealthCheckService;
 use Override;
 use Symfony\Component\Console\Command\Command as BaseCommand;
 
@@ -17,7 +17,7 @@ final class HealthCheckCommand extends Command
         {--format=table : Output format: table or json}';
 
     #[Override]
-    protected $description = 'Check ERP installation and operational prerequisites without changing data <fg=yellow>(💼 Modules\ERP)</fg=yellow>';
+    protected $description = 'Check ERP installation and operational prerequisites without changing data <fg=yellow>(💼 Laraplate\ERP)</fg=yellow>';
 
     public function __construct(private readonly ErpHealthCheckService $health_check)
     {

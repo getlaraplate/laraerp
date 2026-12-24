@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Quotations;
+namespace Laraplate\ERP\Services\Quotations;
 
 use Illuminate\Validation\ValidationException;
-use Modules\CRM\Models\Opportunity;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Models\QuotationItem;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\CRM\Models\Opportunity;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Models\QuotationItem;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class QuotationRevisionService
 {

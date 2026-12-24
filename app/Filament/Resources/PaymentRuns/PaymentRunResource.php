@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRuns;
+namespace Laraplate\ERP\Filament\Resources\PaymentRuns;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,14 +11,14 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Casts\PaymentRunStatus;
-use Modules\ERP\Filament\Resources\PaymentRuns\Pages\CreatePaymentRun;
-use Modules\ERP\Filament\Resources\PaymentRuns\Pages\EditPaymentRun;
-use Modules\ERP\Filament\Resources\PaymentRuns\Pages\ListPaymentRuns;
-use Modules\ERP\Filament\Resources\PaymentRuns\Schemas\PaymentRunForm;
-use Modules\ERP\Filament\Resources\PaymentRuns\Tables\PaymentRunsTable;
-use Modules\ERP\Models\PaymentRun;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Casts\PaymentRunStatus;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Pages\CreatePaymentRun;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Pages\EditPaymentRun;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Pages\ListPaymentRuns;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Schemas\PaymentRunForm;
+use Laraplate\ERP\Filament\Resources\PaymentRuns\Tables\PaymentRunsTable;
+use Laraplate\ERP\Models\PaymentRun;
 use Override;
 use UnitEnum;
 

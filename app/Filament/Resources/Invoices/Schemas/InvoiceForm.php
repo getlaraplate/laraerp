@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Invoices\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Invoices\Schemas;
 
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
@@ -14,15 +14,15 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Filament\Support\PartySelect;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNoteLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Services\Pricing\InvoiceLinePricingService;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Filament\Support\PartySelect;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNoteLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Services\Pricing\InvoiceLinePricingService;
+use Laraplate\ERP\Support\ErpConnectionContext;
 
 final class InvoiceForm
 {

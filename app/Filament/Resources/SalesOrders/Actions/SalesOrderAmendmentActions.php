@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SalesOrders\Actions;
+namespace Laraplate\ERP\Filament\Resources\SalesOrders\Actions;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Filament\Resources\SalesOrders\SalesOrderResource;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Services\SalesOrders\SalesOrderAmendmentService;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Filament\Resources\SalesOrders\SalesOrderResource;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Services\SalesOrders\SalesOrderAmendmentService;
 
 final class SalesOrderAmendmentActions
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\VatSettlements;
+namespace Laraplate\ERP\Filament\Resources\VatSettlements;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,10 +10,10 @@ use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\VatSettlements\Pages\ListVatSettlements;
-use Modules\ERP\Filament\Resources\VatSettlements\Tables\VatSettlementsTable;
-use Modules\ERP\Models\VatSettlement;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\VatSettlements\Pages\ListVatSettlements;
+use Laraplate\ERP\Filament\Resources\VatSettlements\Tables\VatSettlementsTable;
+use Laraplate\ERP\Models\VatSettlement;
 use Override;
 use UnitEnum;
 

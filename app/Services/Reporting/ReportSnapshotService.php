@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Reporting;
+namespace Laraplate\ERP\Services\Reporting;
 
 use JsonException;
-use Modules\ERP\Models\ReportSnapshot;
+use Laraplate\ERP\Models\ReportSnapshot;
 
 final readonly class ReportSnapshotService
 {

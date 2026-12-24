@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Database\Connection;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Core\Support\Db2Drivers;
-use Modules\ERP\Enums\ERPTables;
+use Laraplate\Core\Support\Db2Drivers;
+use Laraplate\ERP\Enums\ERPTables;
 
 /**
  * Adds database-level safety nets for immutable ERP document chains.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\TaxCodes;
+namespace Laraplate\ERP\Filament\Resources\TaxCodes;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\TaxCodes\Pages\CreateTaxCode;
-use Modules\ERP\Filament\Resources\TaxCodes\Pages\EditTaxCode;
-use Modules\ERP\Filament\Resources\TaxCodes\Pages\ListTaxCodes;
-use Modules\ERP\Filament\Resources\TaxCodes\Schemas\TaxCodeForm;
-use Modules\ERP\Filament\Resources\TaxCodes\Tables\TaxCodesTable;
-use Modules\ERP\Models\TaxCode;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\TaxCodes\Pages\CreateTaxCode;
+use Laraplate\ERP\Filament\Resources\TaxCodes\Pages\EditTaxCode;
+use Laraplate\ERP\Filament\Resources\TaxCodes\Pages\ListTaxCodes;
+use Laraplate\ERP\Filament\Resources\TaxCodes\Schemas\TaxCodeForm;
+use Laraplate\ERP\Filament\Resources\TaxCodes\Tables\TaxCodesTable;
+use Laraplate\ERP\Models\TaxCode;
 use Override;
 use UnitEnum;
 

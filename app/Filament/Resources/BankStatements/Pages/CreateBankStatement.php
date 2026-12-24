@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankStatements\Pages;
+namespace Laraplate\ERP\Filament\Resources\BankStatements\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\BankStatements\BankStatementResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\BankStatements\BankStatementResource;
 use Override;
 
 final class CreateBankStatement extends CreateRecord

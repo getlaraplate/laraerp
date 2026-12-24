@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Payments\Schemas;
+namespace Laraplate\ERP\Filament\Resources\Payments\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\PaymentDirection;
-use Modules\ERP\Filament\Support\PartySelect;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\PaymentDirection;
+use Laraplate\ERP\Filament\Support\PartySelect;
 
 final class PaymentForm
 {

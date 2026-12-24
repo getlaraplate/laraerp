@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs\Import;
+namespace Laraplate\ERP\Tests\Stubs\Import;
 
 use Illuminate\Database\ConnectionInterface;
-use Modules\Core\Import\Contracts\ConnectionAwareBulkImporterInterface;
-use Modules\ERP\Import\Contracts\BulkImporterInterface;
+use Laraplate\Core\Import\Contracts\ConnectionAwareBulkImporterInterface;
+use Laraplate\ERP\Import\Contracts\BulkImporterInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 final class SuccessfulErpImporter implements BulkImporterInterface, ConnectionAwareBulkImporterInterface

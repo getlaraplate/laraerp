@@ -31,7 +31,7 @@
 
 ## Description
 
-The **ERP** module provides Laraplate’s **accounting and operations** domain: multi-company, chart of accounts, journal entries, fiscal calendar, tax codes, commercial scaffolding (customers, quotations, projects), and related Filament admin resources. The module is **optional** and can be enabled or disabled via `modules_statuses.json` like other Laraplate modules.
+The **ERP** module provides Laraplate’s **accounting and operations** domain: multi-company, chart of accounts, journal entries, fiscal calendar, tax codes, commercial scaffolding (customers, quotations, projects), and related Filament admin resources. The module is **optional** and can be enabled or disabled like other Laraplate modules, with `php artisan module:enable ERP`, `php artisan module:disable ERP` or the backoffice. Once the `modules` table exists it holds the status, and `modules_statuses.json` is read only when the table cannot be.
 
 The package evolves with product requirements; treat public APIs as unstable until a stable release is declared.
 
@@ -45,35 +45,17 @@ The module's boundaries, invariants, supported service-container replacements, o
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-In a full Laraplate application you depend on **Core** first, then **CRM** (the ERP requires it: the legal identity of every party lives on the CRM counterparty), then add **ERP**. Add the repositories to your `composer.json` file (adjust URLs if you use forks or private registries):
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laraerp.git"
-    }
-]
-```
+The module is the Composer package `getlaraplate/laraerp`. It requires `getlaraplate/laracore` and `getlaraplate/laracrm`, which Composer installs with it. In a Laravel 13 application that requires Core, install it through Core's installer:
 
 ```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/laraerp
+php artisan laraplate:install --modules=erp
 ```
 
-Then install and activate the modules:
+The command runs `composer require getlaraplate/laraerp` after a yes (without interaction, naming the module is the consent), enables the module and the modules it requires in `modules_statuses.json` and, once it exists, in the `modules` table, and runs the migrations after a yes or under `--migrate`. When you require the package yourself, `php artisan laraplate:install` preselects it in its module prompt; without interaction, name it in `--modules`. The ERP requires the CRM because the legal identity of every party lives on the CRM counterparty, so the command enables CRM and Core with it. The module is loaded only while `modules_statuses.json`, or the `modules` table once it exists, lists `ERP` as enabled.
 
-```bash
-php artisan module:install Core
-php artisan module:install ERP
-```
+Before the first `composer require`, read Core's installation guide, `docs/INSTALLING_LARAPLATE.md` in `getlaraplate/laracore`: the two Composer plugins to allow or deny, the global helper functions, and the configuration the command leaves to the application.
 
-Ensure `modules_statuses.json` lists `ERP` as enabled when you want the module loaded.
+In the `laraplate` development host the module is a submodule under `Modules/`; that repository is not an install path.
 
 ## Configuration
 
@@ -140,7 +122,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 ### Module metadata
 
 -   **Priority:** `999` in `module.json` (load order consistent with other feature modules)
--   **Namespace:** `Modules\ERP\...`
+-   **Namespace:** `Laraplate\ERP\...`
 -   **Composer package:** `getlaraplate/laraerp`
 -   **Web / API routes:** `Modules/ERP/routes/web.php`, `Modules/ERP/routes/api.php`
 
@@ -342,7 +324,7 @@ configured once in the root `composer.json`, and the module is analysed and form
 
 ### External ERP imports
 
--   `php artisan erp:import --importer='Vendor\\Importer'` runs only importers implementing `Modules\ERP\Import\Contracts\BulkImporterInterface`. `--bootstrap`, repeated `--arg`, `--limit`, `--dry-run`, `--no-search`, and `--index-batch` use the shared Core import contract.
+-   `php artisan erp:import --importer='Vendor\\Importer'` runs only importers implementing `Laraplate\ERP\Import\Contracts\BulkImporterInterface`. `--bootstrap`, repeated `--arg`, `--limit`, `--dry-run`, `--no-search`, and `--index-batch` use the shared Core import contract.
 -   Source adapters remain external runtime plugins. They map source records explicitly to a company, Core users, accounts, pool, currency, and categories, then call `ExternalCashMovementImportService` and `ExternalExpenseAllocationService`; ERP contains no Symfony, SPLID, or Tricount schema knowledge.
 -   Every source record uses a stable `(source_key, external_id)` plus a lowercase SHA-256 fingerprint of normalized fields. Unchanged reruns skip, changed unposted records may be replaced, and changed posted movements throw `PostedImportConflict` instead of rewriting a journal.
 -   Import boundaries accept decimal strings normalized to scale 4 and never floats. Expense allocations preserve both owed and paid totals; dated contributions, withdrawals, and reimbursements remain separate cash events rather than allocation rows.
@@ -469,7 +451,7 @@ Three rules they keep, because the domain enforces them:
   items and the lines inside that company: the models refuse a party or an item from another one.
 - **Enum columns take their backing value.** Validation runs before the cast and stringifies.
 
-`php artisan db:seed --class="Modules\\ERP\\Database\\Seeders\\DevERPDatabaseSeeder"` (or the
+`php artisan db:seed --class="Laraplate\\ERP\\Database\\Seeders\\DevERPDatabaseSeeder"` (or the
 root `DevDatabaseSeeder`, which discovers it) produces the CRM taxonomies plus one demo company
 carrying both commercial flows: a customer and a supplier, a warehouse, three articles
 (`DEMO-ITEM-001..003`), sales order to delivery note to invoice, and purchase order to goods

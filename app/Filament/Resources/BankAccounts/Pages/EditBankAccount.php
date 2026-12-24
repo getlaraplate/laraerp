@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\BankAccounts\Pages;
+namespace Laraplate\ERP\Filament\Resources\BankAccounts\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\BankAccounts\BankAccountResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\BankAccounts\BankAccountResource;
 use Override;
 
 final class EditBankAccount extends EditRecord

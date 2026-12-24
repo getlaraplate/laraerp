@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests\Stubs;
+namespace Laraplate\ERP\Tests\Stubs;
 
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;

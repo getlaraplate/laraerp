@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\ReportSnapshot;
-use Modules\ERP\Services\Reporting\ReportPdfExporter;
-use Modules\ERP\Services\Reporting\ReportSnapshotService;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\ReportSnapshot;
+use Laraplate\ERP\Services\Reporting\ReportPdfExporter;
+use Laraplate\ERP\Services\Reporting\ReportSnapshotService;
 
 uses(RefreshDatabase::class);
 

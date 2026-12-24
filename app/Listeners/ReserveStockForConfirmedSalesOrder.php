@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Listeners;
+namespace Laraplate\ERP\Listeners;
 
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Events\SalesOrderConfirmed;
-use Modules\ERP\Exceptions\InsufficientStockException;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Services\Inventory\StockReservationService;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Events\SalesOrderConfirmed;
+use Laraplate\ERP\Exceptions\InsufficientStockException;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Services\Inventory\StockReservationService;
+use Laraplate\ERP\Support\Decimal;
 use Throwable;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Tests;
+namespace Laraplate\ERP\Tests;
 
 /**
  * ERP tests use the full Laraplate application bootstrap (same as production).

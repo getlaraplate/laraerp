@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Support;
+namespace Laraplate\ERP\Support;
 
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;

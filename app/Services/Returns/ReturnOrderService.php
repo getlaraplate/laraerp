@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Returns;
+namespace Laraplate\ERP\Services\Returns;
 
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Services\OutboxRecorder;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Data\Returns\ReturnLineCreditOverride;
-use Modules\ERP\Models\DeliveryNote;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Models\ReturnOrderLine;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Services\Accounting\CreditNoteService;
-use Modules\ERP\Services\Company\ErpCompanySettings;
-use Modules\ERP\Services\Inventory\DeliveryNoteInventoryService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\Core\Services\OutboxRecorder;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Data\Returns\ReturnLineCreditOverride;
+use Laraplate\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Models\ReturnOrderLine;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Services\Accounting\CreditNoteService;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\ERP\Services\Inventory\DeliveryNoteInventoryService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class ReturnOrderService
 {

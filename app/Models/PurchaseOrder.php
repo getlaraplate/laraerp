@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Models;
+namespace Laraplate\ERP\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Casts\PurchaseOrderStatus;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Database\Factories\PurchaseOrderFactory;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Support\ConnectionScopedModels;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Casts\PurchaseOrderStatus;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Database\Factories\PurchaseOrderFactory;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
 
 /**

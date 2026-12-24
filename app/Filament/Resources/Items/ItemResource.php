@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Items;
+namespace Laraplate\ERP\Filament\Resources\Items;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Items\Pages\CreateItem;
-use Modules\ERP\Filament\Resources\Items\Pages\EditItem;
-use Modules\ERP\Filament\Resources\Items\Pages\ListItems;
-use Modules\ERP\Filament\Resources\Items\Schemas\ItemForm;
-use Modules\ERP\Filament\Resources\Items\Tables\ItemsTable;
-use Modules\ERP\Models\Item;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Items\Pages\CreateItem;
+use Laraplate\ERP\Filament\Resources\Items\Pages\EditItem;
+use Laraplate\ERP\Filament\Resources\Items\Pages\ListItems;
+use Laraplate\ERP\Filament\Resources\Items\Schemas\ItemForm;
+use Laraplate\ERP\Filament\Resources\Items\Tables\ItemsTable;
+use Laraplate\ERP\Models\Item;
 use Override;
 use UnitEnum;
 

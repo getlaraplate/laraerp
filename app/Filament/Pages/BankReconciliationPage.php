@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Pages;
+namespace Laraplate\ERP\Filament\Pages;
 
 use BackedEnum;
 use Filament\Forms\Components\Select;
@@ -13,16 +13,16 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasPageForm;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\BankStatementLineStatus;
-use Modules\ERP\Casts\PaymentDirection;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\BankStatementLine;
-use Modules\ERP\Models\Payment;
-use Modules\ERP\Services\Banking\BankReconciliationService;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasPageForm;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\BankStatementLineStatus;
+use Laraplate\ERP\Casts\PaymentDirection;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\Payment;
+use Laraplate\ERP\Services\Banking\BankReconciliationService;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Override;
 use UnitEnum;
 

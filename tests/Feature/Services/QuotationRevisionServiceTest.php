@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\BillingMode;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Services\Quotations\QuotationRevisionService;
+use Laraplate\ERP\Casts\BillingMode;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Services\Quotations\QuotationRevisionService;
 
 uses(RefreshDatabase::class);
 

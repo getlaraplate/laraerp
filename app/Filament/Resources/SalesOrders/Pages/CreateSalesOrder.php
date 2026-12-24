@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SalesOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\SalesOrders\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Filament\Resources\SalesOrders\SalesOrderResource;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ErpConnectionContext;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Filament\Resources\SalesOrders\SalesOrderResource;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ErpConnectionContext;
 use Override;
 
 final class CreateSalesOrder extends CreateRecord

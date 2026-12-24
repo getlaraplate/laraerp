@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\PaymentRequestStatus;
-use Modules\ERP\Contracts\PaymentRequestProvider;
-use Modules\ERP\Models\PaymentRequest;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\PaymentRequestStatus;
+use Laraplate\ERP\Contracts\PaymentRequestProvider;
+use Laraplate\ERP\Models\PaymentRequest;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class PaymentRequestService
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Accounting;
+namespace Laraplate\ERP\Services\Accounting;
 
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Contracts\ChartOfAccountsProvider;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Contracts\ChartOfAccountsProvider;
 use Override;
 
 /**

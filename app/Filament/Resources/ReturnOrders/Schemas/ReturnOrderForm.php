@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\ReturnOrders\Schemas;
+namespace Laraplate\ERP\Filament\Resources\ReturnOrders\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
@@ -12,10 +12,10 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Filament\Support\PartySelect;
-use Modules\ERP\Models\InvoiceLine;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Filament\Support\PartySelect;
+use Laraplate\ERP\Models\InvoiceLine;
 
 final class ReturnOrderForm
 {

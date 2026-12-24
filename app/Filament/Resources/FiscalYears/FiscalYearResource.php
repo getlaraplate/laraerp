@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\FiscalYears;
+namespace Laraplate\ERP\Filament\Resources\FiscalYears;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\FiscalYears\Pages\CreateFiscalYear;
-use Modules\ERP\Filament\Resources\FiscalYears\Pages\EditFiscalYear;
-use Modules\ERP\Filament\Resources\FiscalYears\Pages\ListFiscalYears;
-use Modules\ERP\Filament\Resources\FiscalYears\Schemas\FiscalYearForm;
-use Modules\ERP\Filament\Resources\FiscalYears\Tables\FiscalYearsTable;
-use Modules\ERP\Models\FiscalYear;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\FiscalYears\Pages\CreateFiscalYear;
+use Laraplate\ERP\Filament\Resources\FiscalYears\Pages\EditFiscalYear;
+use Laraplate\ERP\Filament\Resources\FiscalYears\Pages\ListFiscalYears;
+use Laraplate\ERP\Filament\Resources\FiscalYears\Schemas\FiscalYearForm;
+use Laraplate\ERP\Filament\Resources\FiscalYears\Tables\FiscalYearsTable;
+use Laraplate\ERP\Models\FiscalYear;
 use Override;
 use UnitEnum;
 

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Invoices\Actions;
+namespace Laraplate\ERP\Filament\Resources\Invoices\Actions;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Models\Invoice;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Models\Invoice;
 
 final class InvoicePostingActions
 {

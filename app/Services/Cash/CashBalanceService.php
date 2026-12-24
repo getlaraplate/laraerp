@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Cash;
+namespace Laraplate\ERP\Services\Cash;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\JournalEntryLine;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\JournalEntryLine;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\Decimal;
 
 final readonly class CashBalanceService
 {

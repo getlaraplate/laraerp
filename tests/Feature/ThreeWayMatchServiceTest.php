@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\MatchStatus;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\GoodsReceipt;
-use Modules\ERP\Models\GoodsReceiptLine;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\PurchaseOrder;
-use Modules\ERP\Models\PurchaseOrderLine;
-use Modules\ERP\Models\Warehouse;
-use Modules\ERP\Services\Purchasing\ThreeWayMatchService;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\MatchStatus;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\GoodsReceipt;
+use Laraplate\ERP\Models\GoodsReceiptLine;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\PurchaseOrder;
+use Laraplate\ERP\Models\PurchaseOrderLine;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\ERP\Services\Purchasing\ThreeWayMatchService;
 
 uses(RefreshDatabase::class);
 

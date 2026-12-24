@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\PaymentRuns\Actions;
+namespace Laraplate\ERP\Filament\Resources\PaymentRuns\Actions;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Modules\ERP\Casts\PaymentRunStatus;
-use Modules\ERP\Models\PaymentRun;
-use Modules\ERP\Services\Payments\CbiBonificiExporter;
-use Modules\ERP\Services\Payments\SepaPain001Exporter;
+use Laraplate\ERP\Casts\PaymentRunStatus;
+use Laraplate\ERP\Models\PaymentRun;
+use Laraplate\ERP\Services\Payments\CbiBonificiExporter;
+use Laraplate\ERP\Services\Payments\SepaPain001Exporter;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 final class PaymentRunActions
@@ -88,7 +88,7 @@ final class PaymentRunActions
                 $record->status = PaymentRunStatus::Cancelled;
                 $record->save();
 
-                $record->lines()->update(['status' => \Modules\ERP\Casts\PaymentRunLineStatus::Cancelled->value]);
+                $record->lines()->update(['status' => \Laraplate\ERP\Casts\PaymentRunLineStatus::Cancelled->value]);
 
                 Notification::make()
                     ->title(__('erp.messages.paymentRunCancelled'))

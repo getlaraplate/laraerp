@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Banking;
+namespace Laraplate\ERP\Services\Banking;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\BankStatementLineStatus;
-use Modules\ERP\Contracts\BankStatementParser;
-use Modules\ERP\Exceptions\BankStatementAlreadyImportedException;
-use Modules\ERP\Models\BankStatement;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\BankStatementLineStatus;
+use Laraplate\ERP\Contracts\BankStatementParser;
+use Laraplate\ERP\Exceptions\BankStatementAlreadyImportedException;
+use Laraplate\ERP\Models\BankStatement;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final readonly class BankStatementImportService
 {

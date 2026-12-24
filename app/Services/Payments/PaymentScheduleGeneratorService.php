@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\Payments;
+namespace Laraplate\ERP\Services\Payments;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\PaymentScheduleStatus;
-use Modules\ERP\Models\Invoice;
-use Modules\ERP\Models\PaymentScheduleLine;
-use Modules\ERP\Models\PaymentTerm;
-use Modules\ERP\Support\ConnectionScopedModels;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\ERP\Casts\PaymentScheduleStatus;
+use Laraplate\ERP\Models\Invoice;
+use Laraplate\ERP\Models\PaymentScheduleLine;
+use Laraplate\ERP\Models\PaymentTerm;
+use Laraplate\ERP\Support\ConnectionScopedModels;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 
 final class PaymentScheduleGeneratorService
 {

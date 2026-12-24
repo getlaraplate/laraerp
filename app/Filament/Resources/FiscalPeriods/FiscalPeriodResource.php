@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\FiscalPeriods;
+namespace Laraplate\ERP\Filament\Resources\FiscalPeriods;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Pages\CreateFiscalPeriod;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Pages\EditFiscalPeriod;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Pages\ListFiscalPeriods;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Schemas\FiscalPeriodForm;
-use Modules\ERP\Filament\Resources\FiscalPeriods\Tables\FiscalPeriodsTable;
-use Modules\ERP\Models\FiscalPeriod;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Pages\CreateFiscalPeriod;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Pages\EditFiscalPeriod;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Pages\ListFiscalPeriods;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Schemas\FiscalPeriodForm;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Tables\FiscalPeriodsTable;
+use Laraplate\ERP\Models\FiscalPeriod;
 use Override;
 use UnitEnum;
 

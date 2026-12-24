@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Parties\RelationManagers;
+namespace Laraplate\ERP\Filament\Resources\Parties\RelationManagers;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -16,7 +16,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Modules\ERP\Casts\DiscountType;
+use Laraplate\ERP\Casts\DiscountType;
 
 final class PriceRulesRelationManager extends RelationManager
 {

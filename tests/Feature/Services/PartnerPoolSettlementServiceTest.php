@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\User;
-use Modules\ERP\Casts\AccountKind;
-use Modules\ERP\Casts\MovementType;
-use Modules\ERP\Models\Account;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Models\MovementAllocation;
-use Modules\ERP\Models\PartnerPool;
-use Modules\ERP\Services\Cash\PartnerPoolSettlementService;
+use Laraplate\Core\Models\User;
+use Laraplate\ERP\Casts\AccountKind;
+use Laraplate\ERP\Casts\MovementType;
+use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Models\MovementAllocation;
+use Laraplate\ERP\Models\PartnerPool;
+use Laraplate\ERP\Services\Cash\PartnerPoolSettlementService;
 
 uses(RefreshDatabase::class);
 

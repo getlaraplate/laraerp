@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Observers;
+namespace Laraplate\ERP\Observers;
 
-use Modules\CRM\Services\OpportunityLifecycleService;
-use Modules\ERP\Casts\QuoteStatus;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\Quotation;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\CRM\Services\OpportunityLifecycleService;
+use Laraplate\ERP\Casts\QuoteStatus;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\Quotation;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
 
 /**
  * An accepted quotation makes its party a customer and closes the linked CRM opportunity as won.

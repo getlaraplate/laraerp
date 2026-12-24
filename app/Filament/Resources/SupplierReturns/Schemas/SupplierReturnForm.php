@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\SupplierReturns\Schemas;
+namespace Laraplate\ERP\Filament\Resources\SupplierReturns\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
@@ -12,13 +12,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\ERP\Casts\InvoiceDirection;
-use Modules\ERP\Casts\InvoiceType;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Filament\Support\PartySelect;
-use Modules\ERP\Models\InvoiceLine;
-use Modules\ERP\Models\PurchaseOrderLine;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\ERP\Casts\InvoiceDirection;
+use Laraplate\ERP\Casts\InvoiceType;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Filament\Support\PartySelect;
+use Laraplate\ERP\Models\InvoiceLine;
+use Laraplate\ERP\Models\PurchaseOrderLine;
 
 final class SupplierReturnForm
 {

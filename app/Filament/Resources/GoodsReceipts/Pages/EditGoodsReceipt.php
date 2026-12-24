@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\GoodsReceipts\Pages;
+namespace Laraplate\ERP\Filament\Resources\GoodsReceipts\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\GoodsReceipts\GoodsReceiptResource;
-use Modules\ERP\Filament\Support\LineAttributes;
-use Modules\ERP\Models\GoodsReceipt;
-use Modules\ERP\Models\GoodsReceiptLine;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\GoodsReceipts\GoodsReceiptResource;
+use Laraplate\ERP\Filament\Support\LineAttributes;
+use Laraplate\ERP\Models\GoodsReceipt;
+use Laraplate\ERP\Models\GoodsReceiptLine;
 use Override;
 
 final class EditGoodsReceipt extends EditRecord

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Movements\Pages;
+namespace Laraplate\ERP\Filament\Resources\Movements\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Filament\Resources\Movements\MovementResource;
-use Modules\ERP\Models\Movement;
-use Modules\ERP\Services\Cash\MovementPostingService;
-use Modules\ERP\Support\ConnectionScopedTransaction;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Filament\Resources\Movements\MovementResource;
+use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Services\Cash\MovementPostingService;
+use Laraplate\ERP\Support\ConnectionScopedTransaction;
 use Override;
 
 final class CreateMovement extends CreateRecord

@@ -9,8 +9,8 @@ declare(strict_types=1);
  */
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Company\ErpCompanySettings;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Company\ErpCompanySettings;
 
 uses(RefreshDatabase::class);
 

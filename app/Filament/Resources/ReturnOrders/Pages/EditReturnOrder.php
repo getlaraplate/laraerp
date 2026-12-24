@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\ReturnOrders\Pages;
+namespace Laraplate\ERP\Filament\Resources\ReturnOrders\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\ERP\Casts\ReturnStatus;
-use Modules\ERP\Filament\Resources\Invoices\InvoiceResource;
-use Modules\ERP\Filament\Resources\ReturnOrders\ReturnOrderResource;
-use Modules\ERP\Models\ReturnOrder;
-use Modules\ERP\Services\Returns\ReturnOrderService;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\ERP\Casts\ReturnStatus;
+use Laraplate\ERP\Filament\Resources\Invoices\InvoiceResource;
+use Laraplate\ERP\Filament\Resources\ReturnOrders\ReturnOrderResource;
+use Laraplate\ERP\Models\ReturnOrder;
+use Laraplate\ERP\Services\Returns\ReturnOrderService;
 use Override;
 
 final class EditReturnOrder extends EditRecord

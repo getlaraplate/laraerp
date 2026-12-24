@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Services\SalesOrders;
+namespace Laraplate\ERP\Services\SalesOrders;
 
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Services\Inventory\StockReservationService;
-use Modules\ERP\Support\Decimal;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Services\Inventory\StockReservationService;
+use Laraplate\ERP\Support\Decimal;
 
 final readonly class SalesOrderEvasionService
 {

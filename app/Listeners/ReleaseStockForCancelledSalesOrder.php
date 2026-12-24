@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Listeners;
+namespace Laraplate\ERP\Listeners;
 
-use Modules\ERP\Events\SalesOrderCancelled;
-use Modules\ERP\Services\Inventory\StockReservationService;
+use Laraplate\ERP\Events\SalesOrderCancelled;
+use Laraplate\ERP\Services\Inventory\StockReservationService;
 
 /**
  * Releases every stock reservation held for a sales order's lines the moment the order is cancelled.

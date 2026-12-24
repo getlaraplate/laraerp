@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Filament\Resources\Warehouses;
+namespace Laraplate\ERP\Filament\Resources\Warehouses;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\ERP\Filament\Resources\Warehouses\Pages\CreateWarehouse;
-use Modules\ERP\Filament\Resources\Warehouses\Pages\EditWarehouse;
-use Modules\ERP\Filament\Resources\Warehouses\Pages\ListWarehouses;
-use Modules\ERP\Filament\Resources\Warehouses\Schemas\WarehouseForm;
-use Modules\ERP\Filament\Resources\Warehouses\Tables\WarehousesTable;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\ERP\Filament\Resources\Warehouses\Pages\CreateWarehouse;
+use Laraplate\ERP\Filament\Resources\Warehouses\Pages\EditWarehouse;
+use Laraplate\ERP\Filament\Resources\Warehouses\Pages\ListWarehouses;
+use Laraplate\ERP\Filament\Resources\Warehouses\Schemas\WarehouseForm;
+use Laraplate\ERP\Filament\Resources\Warehouses\Tables\WarehousesTable;
+use Laraplate\ERP\Models\Warehouse;
 use Override;
 use UnitEnum;
 

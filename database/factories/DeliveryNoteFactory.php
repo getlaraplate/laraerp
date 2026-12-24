@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\ERP\Database\Factories;
+namespace Laraplate\ERP\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Casts\DeliveryNoteDirection;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\DeliveryNote;
+use Laraplate\ERP\Casts\DeliveryNoteDirection;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\DeliveryNote;
 
 /**
  * Outbound by default, the customer-facing direction. `sales_order_id` stays null: a delivery note
