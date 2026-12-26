@@ -2,6 +2,42 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.0.0] - 2026-12-26
+
+### 🚀 Features
+
+- *(erp)* Rewrite stored module class names on upgrade
+
+### 🐛 Bug Fixes
+
+- *(erp)* Cast the keys of a cash movement to integers
+
+### 💼 Other
+
+- *(erp)* Declare dependencies and the library type
+- *(erp)* Declare the packages ERP uses directly
+- *(erp)* Declare spatie/laravel-permission, which the seeders import (bootstrap Task 2, follow-up)
+- Require the new majors of the Laraplate modules
+
+### 🚜 Refactor
+
+- [**breaking**] Move the module namespace to Laraplate\ERP
+
+### 📚 Documentation
+
+- *(erp)* Drop the module installer instructions
+- *(erp)* Document installing into an application
+- *(erp)* Say that ERP depends on Core and CRM (bootstrap Task 18, final review)
+- Say the install enables the module in the modules table too (bootstrap global review, DOCS-I7)
+
+### 🧪 Testing
+
+- *(erp)* Run the stored class name rewrite in the engines group (bootstrap global review, RENAME-M3)
+
+### ⚙️ Miscellaneous Tasks
+
+- *(erp)* Drop the dead Vite scaffold
+
 ## [3.0.1] - 2026-12-14
 
 ### 🚜 Refactor
@@ -606,8 +642,6 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 ### 🚀 Features
 
 - *(erp)* Add document sequence reset functionality and price rules management
-
-## [1.14.8] - 2026-07-10
 
 ### 🐛 Bug Fixes
 
