@@ -8,6 +8,9 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Gate;
 use Laraplate\Core\Import\Support\EntityImporterRegistry;
 use Laraplate\Core\Overrides\ModuleServiceProvider;
+use Laraplate\Core\Privacy\PersonalDataMap;
+use Laraplate\Core\Privacy\PersonalDataRegistry;
+use Laraplate\Core\Privacy\PersonalDataStrategy;
 use Laraplate\Core\Services\Crud\DomainActionRegistry;
 use Laraplate\CRM\Models\Counterparty;
 use Laraplate\ERP\Console\ExpireStockReservationsCommand;
@@ -96,6 +99,8 @@ class ERPServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        $this->registerPersonalData();
 
         foreach ($this->policyModels() as $model) {
             Gate::policy($model, ERPModelPolicy::class);
@@ -208,5 +213,16 @@ class ERPServiceProvider extends ModuleServiceProvider
             Task::class,
             TaxCode::class,
         ];
+    }
+
+    /**
+     * What is personal data in the ERP, for the export of a subject: the e-invoice PEC address an invoice was issued with.
+     * An invoice is kept whole for the period tax law requires, so the address is kept with it.
+     */
+    private function registerPersonalData(): void
+    {
+        $this->app->make(PersonalDataRegistry::class)->registerModel(Invoice::class, new PersonalDataMap(
+            columns: ['einvoice_pec_email' => ['strategy' => PersonalDataStrategy::Keep, 'reason' => 'Tax law: an invoice is kept as it was issued, with the address it was sent to.']],
+        ));
     }
 }
