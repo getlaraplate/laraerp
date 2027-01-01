@@ -10,9 +10,12 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Database\Eloquent\Builder;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\ERP\Filament\Resources\VatSettlements\VatSettlementResource;
 use Laraplate\ERP\Models\Company;
 use Laraplate\ERP\Models\FiscalPeriod;
+use Laraplate\ERP\Models\VatSettlement;
 use Laraplate\ERP\Services\Accounting\VatSettlementService;
 use Laraplate\ERP\Support\ConnectionScopedModels;
 use Laraplate\ERP\Support\ErpConnectionContext;
@@ -31,6 +34,8 @@ final class ListVatSettlements extends ListRecords
         return [
             Action::make('compute_settlement')
                 ->label(__('erp.actions.computeSettlement'))
+                ->authorize(static fn (): bool => PanelAbilities::may(ActionEnum::Insert, VatSettlement::class)
+                    && PanelAbilities::may(ActionEnum::Update, VatSettlement::class))
                 ->form([
                     Select::make('fiscal_period_id')
                         ->options(static function (): array {

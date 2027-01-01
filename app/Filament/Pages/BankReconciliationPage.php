@@ -13,12 +13,16 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Filament\Utils\HasPageForm;
 use Laraplate\ERP\Casts\AccountKind;
 use Laraplate\ERP\Casts\BankStatementLineStatus;
 use Laraplate\ERP\Casts\PaymentDirection;
 use Laraplate\ERP\Models\Account;
+use Laraplate\ERP\Models\BankStatement;
 use Laraplate\ERP\Models\BankStatementLine;
+use Laraplate\ERP\Models\JournalEntry;
 use Laraplate\ERP\Models\Payment;
 use Laraplate\ERP\Services\Banking\BankReconciliationService;
 use Laraplate\ERP\Support\ConnectionScopedModels;
@@ -46,6 +50,13 @@ final class BankReconciliationPage extends Page
 
     #[Override]
     protected string $view = 'erp::filament.pages.bank-reconciliation';
+
+    #[Override]
+    public static function canAccess(): bool
+    {
+        return PanelAbilities::may(ActionEnum::Select, BankStatement::class)
+            && PanelAbilities::may(ActionEnum::Select, Payment::class);
+    }
 
     #[Override]
     public static function getNavigationLabel(): string
@@ -81,6 +92,8 @@ final class BankReconciliationPage extends Page
 
     public function matchSelected(): void
     {
+        abort_unless($this->canReconcile(), 403);
+
         $state = $this->pageForm()->getState();
         $line = $this->lineSource((int) $state['bank_statement_line_id']);
         $payment = ConnectionScopedModels::for($line)
@@ -99,6 +112,8 @@ final class BankReconciliationPage extends Page
 
     public function ignoreSelected(): void
     {
+        abort_unless($this->canReconcile(), 403);
+
         $state = $this->pageForm()->getState();
         $line = $this->lineSource((int) $state['bank_statement_line_id']);
 
@@ -114,6 +129,8 @@ final class BankReconciliationPage extends Page
 
     public function matchWithDifference(): void
     {
+        abort_unless($this->canPostDifference(), 403);
+
         $state = $this->pageForm()->getState();
         $line = $this->lineSource((int) $state['bank_statement_line_id']);
         $payment = ConnectionScopedModels::for($line)
@@ -129,6 +146,22 @@ final class BankReconciliationPage extends Page
             ->title(__('erp.messages.matchedWithDifference'))
             ->success()
             ->send();
+    }
+
+    /**
+     * Who may update the lines of a statement matches and ignores them.
+     */
+    public function canReconcile(): bool
+    {
+        return PanelAbilities::may(ActionEnum::Update, BankStatementLine::class);
+    }
+
+    /**
+     * A difference is also posted to the journal.
+     */
+    public function canPostDifference(): bool
+    {
+        return $this->canReconcile() && PanelAbilities::may(ActionEnum::Insert, JournalEntry::class);
     }
 
     public function currentDifferenceAmount(): string

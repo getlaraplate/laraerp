@@ -11,8 +11,11 @@ use Filament\Forms\Components\Select;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Filament\Utils\HasPageForm;
 use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\JournalEntry;
 use Laraplate\ERP\Services\Reporting\BalanceSheetService;
 use Laraplate\ERP\Services\Reporting\FinancialReportCsvExporter;
 use Override;
@@ -41,6 +44,12 @@ final class BalanceSheetPage extends Page
 
     #[Override]
     protected string $view = 'erp::filament.pages.balance-sheet';
+
+    #[Override]
+    public static function canAccess(): bool
+    {
+        return PanelAbilities::may(ActionEnum::Select, JournalEntry::class);
+    }
 
     #[Override]
     public static function getNavigationLabel(): string

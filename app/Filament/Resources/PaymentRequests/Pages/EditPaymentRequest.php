@@ -28,6 +28,7 @@ final class EditPaymentRequest extends EditRecord
     {
         return [
             Action::make('send')->icon(Heroicon::OutlinedPaperAirplane)->requiresConfirmation()
+                ->authorize(static fn (PaymentRequest $record): bool => auth()->user()?->can('send', $record) ?? false)
                 ->visible(fn (): bool => $this->record instanceof PaymentRequest && $this->record->status === PaymentRequestStatus::Draft)
                 ->action(function (): void {
                     resolve(PaymentRequestService::class)->send($this->record);

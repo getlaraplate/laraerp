@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Laraplate\ERP\Filament\Resources\Items;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\ERP\Filament\Resources\Items\Pages\CreateItem;
 use Laraplate\ERP\Filament\Resources\Items\Pages\EditItem;

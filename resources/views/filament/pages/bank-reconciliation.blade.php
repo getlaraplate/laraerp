@@ -2,19 +2,23 @@
     <form wire:submit="matchSelected">
         {{ $this->form }}
 
-        <div class="mt-4 flex gap-3">
-            <x-filament::button type="submit">
-                Match
-            </x-filament::button>
+        @if ($this->canReconcile())
+            <div class="mt-4 flex gap-3">
+                <x-filament::button type="submit">
+                    Match
+                </x-filament::button>
 
-            <x-filament::button type="button" color="warning" wire:click="matchWithDifference" :disabled="! $this->canMatchWithDifference()">
-                Match with difference
-            </x-filament::button>
+                @if ($this->canPostDifference())
+                    <x-filament::button type="button" color="warning" wire:click="matchWithDifference" :disabled="! $this->canMatchWithDifference()">
+                        Match with difference
+                    </x-filament::button>
+                @endif
 
-            <x-filament::button type="button" color="gray" wire:click="ignoreSelected">
-                Ignore
-            </x-filament::button>
-        </div>
+                <x-filament::button type="button" color="gray" wire:click="ignoreSelected">
+                    Ignore
+                </x-filament::button>
+            </div>
+        @endif
     </form>
 
     <x-filament::section :heading="__('erp.reports.unmatchedStatementLines')">

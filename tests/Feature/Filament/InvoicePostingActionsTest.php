@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laraplate\Core\Models\Permission;
 use Laraplate\Core\Models\User;
 use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\Unattended;
 use Laraplate\ERP\Filament\Resources\Invoices\Actions\InvoicePostingActions;
 use Laraplate\ERP\Models\Company;
 use Laraplate\ERP\Models\Invoice;
@@ -41,8 +42,8 @@ function invoicePostingActionFormComponents(Action $action, Invoice $invoice): a
 function grantInvoicePostingActionPermission(User $user, Invoice $invoice, string $operation): void
 {
     $permission = PermissionName::forModel($invoice, $operation);
-    Permission::findOrCreate($permission, 'web');
-    $user->givePermissionTo($permission);
+    // Who is signed in gives nothing to themselves.
+    Unattended::run(static fn () => $user->givePermissionTo(Permission::findOrCreate($permission, 'web')));
 }
 
 it('shows the force three-way match checkbox only when the user can force post', function (): void {

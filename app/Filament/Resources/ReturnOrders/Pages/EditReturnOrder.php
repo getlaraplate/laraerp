@@ -33,6 +33,7 @@ final class EditReturnOrder extends EditRecord
                 ->icon(Heroicon::OutlinedCheckCircle)
                 ->color('info')
                 ->requiresConfirmation()
+                ->authorize(static fn (ReturnOrder $record): bool => auth()->user()?->can('approve', $record) ?? false)
                 ->visible(fn (): bool => $this->record instanceof ReturnOrder
                     && $this->record->status === ReturnStatus::Draft)
                 ->action(function (): void {
@@ -49,6 +50,7 @@ final class EditReturnOrder extends EditRecord
                 ->icon(Heroicon::OutlinedCheckCircle)
                 ->color('success')
                 ->requiresConfirmation()
+                ->authorize(static fn (ReturnOrder $record): bool => auth()->user()?->can('complete', $record) ?? false)
                 ->visible(fn (): bool => $this->record instanceof ReturnOrder
                     && $this->record->status === ReturnStatus::Approved)
                 ->action(function (): void {
@@ -65,6 +67,7 @@ final class EditReturnOrder extends EditRecord
                 ->icon(Heroicon::OutlinedXCircle)
                 ->color('danger')
                 ->requiresConfirmation()
+                ->authorize(static fn (ReturnOrder $record): bool => auth()->user()?->can('cancel', $record) ?? false)
                 ->visible(fn (): bool => $this->record instanceof ReturnOrder
                     && in_array($this->record->status, [ReturnStatus::Draft, ReturnStatus::Approved], true))
                 ->action(function (): void {
@@ -81,6 +84,7 @@ final class EditReturnOrder extends EditRecord
                 ->icon(Heroicon::OutlinedArrowUturnLeft)
                 ->color('warning')
                 ->requiresConfirmation()
+                ->authorize(static fn (ReturnOrder $record): bool => auth()->user()?->can('reverseProcessed', $record) ?? false)
                 ->visible(fn (): bool => $this->record instanceof ReturnOrder
                     && $this->record->status === ReturnStatus::Processed
                     && $this->record->credit_note_invoice_id === null)
@@ -97,6 +101,7 @@ final class EditReturnOrder extends EditRecord
                 ->label(__('erp.actions.createCreditNote'))
                 ->icon(Heroicon::OutlinedDocumentDuplicate)
                 ->requiresConfirmation()
+                ->authorize(static fn (ReturnOrder $record): bool => auth()->user()?->can('createCreditNote', $record) ?? false)
                 ->visible(fn (): bool => $this->record instanceof ReturnOrder
                     && $this->record->status === ReturnStatus::Processed
                     && $this->record->invoice_id !== null

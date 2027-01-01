@@ -13,11 +13,15 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
 use Laraplate\ERP\Casts\MovementType;
 use Laraplate\ERP\Filament\Resources\PartnerPools\PartnerPoolResource;
 use Laraplate\ERP\Models\Movement;
+use Laraplate\ERP\Models\MovementAllocation;
 use Laraplate\ERP\Models\PartnerPool;
+use Laraplate\ERP\Models\PoolTransaction;
 use Laraplate\ERP\Services\Cash\PartnerPoolSettlementService;
 use Laraplate\ERP\Support\ConnectionScopedModels;
 use Override;
@@ -37,6 +41,8 @@ final class EditPartnerPool extends EditRecord
             Action::make('allocate_expense')
                 ->label(__('erp.actions.splitExpense'))
                 ->icon(Heroicon::OutlinedArrowsRightLeft)
+                ->authorize(static fn (PartnerPool $record): bool => PanelAbilities::may(ActionEnum::Update, $record)
+                    && PanelAbilities::may(ActionEnum::Insert, MovementAllocation::class))
                 ->schema([
                     Select::make('movement_id')
                         ->options(fn (): array => ConnectionScopedModels::for($this->pool())
@@ -73,6 +79,8 @@ final class EditPartnerPool extends EditRecord
             Action::make('settle_up')
                 ->label(__('erp.actions.settleUp'))
                 ->icon(Heroicon::OutlinedBanknotes)
+                ->authorize(static fn (PartnerPool $record): bool => PanelAbilities::may(ActionEnum::Update, $record)
+                    && PanelAbilities::may(ActionEnum::Insert, PoolTransaction::class))
                 ->schema([
                     Select::make('from_user_id')->options(fn (): array => $this->pool()->members()->pluck('name', 'users.id')->all())->required(),
                     Select::make('to_user_id')->options(fn (): array => $this->pool()->members()->pluck('name', 'users.id')->all())->different('from_user_id')->required(),

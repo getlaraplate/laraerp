@@ -386,6 +386,35 @@ ERP owns a native stock reservation, so a confirmed but not yet shipped sales or
 -   **Core accounting:** Company, Account, JournalEntry (with view page), FiscalYear, FiscalPeriod, DocumentSequence, TaxCode
 -   **Report pages:** Trial Balance, Balance Sheet, Income Statement, Stock Valuation (the Sales Pipeline report lives in the CRM module). Financial and operational report pages expose CSV export actions; financial reports can be archived through immutable CSV/PDF snapshots.
 
+### Permissions of the backoffice
+
+The resources extend `Laraplate\Core\Filament\Resource`: a list opens to who holds `select` on its table, its buttons to who
+holds the permission of what they write, on the guard `web` (Core `docs/rag/MODULE.md`, *Permissions of the backoffice*). The superadmin passes everywhere. This
+needs the Core that has that class: update the two together.
+
+| Page or button | Asks |
+| --- | --- |
+| Trial Balance, Balance Sheet, Income Statement | `select` on `JournalEntry` |
+| Stock Valuation | `select` on `StockLevel` |
+| Bank Reconciliation | `select` on `BankStatement` and `Payment`; to match or ignore a line, `update` on `BankStatementLine`; to match with a difference, `insert` on `JournalEntry` too |
+| Return orders and supplier returns: approve, complete, cancel, reverse, credit or debit note | `approve`, `complete`, `cancel`, `reverse_processed`, `create_credit_note` or `create_debit_note` on the return |
+| Quotation: create revision | `create_revision` |
+| Delivery note: post, unpost; document sequence: reset | `post`, `unpost`, `reset`; the form shows the date of the posting and the last number, and does not write them |
+| Fiscal period: delete | `forceDelete`: the table has no bin |
+| Payment run: approve, cancel | `update` on the payment run |
+| Payment run: export | `export_sepa`, `export_cbi_bonifici` |
+| Payment request: send; bank statement: import; task: export | `send`, `import_file`, `export_ics` |
+| Invoice: create credit note | `insert` on `Invoice` |
+| VAT settlement: compute | `insert` and `update` on `VatSettlement` |
+| Partner pool: split an expense, settle up | `update` on the pool and `insert` on `MovementAllocation` or `PoolTransaction` |
+| Company: link the counterparty | `update` on the company |
+
+An action that writes records of other tables also needs the permissions of those tables, as the same domain action does in
+`/app`: a save that is refused leaves nothing written.
+The reports count every row: the ACLs narrow the lists, not their figures.
+`ERPModelPolicy` asks `AuthorizationService::userHolds()`: the permissions of `web` in the backoffice, those of the guard of the
+request elsewhere, a role above included.
+
 ### Current ERP Status
 
 | Area | Status | Notes |

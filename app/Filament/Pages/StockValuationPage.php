@@ -10,8 +10,11 @@ use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Filament\Utils\HasPageForm;
 use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\StockLevel;
 use Laraplate\ERP\Models\Warehouse;
 use Laraplate\ERP\Services\Reporting\OperationalReportCsvExporter;
 use Laraplate\ERP\Services\Reporting\StockValuationService;
@@ -46,6 +49,12 @@ final class StockValuationPage extends Page
 
     #[Override]
     protected string $view = 'erp::filament.pages.stock-valuation';
+
+    #[Override]
+    public static function canAccess(): bool
+    {
+        return PanelAbilities::may(ActionEnum::Select, StockLevel::class);
+    }
 
     #[Override]
     public static function getNavigationLabel(): string

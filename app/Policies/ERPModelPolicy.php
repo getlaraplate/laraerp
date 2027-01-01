@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Laraplate\ERP\Policies;
 
 use Illuminate\Database\Eloquent\Model;
-use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Console\PermissionsRefreshCommand;
 use Laraplate\Core\Models\User;
+use Laraplate\Core\Services\Authorization\AuthorizationService;
 use Laraplate\Core\Support\PermissionName;
 use Laraplate\ERP\Casts\InvoiceDirection;
 use Laraplate\ERP\Casts\PaymentRequestStatus;
@@ -42,9 +43,12 @@ final class ERPModelPolicy
         return $this->allows($user, $record, 'update');
     }
 
+    /**
+     * Without a bin a delete is for good, and that is the only permission the table has.
+     */
     public function delete(User $user, Model $record): bool
     {
-        return $this->allows($user, $record, 'delete');
+        return $this->allows($user, $record, PermissionsRefreshCommand::canBeSoftDeleted($record::class) ? 'delete' : 'forceDelete');
     }
 
     public function restore(User $user, Model $record): bool
@@ -355,16 +359,11 @@ final class ERPModelPolicy
         return $this->hasPermission($user, $record, $operation);
     }
 
+    /**
+     * Asked where the permissions of the records are: `web` in the backoffice, the guard of the request elsewhere.
+     */
     private function hasPermission(User $user, Model $record, string $operation): bool
     {
-        $permission = PermissionName::forModel($record, $operation);
-
-        if (! Permission::query()->where('name', $permission)->exists()) {
-            return false;
-        }
-
-        $guard = config('auth.defaults.guard');
-
-        return $user->hasPermissionTo($permission, is_string($guard) ? $guard : 'web');
+        return resolve(AuthorizationService::class)->userHolds($user, PermissionName::forModel($record, $operation));
     }
 }

@@ -91,6 +91,10 @@ Per-company ERP settings are stored in `companies.settings` (JSON). Use `ErpComp
 
 ## Upgrading
 
+### Upgrading to the permissions of the backoffice
+
+Update Core first, or together: the resources extend a class of that Core. Every page and button of the module then asks the permission of the record, on the guard `web`; give the roles of the backoffice what their work needs. What each page and button asks: `docs/rag/MODULE.md`, *Permissions of the backoffice*. The steps are in the README of Core, same title.
+
 ### Upgrading to the queued imports and e-invoice submissions (breaking API changes)
 
 | Change | What to do |

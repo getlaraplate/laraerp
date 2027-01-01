@@ -19,7 +19,7 @@ final class QuotationActions
             ->label(__('erp.actions.createRevision'))
             ->icon(Heroicon::OutlinedDocumentDuplicate)
             ->requiresConfirmation()
-            ->authorize(static fn (Quotation $record): bool => auth()->user()?->can('update', $record) ?? false)
+            ->authorize(static fn (Quotation $record): bool => auth()->user()?->can('createRevision', $record) ?? false)
             ->visible(static fn (Quotation $record): bool => ($record->isLocked() || $record->status->value !== 'draft') && ! $record->revision()->exists())
             ->action(static function (Quotation $record, Action $action): void {
                 $revision = app(QuotationRevisionService::class)->createRevision($record);
