@@ -29,6 +29,7 @@ use Laraplate\ERP\Filament\Resources\BankStatements\Pages\EditBankStatement;
 use Laraplate\ERP\Filament\Resources\Companies\Pages\EditCompany;
 use Laraplate\ERP\Filament\Resources\DeliveryNotes\Pages\EditDeliveryNote;
 use Laraplate\ERP\Filament\Resources\DocumentSequences\Pages\EditDocumentSequence;
+use Laraplate\ERP\Filament\Resources\FiscalPeriods\Pages\EditFiscalPeriod;
 use Laraplate\ERP\Filament\Resources\Invoices\Pages\EditInvoice;
 use Laraplate\ERP\Filament\Resources\PartnerPools\Pages\EditPartnerPool;
 use Laraplate\ERP\Filament\Resources\PaymentRequests\Pages\EditPaymentRequest;
@@ -48,6 +49,7 @@ use Laraplate\ERP\Models\Company;
 use Laraplate\ERP\Models\DeliveryNote;
 use Laraplate\ERP\Models\DocumentSequence;
 use Laraplate\ERP\Models\Entity;
+use Laraplate\ERP\Models\FiscalPeriod;
 use Laraplate\ERP\Models\Invoice;
 use Laraplate\ERP\Models\Item;
 use Laraplate\ERP\Models\JournalEntry;
@@ -336,6 +338,7 @@ it('offers a button to who may do what it does', function (Closure $record, stri
     'revise a quotation' => [fn () => erpBackofficeQuotation(), EditQuotation::class, 'create_revision', [[Quotation::class, 'create_revision']]],
     'post a delivery note' => [fn () => erpBackofficeDeliveryNote(), EditDeliveryNote::class, 'post', [[DeliveryNote::class, 'post']]],
     'reset a sequence' => [fn () => erpBackofficeSequence(), EditDocumentSequence::class, 'reset', [[DocumentSequence::class, 'reset']]],
+    'delete a fiscal period, which has no bin' => [fn () => FiscalPeriod::factory()->create(), EditFiscalPeriod::class, 'delete', [[FiscalPeriod::class, 'forceDelete']]],
     'link a company' => [fn () => erpBackofficeCompany(), EditCompany::class, 'linkCounterparty', []],
 ]);
 
