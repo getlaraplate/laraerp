@@ -27,6 +27,7 @@ final class EditTask extends EditRecord
     {
         return [
             Action::make('export_ics')->label(__('erp.actions.exportCalendar'))->icon(Heroicon::OutlinedArrowDownTray)
+                ->authorize(static fn (Task $record): bool => auth()->user()?->can('exportIcs', $record) ?? false)
                 ->action(static function (Task $record): StreamedResponse {
                     $exporter = resolve(TaskIcsExporter::class);
                     $ics = $exporter->export($record);

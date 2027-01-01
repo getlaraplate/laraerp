@@ -13,6 +13,8 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
 use Laraplate\ERP\Casts\EInvoiceSubmissionStatus;
 use Laraplate\ERP\Casts\InvoiceDirection;
@@ -150,6 +152,7 @@ final class EditInvoice extends EditRecord
                 ->label(__('erp.actions.createCreditNote'))
                 ->icon(Heroicon::OutlinedDocumentDuplicate)
                 ->requiresConfirmation()
+                ->authorize(static fn (): bool => PanelAbilities::may(ActionEnum::Insert, Invoice::class))
                 ->visible(fn (): bool => $this->record->journal_entry_id !== null
                     && $this->record->invoice_type === InvoiceType::Invoice)
                 ->action(function (): void {

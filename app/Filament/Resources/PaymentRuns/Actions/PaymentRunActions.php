@@ -22,6 +22,7 @@ final class PaymentRunActions
             ->icon(Heroicon::OutlinedCheckCircle)
             ->color('success')
             ->requiresConfirmation()
+            ->authorize(static fn (PaymentRun $record): bool => auth()->user()?->can('update', $record) ?? false)
             ->visible(static fn (PaymentRun $record): bool => $record->status === PaymentRunStatus::Draft)
             ->action(static function (PaymentRun $record): void {
                 $record->status = PaymentRunStatus::Approved;
@@ -41,6 +42,7 @@ final class PaymentRunActions
             ->label(__('erp.actions.exportSepa'))
             ->icon(Heroicon::OutlinedArrowDownTray)
             ->color('primary')
+            ->authorize(static fn (PaymentRun $record): bool => auth()->user()?->can('exportSepa', $record) ?? false)
             ->visible(static fn (PaymentRun $record): bool => $record->status === PaymentRunStatus::Approved)
             ->action(static function (PaymentRun $record): StreamedResponse {
                 $xml = app(SepaPain001Exporter::class)->export($record);
@@ -60,6 +62,7 @@ final class PaymentRunActions
             ->label(__('erp.actions.exportCbi'))
             ->icon(Heroicon::OutlinedArrowDownTray)
             ->color('gray')
+            ->authorize(static fn (PaymentRun $record): bool => auth()->user()?->can('exportCbiBonifici', $record) ?? false)
             ->visible(static fn (PaymentRun $record): bool => $record->status === PaymentRunStatus::Approved)
             ->action(static function (PaymentRun $record): StreamedResponse {
                 $content = app(CbiBonificiExporter::class)->export($record);
@@ -80,6 +83,7 @@ final class PaymentRunActions
             ->icon(Heroicon::OutlinedXCircle)
             ->color('danger')
             ->requiresConfirmation()
+            ->authorize(static fn (PaymentRun $record): bool => auth()->user()?->can('update', $record) ?? false)
             ->visible(static fn (PaymentRun $record): bool => in_array($record->status, [
                 PaymentRunStatus::Draft,
                 PaymentRunStatus::Approved,

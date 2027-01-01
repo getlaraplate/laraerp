@@ -10,7 +10,6 @@ use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
 use Laraplate\ERP\Filament\Resources\DeliveryNotes\DeliveryNoteResource;
 use Laraplate\ERP\Filament\Support\LineAttributes;
 use Laraplate\ERP\Models\DeliveryNote;
-use Laraplate\ERP\Services\Inventory\DeliveryNoteInventoryService;
 use Override;
 
 final class CreateDeliveryNote extends CreateRecord
@@ -44,13 +43,6 @@ final class CreateDeliveryNote extends CreateRecord
             $record->lines()->create($payload);
         }
 
-        $record->refresh();
-
-        if ($record->posted_at !== null && $record->inventory_posted_at === null) {
-            resolve(DeliveryNoteInventoryService::class)->postInventory($record);
-            $record->saveQuietly();
-        }
-
-        return $record;
+        return $record->refresh();
     }
 }

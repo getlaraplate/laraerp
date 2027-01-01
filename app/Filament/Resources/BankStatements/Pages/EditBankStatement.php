@@ -31,6 +31,7 @@ final class EditBankStatement extends EditRecord
             Action::make('import_file')
                 ->label(__('erp.actions.importFile'))
                 ->icon(Heroicon::OutlinedArrowUpTray)
+                ->authorize(static fn (BankStatement $record): bool => auth()->user()?->can('importFile', $record) ?? false)
                 ->form([
                     FileUpload::make('file')
                         ->label(__('erp.fields.statement_file'))

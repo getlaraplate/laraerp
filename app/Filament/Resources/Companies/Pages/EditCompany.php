@@ -27,6 +27,7 @@ final class EditCompany extends EditRecord
         return [
             Action::make('linkCounterparty')
                 ->label(__('erp.actions.linkCounterparty'))
+                ->authorize(static fn (Company $record): bool => auth()->user()?->can('update', $record) ?? false)
                 ->visible(fn (): bool => $this->getRecord()->getAttribute('counterparty_id') === null)
                 ->action(function (): void {
                     /** @var Company $company */

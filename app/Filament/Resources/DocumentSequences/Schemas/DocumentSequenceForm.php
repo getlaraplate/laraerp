@@ -44,7 +44,8 @@ final class DocumentSequenceForm
                 TextInput::make('last_number')
                     ->required()
                     ->numeric()
-                    ->minValue(0),
+                    ->minValue(0)
+                    ->disabledOn('edit'),
                 Toggle::make('gap_allowed'),
                 TextInput::make('prefix')
                     ->maxLength(32)

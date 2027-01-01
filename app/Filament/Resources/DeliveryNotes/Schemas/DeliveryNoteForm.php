@@ -53,7 +53,8 @@ final class DeliveryNoteForm
                 DateTimePicker::make('delivered_at')
                     ->nullable(),
                 DateTimePicker::make('posted_at')
-                    ->nullable(),
+                    ->disabled()
+                    ->dehydrated(false),
                 Repeater::make('line_items')
                     ->schema([
                         Select::make('item_id')

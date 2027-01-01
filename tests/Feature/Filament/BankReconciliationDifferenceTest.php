@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
 use Laraplate\ERP\Casts\AccountKind;
 use Laraplate\ERP\Casts\PaymentDirection;
 use Laraplate\ERP\Filament\Pages\BankReconciliationPage;
@@ -96,6 +98,9 @@ function createBankReconciliationDifferencePageFixture(): array
 
 it('matches a bank statement line with a difference from the reconciliation page', function (): void {
     [$line, $payment, $difference_expense] = createBankReconciliationDifferencePageFixture();
+    $admin = User::factory()->create();
+    $admin->assignRole(Role::findOrCreate('superadmin', 'web'));
+    $this->actingAs($admin, 'admin');
 
     Livewire::test(BankReconciliationPage::class)
         ->set('data.bank_statement_line_id', (int) $line->id)
