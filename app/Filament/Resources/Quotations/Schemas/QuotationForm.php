@@ -12,11 +12,12 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
 use Laraplate\Core\Filament\Utils\HasForm;
 use Laraplate\ERP\Casts\BillingMode;
 use Laraplate\ERP\Casts\QuoteStatus;
 use Laraplate\ERP\Filament\Support\PartySelect;
+use Laraplate\ERP\Models\Party;
 use Laraplate\ERP\Models\PriceListItem;
 
 final class QuotationForm
@@ -50,15 +51,10 @@ final class QuotationForm
                     ->relationship(
                         'opportunity',
                         'name',
-                        modifyQueryUsing: static function (Builder $query, string $search, Get $get): Builder {
-                            $party_id = (int) ($get('party_id') ?? 0);
-
-                            if ($party_id === 0) {
-                                return $query->whereRaw('0 = 1');
-                            }
-
-                            return $query->where('opportunities.party_id', $party_id);
-                        },
+                        modifyQueryUsing: static fn (Builder $query, Get $get): Builder => $query->whereIn(
+                            'counterparty_id',
+                            Party::query()->whereKey($get('party_id'))->select('counterparty_id'),
+                        ),
                     )
                     ->searchable()
                     ->preload()

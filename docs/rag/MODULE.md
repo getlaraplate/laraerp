@@ -399,7 +399,7 @@ needs the Core that has that class: update the two together.
 | Bank Reconciliation | `select` on `BankStatement` and `Payment`; to match or ignore a line, `update` on `BankStatementLine`; to match with a difference, `insert` on `JournalEntry` too |
 | Return orders and supplier returns: approve, complete, cancel, reverse, credit or debit note | `approve`, `complete`, `cancel`, `reverse_processed`, `create_credit_note` or `create_debit_note` on the return |
 | Quotation: create revision | `create_revision` |
-| Delivery note: post, unpost; document sequence: reset | `post`, `unpost`, `reset`; the form shows the date of the posting and the last number, and does not write them |
+| Delivery note: post, unpost; document sequence: reset | `post`, `unpost`, `reset`; the form shows the date of the posting and the last number, and does not write them; an update of a sequence through the CRUD or the API leaves the last number as it is |
 | Fiscal period: delete | `forceDelete`: the table has no bin |
 | Payment run: approve, cancel | `update` on the payment run |
 | Payment run: export | `export_sepa`, `export_cbi_bonifici` |

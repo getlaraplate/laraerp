@@ -91,3 +91,23 @@ it('allows reset when user has permission', function (): void {
 it('exposes document sequence reset action factory', function (): void {
     expect(DocumentSequenceActions::reset()->getName())->toBe('reset');
 });
+
+it('leaves the counter to the reset when a sequence is updated through the CRUD', function (): void {
+    $sequence = documentSequenceResetRecord();
+    $user = User::factory()->create();
+    $user->givePermissionTo(
+        Permission::findOrCreate(PermissionName::forModel($sequence, 'select'), 'web'),
+        Permission::findOrCreate(PermissionName::forModel($sequence, 'update'), 'web'),
+    );
+
+    $this->actingAs($user)->patchJson(
+        route('core.crud.replace', ['module' => 'ERP', 'entity' => 'document_sequences', 'id' => $sequence->id]),
+        ['last_number' => 99, 'prefix' => 'N', 'suffix' => ''],
+    )->assertSuccessful();
+
+    $sequence = DocumentSequence::query()->withoutGlobalScopes()->findOrFail($sequence->id);
+
+    expect($sequence->last_number)->toBe(42)
+        ->and($sequence->prefix)->toBe('N')
+        ->and($sequence->suffix)->toBe('');
+});

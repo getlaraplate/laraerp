@@ -6,7 +6,7 @@ namespace Laraplate\ERP\Filament\Resources\JournalEntries\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
 use Laraplate\ERP\Models\FiscalPeriod;
 
 final class JournalEntryHeaderFields
