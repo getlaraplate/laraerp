@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Laraplate\ERP\Filament\Resources\PaymentRuns;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\ERP\Casts\PaymentRunStatus;
 use Laraplate\ERP\Filament\Resources\PaymentRuns\Pages\CreatePaymentRun;

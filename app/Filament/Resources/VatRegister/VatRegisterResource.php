@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Laraplate\ERP\Filament\Resources\VatRegister;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\ERP\Filament\Resources\VatRegister\Pages\ListVatRegisterEntries;
 use Laraplate\ERP\Filament\Resources\VatRegister\Tables\VatRegisterTable;
